@@ -9,6 +9,12 @@ Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`. Record *why*, not just
 *what*; the diff already covers *what*.
 
+## 2026-12-25 — No UV, salt or chlorine claims, cart upsell knows misspelled products
+
+- The FAQ (and its schema) and the shared material paragraph on home and product pages claimed UV, salt water and chlorine resistance. No manufacturer source was found, so they now say what the manufacturer does: the strength comes from the polyester core.
+- The cart upsell compared raw Shopify titles ("PawCharms pavadėlis") with corrected ones ("PawsCharm pavadėlis"), so a leash in the cart got another leash as the offer. The route now runs `fixBrandName` on the cart titles.
+- The collar offer in the cart opens the collar page. It used to add size S without asking, which gave a "quantity 0, €0.00" line when that size was sold out (dark blue S).
+
 ## 2026-12-25 — Correct leash stock, sold-out colours, safer JSON-LD, sourced BioThane claims
 
 - The main leash page told search engines OutOfStock because it copied the first colour (pink), which is sold out. Parent pages now stand on the first colour in stock (`pickRepresentative` in `catalog.ts`), so they are OutOfStock only when every colour is.

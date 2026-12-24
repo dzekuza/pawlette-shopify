@@ -209,7 +209,7 @@ export function CartDrawer() {
                   </div>
 
                   <div className="mt-4">
-                    <CartUpsell lines={lines} />
+                    <CartUpsell lines={lines} onNavigate={() => setOpen(false)} />
                   </div>
                 </div>
 

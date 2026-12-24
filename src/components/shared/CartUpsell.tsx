@@ -2,9 +2,12 @@
 
 import { cn } from '@/lib/utils';
 import Image from 'next/image';
+import Link from 'next/link';
+import { ChevronRight } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { addLinesToCart, type ShopifyCartLine } from '@/lib/cart';
+import { localizeHref } from '@/lib/locale-path';
 import ltMessages from '@/messages/lt.json';
 import enMessages from '@/messages/en.json';
 
@@ -57,7 +60,13 @@ interface UpsellProduct {
   leashVariants?: UpsellLeashVariant[];
 }
 
-export function CartUpsell({ lines }: { lines: ShopifyCartLine[] }) {
+interface CartUpsellProps {
+  lines: ShopifyCartLine[];
+  /** Called when the shopper follows the offer to a product page, so the drawer can close. */
+  onNavigate?: () => void;
+}
+
+export function CartUpsell({ lines, onNavigate }: CartUpsellProps) {
   const pathname = usePathname();
   const locale = pathname?.split('/').filter(Boolean)[0] === 'en' ? 'en' : 'lt';
   const t = CART_UPSELL_STRINGS[locale];
@@ -112,16 +121,28 @@ export function CartUpsell({ lines }: { lines: ShopifyCartLine[] }) {
           <p className="truncate text-[14px] font-medium text-bark">{product.name}</p>
           <span className="text-[13px] font-bold text-interactive-text">{price}</span>
         </div>
-        <button
-          onClick={handleAdd}
-          disabled={adding || added}
-          aria-label={t.addAriaLabel.replace('{name}', product.name)}
-          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border-none text-[20px] leading-none text-cream transition-opacity ${
-            added ? 'bg-interactive-text' : 'bg-bark'
-          } ${adding || added ? 'cursor-default' : 'cursor-pointer'} ${adding ? 'opacity-60' : 'opacity-100'}`}
-        >
-          {added ? '✓' : '+'}
-        </button>
+        {product.productType === 'collar' ? (
+          // A collar needs a size, so send the shopper to its page instead of adding a size they never picked.
+          <Link
+            href={localizeHref(`/products/${product.slug}`, locale)}
+            onClick={onNavigate}
+            aria-label={t.viewAriaLabel.replace('{name}', product.name)}
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-bark text-cream"
+          >
+            <ChevronRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        ) : (
+          <button
+            onClick={handleAdd}
+            disabled={adding || added}
+            aria-label={t.addAriaLabel.replace('{name}', product.name)}
+            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border-none text-[20px] leading-none text-cream transition-opacity ${
+              added ? 'bg-interactive-text' : 'bg-bark'
+            } ${adding || added ? 'cursor-default' : 'cursor-pointer'} ${adding ? 'opacity-60' : 'opacity-100'}`}
+          >
+            {added ? '✓' : '+'}
+          </button>
+        )}
       </div>
 
       {product.leashColors && product.leashColors.length > 1 && (

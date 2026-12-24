@@ -282,7 +282,7 @@
         "material": {
           "eyebrow": "Medžiaga",
           "heading": "BioThane: medžiaga, kuri atlaiko viską",
-          "body": "Kiekvienas antkaklis siuvamas iš BioThane juostos — vandeniui atsparios, kvapų nesugeriančios ir lengvai nuvalomos drėgna šluoste. Dydis reguliuojamas, kad tiktų tiksliai: nuo mažo šuniuko iki didelio veislyno atstovo. Medžiaga atspari UV spinduliams, sūriam vandeniui ir kasdieniam nešiojimui, todėl rankų darbo antkaklis nepraranda formos ir spalvos metų metus."
+          "body": "Kiekvienas antkaklis siuvamas iš BioThane juostos — vandeniui atsparios, kvapų nesugeriančios ir lengvai nuvalomos drėgna šluoste. Dydis reguliuojamas, kad tiktų tiksliai: nuo mažo šuniuko iki didelio veislyno atstovo. Tvirtumą juostai suteikia poliesterio pagrindas, todėl rankų darbo antkaklis tinka nešioti kasdien."
         }
       },
       "faq": {
@@ -605,7 +605,8 @@
   "shared": {
     "cartUpsell": {
       "addToOrderLabel": "Pridėk prie užsakymo",
-      "addAriaLabel": "Pridėti {name} į krepšelį"
+      "addAriaLabel": "Pridėti {name} į krepšelį",
+      "viewAriaLabel": "Peržiūrėti {name}"
     },
     "cartDrawer": {
       "dialogAriaLabel": "Krepšelis",

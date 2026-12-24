@@ -19,10 +19,15 @@ Entry format:
 - **Next:** the first thing to do next session
 ```
 
+## 2026-12-25 (late night) — FAQ claims and cart upsell
+- **Changed:** `faq/page.tsx`, `faq/layout.tsx`, `messages/*.json`, `api/cart-upsell/route.ts`, `CartUpsell`, `CartDrawer` (see [[changelog]]).
+- **Status:** build, type check and lint pass; 12 pages and the cart upsell checked on the local production build. On branch `fix/faq-claims-cart-upsell`, not merged.
+- **Next:** merge, then decide on the remaining odour, stain and colour claims.
+
 ## 2026-12-25 (night) — leash stock, JSON-LD escaping, guide and leash page
 - **Changed:** `catalog.ts` (`pickRepresentative`), `useCollarConfigurator`, `ConfiguratorSections`, `ProductCard`, `api/cart-upsell`, new `lib/json-ld.ts` and `lib/leash-faq.ts`, `/pavadeliai`, the nylon guide (see [[changelog]]).
-- **Status:** build passes; 18 pages checked on the local production build, plus colour choice and add-to-cart in a browser. On branch `fix/leash-stock-ai-visibility`, not merged.
-- **Next:** merge and deploy, then check the live leash page and request indexing of the guide.
+- **Status:** build passes; 18 pages checked on the local production build, plus colour choice and add-to-cart in a browser. Merged as PR 6 and checked on the live site.
+- **Next:** request indexing of the guide in Search Console.
 
 ## 2026-12-25 (evening) — mobile LCP on the charm page
 - **Changed:** `ProductPageBody` has one `ProductHero` for collars, leashes and charms; `CharmMobileHero` is now `CharmMobileGallery`; `meta.isMobile` is gone from `ProductPageContext`; `CharmProductContext` starts from the server's `charmVariants`; `Charm3DGalleryTile` starts its scene only in the visible gallery (see [[changelog]]).
