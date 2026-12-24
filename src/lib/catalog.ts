@@ -1,5 +1,6 @@
 import { fixBrandName, getCollars, getCharms, getLeashes, type ShopifyCharm, type ShopifyCollar, type ShopifyCollarVariant } from '@/lib/shopify'
 import { PRODUCT_TRANSLATIONS_EN } from '@/lib/productTranslations'
+import { CHARM_HUB_SLUG } from '@/lib/site-config'
 
 export interface ProductDetail {
   slug: string
@@ -222,7 +223,8 @@ function buildCharmCollectionProduct (charms: ShopifyCharm[], locale: string = '
   const cardImage = first.productFeaturedImage || images[0] || first.image || ''
 
   return applyLocaleOverlay({
-    slug: 'charm-charms',
+    slug: CHARM_HUB_SLUG,
+    // Analytics item id, kept from the old slug so product history stays in one row.
     id: 'charm-charms',
     variantId: first.variantId,
     productType: 'charm',
@@ -406,13 +408,11 @@ export async function getAllProductSlugs (): Promise<ProductSlugEntry[]> {
     add(collar.handle || slugFromProductName(collar.title), collar.updatedAt, undefined, collar.nodeHandle)
   })
 
-  // 'charm-charms' / 'pawcharms-pakabuciai' are collection-style pages spanning every charm
-  // product, so their freshness is the most recently updated charm among them.
+  // The charm hub is a collection-style page spanning every charm product, so its freshness is the most recently updated charm among them.
   const latestCharmUpdate = charms.reduce<string>((latest, charm) => (
     !latest || new Date(charm.updatedAt) > new Date(latest) ? charm.updatedAt : latest
   ), '')
-  add('charm-charms', latestCharmUpdate)
-  add('pawcharms-pakabuciai', latestCharmUpdate)
+  add(CHARM_HUB_SLUG, latestCharmUpdate)
   charms.forEach((charm) => add(slugFromCharmId(charm.id), charm.updatedAt, charm.category === 'icon' ? 'icon' : 'letter'))
 
   leashes.forEach((leash) => {
@@ -424,7 +424,7 @@ export async function getAllProductSlugs (): Promise<ProductSlugEntry[]> {
 }
 
 export async function getProductBySlugAsync (slug: string, locale: string = 'lt'): Promise<ProductDetail | undefined> {
-  if (slug === 'charm-charms' || slug === 'pawcharms-pakabuciai') {
+  if (slug === CHARM_HUB_SLUG) {
     const charms = await getCharms()
     return buildCharmCollectionProduct(charms, locale)
   }
@@ -500,7 +500,7 @@ export async function getRecommendedProductsForProductAsync (product: ProductDet
     addProduct(buildCollarProduct(collar, undefined, locale))
   }
 
-  if (product.slug !== 'charm-charms') {
+  if (product.slug !== CHARM_HUB_SLUG) {
     addProduct(buildCharmCollectionProduct(charms, locale))
   }
 

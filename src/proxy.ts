@@ -25,6 +25,8 @@ const LEGACY_PRODUCT_SLUG_REDIRECTS: Record<string, string> = {
   'roin-leash': 'rozinis-leash',
   'violetin-leash': 'violetinis-leash',
   'tamsiai-mlyna-leash': 'tamsiai-melynas-leash',
+  // Duplicate of the charm hub that the product cards used to link to.
+  'charm-charms': 'pawcharms-pakabuciai',
 };
 
 function slugifyAscii(input: string): string {
@@ -44,15 +46,16 @@ function slugifyAscii(input: string): string {
  */
 function legacyProductSlugRedirect(request: NextRequest): NextResponse | null {
   const { pathname } = request.nextUrl;
-  const match = pathname.match(/^\/products\/([^/]+)$/);
+  const match = pathname.match(/^(\/en)?\/products\/([^/]+)$/);
   if (!match) return null;
 
-  const rawSlug = decodeURIComponent(match[1]);
+  const localePrefix = match[1] ?? '';
+  const rawSlug = decodeURIComponent(match[2]);
 
   const legacySlug = LEGACY_PRODUCT_SLUG_REDIRECTS[rawSlug];
   if (legacySlug) {
     const url = request.nextUrl.clone();
-    url.pathname = `/products/${legacySlug}`;
+    url.pathname = `${localePrefix}/products/${legacySlug}`;
     return NextResponse.redirect(url, 308);
   }
 
@@ -60,7 +63,7 @@ function legacyProductSlugRedirect(request: NextRequest): NextResponse | null {
   if (/^[\x00-\x7F]*$/.test(rawSlug)) return null;
 
   const url = request.nextUrl.clone();
-  url.pathname = `/products/${slugifyAscii(rawSlug)}`;
+  url.pathname = `${localePrefix}/products/${slugifyAscii(rawSlug)}`;
   return NextResponse.redirect(url, 308);
 }
 

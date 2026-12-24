@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { useWindowWidth } from '@/hooks/useWindowWidth';
 import { getCharms, type ShopifyCharm } from '@/lib/shopify';
 import { addLinesToCart } from '@/lib/cart';
+import { CHARM_HUB_SLUG } from '@/lib/site-config';
 import { Eyebrow } from '@/components/storefront/Typography';
 import { DndContext, closestCenter, PointerSensor, useSensor, useSensors, type DragEndEvent } from '@dnd-kit/core';
 import { SortableContext, horizontalListSortingStrategy, useSortable, arrayMove } from '@dnd-kit/sortable';
@@ -52,7 +53,6 @@ function SortableCharmSlot({ id, charm, onRemove }: { id: string; charm: Shopify
 }
 
 const COLLAR_SLUG = 'collar-pawlette-collar';
-const CHARMS_SLUG = 'charm-charms';
 
 export function CharmGrid() {
   const w = useWindowWidth() ?? 1200;
@@ -111,7 +111,7 @@ const [query, setQuery] = useState('');
         quantity: 1,
       }));
       await addLinesToCart(lines);
-      router.push(`/products/${CHARMS_SLUG}`);
+      router.push(`/products/${CHARM_HUB_SLUG}`);
     } finally {
       setAdding(false);
     }
