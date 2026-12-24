@@ -14,28 +14,29 @@ updated: 2026-11-01
 
 ## Current focus
 
-Mobile LCP on the charm page, branch `perf/charm-page-lcp`, going into `main` by pull request on 2026-12-25: 6.1 s → 2.6 s (Lighthouse mobile, local build). The collar and leash fix is live since 2026-12-25 ([PR 4](https://github.com/dzekuza/pawlette-shopify/pull/4)): 2.1 s and 1.8 s on the live pages. See [[changelog]].
+Branch `fix/leash-stock-ai-visibility`, waiting for review as a pull request (Rysard merges): leash stock status, sold-out colours, JSON-LD escaping, nylon guide and `/pavadeliai` text. See [[changelog]].
 
 ## Done recently
 
-- 2026-12-25: collar and leash hero (photo, H1, colours, sizes) is in the server HTML for phones and desktop; 3D loads after the page is idle
-- 2026-12-25: shop facts aligned everywhere, 4.9 badge removed, videos compressed and lazy, leash facts table
-- 2026-11-02: landing unslop pass
+- 2026-12-25: charm, collar and leash heroes render on the server; live mobile LCP about 2 s (PR 4 and PR 5, both live)
+- 2026-12-25: shop facts aligned everywhere, 4.9 badge removed, videos compressed and lazy, leash facts table (live)
 
 ## In progress
 
-- After the charm page merge deploys: measure it live and check the product pages on a real phone
+- The pull request above: not merged, not live
 
 ## Next up
 
+- After it deploys: check that `/products/pawcharms-pavadelis` says InStock on the live page, then request indexing of `/guide/silicone-vs-nylon-dog-collars` in Search Console (Google has not crawled it yet)
+- `/faq` and the home page still claim UV, salt water and chlorine resistance for BioThane; no manufacturer source found for these
 - The charm page HTML is about 590 KB because it carries every charm variant's full data; sending only the fields the picker uses would shrink it
-- Product pages are 62px too wide at exactly 768px (two-column grid with a fixed 440px panel); this was there before the LCP work
-- After deploy: request indexing of `/guide/silicone-vs-nylon-dog-collars` in Search Console
+- Product pages are 62px too wide at exactly 768px (two-column grid with a fixed 440px panel)
 - Paste the updated facts from `docs/ai-chat-prompt.md` into the live chat widget
 - Whole-storefront polish pass (PDP, cart, checkout) not started
 
 ## Blockers & open questions
 
+- Are the pink and yellow leashes really sold out? Shopify says so (2026-12-25)
 - Does the Shopify "5 free charms" discount apply only with a collar? Rysard confirmed collars only (2026-12-25); the Shopify rule is not checked
 - `LANDING_REVIEWS` (used on noindex `/landing-v4`) have no known source
 

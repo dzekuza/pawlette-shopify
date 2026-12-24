@@ -56,6 +56,7 @@ export function ProductCard ({ product, href: hrefProp, listName, index = 0 }: P
   const price = product.price
   const originalPrice = product.originalPrice
   const productType = isDetail ? product.productType : 'collar'
+  const soldOut = isDetail && !product.availableForSale
   // Free charms come with collars only, never with a leash or a charm.
   const features = productType === 'collar'
     ? [t.charmsIncluded.replace('{count}', String(FREE_CHARMS)), ...t.features.collar]
@@ -71,6 +72,11 @@ export function ProductCard ({ product, href: hrefProp, listName, index = 0 }: P
         <CatalogCardMedia alt={title} background={background} image={product.image} images={isDetail ? product.images : undefined} className='rounded-[16px]' />
         <CatalogCardBody className='gap-2.5 px-0 pb-0 pt-0'>
           <ul className='m-0 flex list-none flex-wrap gap-1.5 p-0'>
+            {soldOut && (
+              <li className='inline-flex items-center rounded-full bg-bark px-2.5 py-1.5 font-sans text-[12px] font-medium leading-none text-cream'>
+                {t.soldOut}
+              </li>
+            )}
             {features.map((feature) => (
               <li
                 key={feature}

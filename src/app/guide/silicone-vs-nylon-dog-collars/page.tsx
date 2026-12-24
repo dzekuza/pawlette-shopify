@@ -1,3 +1,4 @@
+import { serializeJsonLd } from '@/lib/json-ld';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { LandingFooter } from '@/components/landing/LandingFooter';
@@ -43,54 +44,49 @@ const comparisonSchema = {
     {
       '@type': 'ListItem',
       position: 1,
-      item: {
-        '@type': 'Product',
-        name: 'BioThane šuns antkaklis',
-        description: 'Vandeniui atsparus, kvapų nesugeriantis, lengvai valomas BioThane antkaklis su prisegamų pakabukų sistema',
-        material: 'BioThane webbing',
-      },
+      name: 'BioThane šuns antkaklis',
+      description: 'Vandeniui atsparus, lengvai valomas antkaklis iš TPU arba PVC dengtos poliesterio juostos',
     },
     {
       '@type': 'ListItem',
       position: 2,
-      item: {
-        '@type': 'Product',
-        name: 'Nailoninis šuns antkaklis',
-        description: 'Lengvas austas nailoninis antkaklis, siūlomas įvairiais raštais',
-        material: 'Nylon',
-      },
+      name: 'Nailoninis šuns antkaklis',
+      description: 'Lengvas austas nailoninis antkaklis, siūlomas įvairiais raštais',
     },
   ],
 };
 
+/** Manufacturer FAQ: source for the coating, care and DEET statements on this page. */
+const BIOTHANE_FAQ_URL = 'https://www.biothaneusa.com/about-us/faqs/';
+
 const COMPARISON = [
   {
     criterion: 'Atsparumas vandeniui',
-    biothane: '✓ Visiškai atsparus vandeniui. Nesugeria vandens, purvo ar baseino chemikalų.',
-    nylon: '✗ Sugerio vandenį. Po maudynių ilgai lieka drėgnas ir gali imti skleisti kvapą.',
+    biothane: '✓ Danga nepraleidžia vandens, todėl juosta nepermirksta.',
+    nylon: '✗ Sugeria vandenį. Po maudynių ilgiau lieka drėgnas ir gali imti skleisti kvapą.',
     winner: 'biothane',
   },
   {
     criterion: 'Atsparumas kvapams',
-    biothane: '✓ Neporėtas paviršius. Kvapai neįsigeria į medžiagą.',
-    nylon: '✗ Pluoštai laikui bėgant kaupia bakterijas ir kvapus, ypač aktyvių šunų atveju.',
+    biothane: '✓ Lygi danga nesugeria vandens, todėl kvapai kaupiasi lėčiau.',
+    nylon: '✗ Tarp pluoštų ilgainiui kaupiasi purvas ir kvapai, ypač jei šuo dažnai šlampa.',
     winner: 'biothane',
   },
   {
     criterion: 'Priežiūra',
-    biothane: '✓ Pakanka nuvalyti drėgna šluoste arba nuskalauti po čiaupu. Išdžiūsta per kelias sekundes.',
+    biothane: '✓ Pakanka nuvalyti drėgna šluoste arba nuplauti šiltu vandeniu su muilu.',
     nylon: '△ Reikia plauti ir visiškai išdžiovinti, kad neatsirastų nemalonus kvapas.',
     winner: 'biothane',
   },
   {
     criterion: 'Patvarumas',
-    biothane: '✓ Atsparus UV spinduliams, sūriam vandeniui ir daugumai chemikalų. Neirsta.',
-    nylon: '△ Kokybiškas nailonas patvarus, tačiau kraštai ilgainiui gali susidėvėti.',
-    winner: 'biothane',
+    biothane: '✓ Tvirtumą suteikia poliesterio pagrindas, danga saugo jį nuo vandens ir purvo. Repelentai su DEET gali palikti dėmių.',
+    nylon: '✓ Kokybiškas nailonas taip pat tvirtas, tačiau kraštai ilgainiui gali apšiurti.',
+    winner: 'tie',
   },
   {
     criterion: 'Patogumas',
-    biothane: '✓ Minkštas ir lankstus. Lygus paviršius nesuvelia kailio aplink kaklą.',
+    biothane: '✓ Minkštas ir lankstus. Lygus paviršius mažiau velia kailį aplink kaklą.',
     nylon: '✓ Lengvas ir lankstus. Kai kuriems šunims patinka mažesnis svoris.',
     winner: 'tie',
   },
@@ -102,7 +98,7 @@ const COMPARISON = [
   },
   {
     criterion: 'Kaina',
-    biothane: '△ Kokybiški variantai dažniausiai kainuoja 20–45 €.',
+    biothane: '△ Dažniausiai brangesnis: maždaug nuo 16 € iki 45 €.',
     nylon: '✓ Platus pasirinkimas — nuo 5 € iki 30 € ir daugiau.',
     winner: 'nylon',
   },
@@ -122,15 +118,15 @@ export default function ComparisonPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(comparisonSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(comparisonSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
       />
 
       <div className="bg-cream min-h-dvh">
@@ -150,7 +146,7 @@ export default function ComparisonPage() {
           </DisplayHeading>
 
           <p className="text-[17px] text-bark-light leading-[1.7] mb-4">
-            Šuniui, kuris dažnai maudosi ar bėgioja per purvą, praktiškesnis biotano antkaklis: jis nesugeria vandens ir kvapų, o nuvalomas drėgna šluoste. Nailonas tinka, jei svarbiau mažesnė kaina, svoris ar raštai. Biotanu lietuviškai vadinama BioThane juosta.
+            Šuniui, kuris dažnai maudosi ar bėgioja per purvą, praktiškesnis biotano antkaklis: jis nesugeria vandens ir nuvalomas drėgna šluoste. Nailonas tinka, jei svarbiau mažesnė kaina, svoris ar raštai. Biotanu lietuviškai vadinama BioThane juosta.
           </p>
 
           <p className="text-sm text-bark-muted mb-12">
@@ -160,21 +156,21 @@ export default function ComparisonPage() {
           {/* Comparison table */}
           <DisplayHeading as="h2" size="compact" className="mb-6">Palyginimas greta</DisplayHeading>
 
-          <div className="rounded-2xl overflow-hidden border border-bark/10 mb-14">
+          <div className="rounded-2xl overflow-x-auto border border-bark/10 mb-14">
             <table className="w-full border-collapse">
               <thead>
                 <tr className="bg-bark">
-                  <th className="px-5 py-[14px] text-left text-xs font-medium text-cream tracking-[0.06em] uppercase w-[22%]">Kriterijus</th>
-                  <th className="px-5 py-[14px] text-left text-xs font-medium text-sage tracking-[0.06em] uppercase w-[39%]">BioThane</th>
-                  <th className="px-5 py-[14px] text-left text-xs font-medium text-cream/50 tracking-[0.06em] uppercase w-[39%]">Nailonas</th>
+                  <th className="px-2.5 md:px-5 py-[14px] text-left text-xs font-medium text-cream tracking-[0.06em] uppercase w-[22%]">Kriterijus</th>
+                  <th className="px-2.5 md:px-5 py-[14px] text-left text-xs font-medium text-sage tracking-[0.06em] uppercase w-[39%]">BioThane</th>
+                  <th className="px-2.5 md:px-5 py-[14px] text-left text-xs font-medium text-cream/50 tracking-[0.06em] uppercase w-[39%]">Nailonas</th>
                 </tr>
               </thead>
               <tbody>
                 {COMPARISON.map((row, i) => (
                   <tr key={row.criterion} className={i % 2 === 0 ? "bg-white border-t border-bark/[0.06]" : "bg-cream border-t border-bark/[0.06]"}>
-                    <td className="px-5 py-4 text-sm font-semibold text-bark align-top">{row.criterion}</td>
-                    <td className={`px-5 py-4 text-sm text-interactive-text leading-[1.5] align-top ${row.winner === 'biothane' ? 'bg-sage/10' : ''}`}>{row.biothane}</td>
-                    <td className={`px-5 py-4 text-sm text-bark-light leading-[1.5] align-top ${row.winner === 'nylon' ? 'bg-sage/10' : ''}`}>{row.nylon}</td>
+                    <td className="px-2.5 md:px-5 py-4 text-[13px] md:text-sm font-semibold text-bark align-top">{row.criterion}</td>
+                    <td className={`px-2.5 md:px-5 py-4 text-[13px] md:text-sm text-interactive-text leading-[1.5] align-top ${row.winner === 'biothane' ? 'bg-sage/10' : ''}`}>{row.biothane}</td>
+                    <td className={`px-2.5 md:px-5 py-4 text-[13px] md:text-sm text-bark-light leading-[1.5] align-top ${row.winner === 'nylon' ? 'bg-sage/10' : ''}`}>{row.nylon}</td>
                   </tr>
                 ))}
               </tbody>
@@ -185,19 +181,21 @@ export default function ComparisonPage() {
           <DisplayHeading as="h2" size="compact" className="mb-5">BioThane antkakliai</DisplayHeading>
 
           <p className="text-base text-bark-light leading-[1.7] mb-4">
-            BioThane antkakliai gaminami iš poliuretanu dengtos poliesterio juostos — vandeniui atsparios, lengvai valomos medžiagos. Svarbiausias privalumas yra neporėtas paviršius: į jį neįsigeria vanduo, bakterijos ar kvapai.
+            BioThane antkakliai gaminami iš poliesterio juostos, padengtos TPU arba PVC danga. Poliesteris suteikia tvirtumo, o danga nepraleidžia vandens ir lengvai nusivalo. Gamintojas nurodo, kad medžiagoje nėra latekso, o valyti ją pakanka šiltu vandeniu su muilu (
+            <a href={BIOTHANE_FAQ_URL} target="_blank" rel="noopener" className="text-bark underline underline-offset-4">BioThane gamintojo DUK</a>
+            ).
           </p>
 
           <div className="grid grid-cols-2 gap-4 mb-10">
             <div className="bg-sage/15 rounded-[14px] py-5 px-[22px]">
               <p className="text-sm font-semibold text-interactive-text mb-3 mt-0">Privalumai</p>
-              {['Nesugeria kvapo net dažnai maudantis', 'Nuvalomas per kelias sekundes', 'Kraštai nesišerpetoja ir neirsta', 'Atsparus UV ir sūriam vandeniui', 'Tinka prisegamiems pakabukams', 'Tinka jautriai odai'].map(p => (
+              {['Nesugeria vandens', 'Nuvalomas drėgna šluoste', 'Nereikia ilgai džiovinti po maudynių', 'Be latekso', 'Tinka prisegamiems pakabukams'].map(p => (
                 <p key={p} className="text-sm text-interactive-text mb-1.5 leading-[1.5]">✓ {p}</p>
               ))}
             </div>
             <div className="bg-blossom/15 rounded-[14px] py-5 px-[22px]">
               <p className="text-sm font-semibold text-bark mb-3 mt-0">Ribojimai</p>
-              {['Didesnė pradinė kaina nei bazinio nailono', 'Mažiau raštų pasirinkimo', 'Rečiau sutinkamas pigesnėse gyvūnų prekių parduotuvėse'].map(p => (
+              {['Didesnė pradinė kaina nei bazinio nailono', 'Mažiau raštų pasirinkimo', 'Rečiau sutinkamas pigesnėse gyvūnų prekių parduotuvėse', 'Repelentai su DEET gali palikti dėmių', 'Kai kurios spalvos gali dažyti kitus paviršius'].map(p => (
                 <p key={p} className="text-sm text-bark-light mb-1.5 leading-[1.5]">△ {p}</p>
               ))}
             </div>
@@ -219,7 +217,7 @@ export default function ComparisonPage() {
             </div>
             <div className="bg-blossom/15 rounded-[14px] py-5 px-[22px]">
               <p className="text-sm font-semibold text-bark mb-3 mt-0">Ribojimai</p>
-              {['Sugerio vandenį ir lėčiau džiūsta', 'Pluoštai ilgainiui kaupia bakterijas ir kvapus', 'Kraštai gali irti intensyviai naudojant', 'Gali velti ilgesnį kailį'].map(p => (
+              {['Sugeria vandenį ir lėčiau džiūsta', 'Tarp pluoštų ilgainiui kaupiasi purvas ir kvapai', 'Kraštai gali apšiurti intensyviai naudojant', 'Gali velti ilgesnį kailį'].map(p => (
                 <p key={p} className="text-sm text-bark-light mb-1.5 leading-[1.5]">△ {p}</p>
               ))}
             </div>
@@ -229,7 +227,7 @@ export default function ComparisonPage() {
           <DisplayHeading as="h2" size="compact" className="mb-4">Ką rinktis?</DisplayHeading>
 
           <p className="text-base text-bark-light leading-[1.7] mb-4">
-            <strong className="text-bark">Rinkitės BioThane, jei:</strong> jūsų šuo maudosi, dažnai išsipurvina ar turi jautrią odą. Vien atsparumas vandeniui ir kvapams dažnai pateisina didesnę kainą.
+            <strong className="text-bark">Rinkitės BioThane, jei:</strong> jūsų šuo dažnai maudosi ar išsipurvina ir norite antkaklio, kurį užtenka nušluostyti.
           </p>
 
           <p className="text-base text-bark-light leading-[1.7] mb-4">
@@ -237,7 +235,8 @@ export default function ComparisonPage() {
           </p>
 
           <p className="text-base text-bark-light leading-[1.7] mb-14">
-            Daugumai aktyvių šunų BioThane ilgainiui yra geresnė investicija — antkaklis tarnauja ilgiau ir iš tiesų išlieka švarus, o ne tik atrodo švariai.
+            Jei šuo dažnai šlampa, BioThane paprastai praktiškesnis. Jei sušlampa retai, kokybiškas nailonas tarnaus taip pat gerai. Mūsų pačių gaminamą variantą rasite čia:{' '}
+            <Link href="/products/pawcharms-antkaklis" className="text-bark underline underline-offset-4">PawsCharm BioThane antkaklis su vardu</Link>.
           </p>
 
           {/* Related guide */}
@@ -254,10 +253,10 @@ export default function ComparisonPage() {
               Išbandykite BioThane antkaklį
             </p>
             <p className="text-[15px] text-cream/60 mb-7 mt-0">
-              Atsparus vandeniui, nesugeriantis kvapų ir personalizuojamas pakabukais. Sukurtas Vilniuje.
+              Atsparus vandeniui, lengvai valomas ir personalizuojamas pakabukais. Pagamintas rankomis Vilniuje.
             </p>
-            <PrimaryButton href="/products" variant="sage" size="lg">
-              Kurti antkaklį →
+            <PrimaryButton href="/products/pawcharms-antkaklis" variant="sage" size="lg">
+              Peržiūrėti BioThane antkaklį
             </PrimaryButton>
           </div>
 

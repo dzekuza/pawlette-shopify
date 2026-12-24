@@ -19,6 +19,11 @@ Entry format:
 - **Next:** the first thing to do next session
 ```
 
+## 2026-12-25 (night) — leash stock, JSON-LD escaping, guide and leash page
+- **Changed:** `catalog.ts` (`pickRepresentative`), `useCollarConfigurator`, `ConfiguratorSections`, `ProductCard`, `api/cart-upsell`, new `lib/json-ld.ts` and `lib/leash-faq.ts`, `/pavadeliai`, the nylon guide (see [[changelog]]).
+- **Status:** build passes; 18 pages checked on the local production build, plus colour choice and add-to-cart in a browser. On branch `fix/leash-stock-ai-visibility`, not merged.
+- **Next:** merge and deploy, then check the live leash page and request indexing of the guide.
+
 ## 2026-12-25 (evening) — mobile LCP on the charm page
 - **Changed:** `ProductPageBody` has one `ProductHero` for collars, leashes and charms; `CharmMobileHero` is now `CharmMobileGallery`; `meta.isMobile` is gone from `ProductPageContext`; `CharmProductContext` starts from the server's `charmVariants`; `Charm3DGalleryTile` starts its scene only in the visible gallery (see [[changelog]]).
 - **Status:** build and lint pass. Median of 3 mobile Lighthouse runs: LCP 6.1 → 2.6 s (LT), 5.1 → 2.5 s (EN). Letters, size switch, 3D preview and add-to-cart checked on phone and desktop; collar and leash flows rechecked. The collar and leash fix was merged and is live. Goes into `main` by pull request from `perf/charm-page-lcp`; not tested on a real phone.

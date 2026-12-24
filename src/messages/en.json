@@ -313,6 +313,7 @@
     },
     "card": {
       "charmsIncluded": "{count} charms included",
+      "soldOut": "Sold out",
       "features": {
         "collar": [
           "Waterproof and dirt-resistant",
@@ -515,6 +516,7 @@
       "addedToCart": "✓ Added to cart!",
       "buyPlain": "Buy · {price}",
       "selectOptionsToBuy": "Select color and size to buy",
+      "soldOut": "Sold out",
       "buyWithCharms": "{count, plural, one {Buy with # charm · {price}} other {Buy with # charms · {price}}}",
       "stepSummarySkipped": "Skipped",
       "stepSummaryCharms": "{count, plural, one {# charm} other {# charms}}",

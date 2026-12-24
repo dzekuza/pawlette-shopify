@@ -1,8 +1,10 @@
+import { serializeJsonLd } from '@/lib/json-ld'
 import type { Metadata } from 'next'
 import { getLeashes } from '@/lib/shopify'
 import { buildLeashProduct } from '@/lib/catalog'
 import { PavadeliaiPageContent } from '@/components/products/PavadeliaiPageContent'
 import { buildBreadcrumbSchema } from '@/lib/guide-schema'
+import { LEASH_FAQ_LT } from '@/lib/leash-faq'
 import { SITE_URL } from '@/lib/seo'
 import type { ProductDetail } from '@/lib/catalog'
 
@@ -31,40 +33,11 @@ export const metadata: Metadata = {
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: 'Koks pavadėlio ilgis tinka mano šuniui?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'PawsCharm pavadėlis yra vieno ilgio – 1,5 m. Toks ilgis patogus kasdieniams pasivaikščiojimams mieste ir parke. Juostos plotis – 20 mm.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Ar pavadėlis atsparus vandeniui?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Taip. Pavadėlis pagamintas iš BioThane juostos, todėl atlaiko lietų, balas ir purviną žolę — pakanka nuvalyti drėgna šluoste, ir jis vėl atrodo kaip naujas.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Ar galima derinti pavadėlį su antkakliu pagal spalvą?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Taip. Pavadėliai gaminami tomis pačiomis spalvomis kaip PawsCharm antkakliai, todėl galite lengvai suderinti visą rinkinį — antkaklį, pavadėlį ir pakabukus.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Kaip prižiūrėti BioThane pavadėlį?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Priežiūra minimali — nuvalykite drėgna šluoste arba nuskalaukite po čiaupu ir leiskite išdžiūti. BioThane nereikia jokios specialios priežiūros ar impregnavimo, priešingai nei odiniams ar nailoniniams pavadėliams.',
-      },
-    },
-  ],
+  mainEntity: LEASH_FAQ_LT.map(({ title, content }) => ({
+    '@type': 'Question',
+    name: title,
+    acceptedAnswer: { '@type': 'Answer', text: content },
+  })),
 }
 
 function buildCollectionSchema (products: ProductDetail[]) {
@@ -95,15 +68,15 @@ export default async function PavadeliaiPage () {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(collectionSchema) }}
       />
       <PavadeliaiPageContent leashes={products} />
     </>

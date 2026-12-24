@@ -313,6 +313,7 @@
     },
     "card": {
       "charmsIncluded": "{count} pakabukai įskaičiuoti",
+      "soldOut": "Išparduota",
       "features": {
         "collar": [
           "Atsparus vandeniui ir purvui",
@@ -515,6 +516,7 @@
       "addedToCart": "✓ Pridėta į krepšelį!",
       "buyPlain": "Pirkti · {price}",
       "selectOptionsToBuy": "Pasirinkite spalvą ir dydį",
+      "soldOut": "Išparduota",
       "buyWithCharms": "{count, plural, one {Pirkti su # pakabuku · {price}} few {Pirkti su # pakabukais · {price}} other {Pirkti su # pakabukais · {price}}}",
       "stepSummarySkipped": "Praleista",
       "stepSummaryCharms": "{count, plural, one {# pakabukas} few {# pakabukai} other {# pakabukai}}",
