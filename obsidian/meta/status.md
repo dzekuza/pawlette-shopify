@@ -14,20 +14,22 @@ updated: 2026-11-01
 
 ## Current focus
 
-SEO audit fixes on branch `fix/shop-facts-videos-biotanas` (pushed, not merged or deployed): shop facts, product-page video weight, "biotanas" wording. See [[changelog]].
+Mobile LCP on collar and leash pages, branch `perf/product-page-lcp` (local worktree, not pushed or deployed): 8.6 s → 2.2 s on the collar page, 5.7 s → 2.2 s on the leash page (Lighthouse mobile, local build). It builds on `fix/shop-facts-videos-biotanas`, which is merged into local `main` only. See [[changelog]].
 
 ## Done recently
 
+- 2026-12-25: collar and leash hero (photo, H1, colours, sizes) is in the server HTML for phones and desktop; 3D loads after the page is idle
 - 2026-12-25: shop facts aligned everywhere, 4.9 badge removed, videos compressed and lazy, leash facts table
 - 2026-11-02: landing unslop pass
 
 ## In progress
 
-- Review, merge and deploy the branch above
+- Review, merge and deploy the two branches above, then measure LCP again on the live site
 
 ## Next up
 
-- Mobile LCP on product pages is still 8–9 s in lab tests: the content paints only after JS runs (render delay), not because of video
+- The charm page (`/products/pawcharms-pakabuciai`) still picks its phone or desktop layout in JS, so phones get the desktop layout first
+- Product pages are 62px too wide at exactly 768px (two-column grid with a fixed 440px panel); this was there before the LCP work
 - After deploy: request indexing of `/guide/silicone-vs-nylon-dog-collars` in Search Console
 - Paste the updated facts from `docs/ai-chat-prompt.md` into the live chat widget
 - Whole-storefront polish pass (PDP, cart, checkout) not started

@@ -19,6 +19,11 @@ Entry format:
 - **Next:** the first thing to do next session
 ```
 
+## 2026-12-25 (later) — mobile LCP on collar and leash pages
+- **Changed:** `useCollarConfigurator` takes server-loaded `initialItems` (`getConfiguratorItems` in `lib/catalog.ts`); `ProductPageBody` renders one responsive collar/leash hero; `Collar3DGalleryTile` has a photo `poster`; new `useIdleAfterLoad`; `CollarBuyPanel` keeps the server H1 (see [[changelog]]).
+- **Status:** build and lint pass. Median of 3 mobile Lighthouse runs: LCP collar 8.6 → 2.2 s, leash 5.7 → 2.2 s, EN collar 8.4 → 2.0 s, EN leash 5.6 → 2.0 s. Colour, size, letter charms and add-to-cart checked on phone and desktop. Local branch `perf/product-page-lcp`, not pushed or deployed; not tested on a real phone.
+- **Next:** merge and deploy, then measure the live pages.
+
 ## 2026-12-25 — SEO audit fixes: shop facts, video weight, biotanas
 - **Changed:** `ProductCard`, `seo.ts`, `site-config.ts`, `formatEuroPrice`, FAQ, guides, messages, `llms.txt`, `pricing.md`; new `LazyVideo`, `useInViewport`, `optimized-videos.ts`, `public/videos/` (see [[changelog]]).
 - **Status:** build passes; 18 pages checked on the local production build. Collar and leash pages went from about 53 MB to 4 MB in mobile Lighthouse; LCP did not improve (8–9 s). On branch `fix/shop-facts-videos-biotanas`, not merged or deployed.

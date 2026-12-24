@@ -13,6 +13,7 @@ import { ReviewStars } from '@/components/storefront/TestimonialCard'
 import { DisplayHeading } from '@/components/storefront/Typography'
 import { getReviewSummary } from '@/lib/reviews'
 import { VideoCircles } from '@/components/products/configurator/VideoCircles'
+import { useIdleAfterLoad } from '@/hooks/useIdleAfterLoad'
 import { useCollarConfiguratorContext } from '@/components/products/configurator/CollarConfiguratorContext'
 import {
   translateColorLabel,
@@ -66,6 +67,7 @@ function FieldLabel({ label, value }: { label: string; value?: string }) {
 export function ColorSwatches() {
   const tPdp = useTranslations('products.pdp')
   const { state: { configurator: { selectedColor, onColorChange } }, meta: { colorOptions } } = useCollarConfiguratorContext()
+  const pageIdle = useIdleAfterLoad()
   const [previewReady, setPreviewReady] = useState(false)
   const handlePreviewReady = useCallback(() => setPreviewReady(true), [])
   const strapColours = useMemo(() => colorOptions.map((option) => option.strapColour), [colorOptions])
@@ -104,7 +106,7 @@ export function ColorSwatches() {
       </div>
       {/* One shared WebGL canvas over the whole row; pointer events pass through to the buttons. */}
       <div className='pointer-events-none absolute inset-0 z-[5] [&_*]:pointer-events-none!'>
-        <CollarSwatchPreviews strapColours={strapColours} gap={SWATCH_GAP_PX} onReady={handlePreviewReady} />
+        {pageIdle && <CollarSwatchPreviews strapColours={strapColours} gap={SWATCH_GAP_PX} onReady={handlePreviewReady} />}
       </div>
     </div>
   )

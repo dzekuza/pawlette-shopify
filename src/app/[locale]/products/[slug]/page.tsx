@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { SingleProductPageStandard } from '@/components/products/SingleProductPageStandard'
-import { getAllProductSlugs, getProductBySlugAsync } from '@/lib/catalog'
+import { getAllProductSlugs, getConfiguratorItems, getProductBySlugAsync } from '@/lib/catalog'
 import {
   buildProductBreadcrumbJsonLd,
   buildProductFaqSchema,
@@ -109,6 +109,7 @@ export default async function ProductPage ({ params }: ProductPageProps) {
   const productSchema = buildProductJsonLd(product, localeCode)
   const breadcrumbSchema = await buildProductBreadcrumbJsonLd(product, localeCode)
   const faqSchema = await buildProductFaqSchema(product, localeCode)
+  const initialCollars = await getConfiguratorItems(product)
 
   const schemas = (
     <>
@@ -121,7 +122,7 @@ export default async function ProductPage ({ params }: ProductPageProps) {
   return (
     <>
       {schemas}
-      <SingleProductPageStandard product={product} />
+      <SingleProductPageStandard product={product} initialCollars={initialCollars} />
     </>
   )
 }

@@ -78,6 +78,16 @@ export type Collar3DSceneProps = {
   modelPosition?: [number, number, number]
   /** When set, the scene exports a USDZ snapshot (iOS AR Quick Look) and reports its blob URL here; null on failure. */
   onArModelReady?: (url: string | null) => void
+  /** Fires once every model and texture has loaded and the collar is in the scene; pass a stable callback. */
+  onReady?: () => void
+}
+
+/** Rendered next to the suspending models: its effect runs only when all of them have loaded. */
+function SceneReadySignal({ onReady }: { onReady: () => void }) {
+  useEffect(() => {
+    onReady()
+  }, [onReady])
+  return null
 }
 
 export default function Collar3DScene({
@@ -94,6 +104,7 @@ export default function Collar3DScene({
   modelScale = 1,
   modelPosition = [0, 0, 0],
   onArModelReady,
+  onReady,
 }: Collar3DSceneProps) {
   const modelRef = useRef<THREE.Group>(null)
   const containerRef = useRef<HTMLDivElement>(null)
@@ -162,6 +173,7 @@ export default function Collar3DScene({
             />
           )}
           <Environment preset="studio" environmentIntensity={ENV_INTENSITY} />
+          {onReady && <SceneReadySignal onReady={onReady} />}
         </Suspense>
         <OrbitControls
           makeDefault

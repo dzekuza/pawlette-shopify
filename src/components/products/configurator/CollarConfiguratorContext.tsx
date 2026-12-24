@@ -75,7 +75,7 @@ export function CollarConfiguratorProvider({ configurator, name, price, children
       return {
         color: colorName,
         image: representativeVariant?.image || c.image,
-        fallback: COLOR_SWATCHES[colorName] ?? '#E8E3DC',
+        fallback: COLOR_SWATCHES[colorName] ?? (c.color || DEFAULT_STRAP_COLOUR),
         strapColour: c.color || DEFAULT_STRAP_COLOUR,
       }
     })

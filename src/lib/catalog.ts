@@ -459,6 +459,13 @@ export async function getProductBySlugAsync (slug: string, locale: string = 'lt'
   return undefined
 }
 
+/** Every collar (or leash) the product page's configurator needs, loaded on the server. Undefined for charm pages. */
+export async function getConfiguratorItems (product: ProductDetail): Promise<ShopifyCollar[] | undefined> {
+  if (product.productType === 'collar') return getCollars()
+  if (product.productType === 'leash') return getLeashes()
+  return undefined
+}
+
 export async function getRecommendedProductsForProductAsync (product: ProductDetail, limit = 6, locale: string = 'lt'): Promise<ProductDetail[]> {
   const [collars, charms, leashes] = await Promise.all([getCollars(), getCharms(), getLeashes()])
   const recommendations: ProductDetail[] = []
