@@ -282,7 +282,7 @@
         "material": {
           "eyebrow": "Material",
           "heading": "BioThane: a material built to take a beating",
-          "body": "Every collar is stitched from BioThane webbing — waterproof, odor-resistant, and easy to wipe clean with a damp cloth. Sizing adjusts precisely, from a small dog to a large breed. The material resists UV rays, salt water, and daily wear, so a handmade collar keeps its shape and color for years."
+          "body": "Every collar is stitched from BioThane webbing — waterproof, odor-resistant, and easy to wipe clean with a damp cloth. Sizing adjusts precisely, from a small dog to a large breed. A polyester core gives the webbing its strength, so the handmade collar is ready for daily wear."
         }
       },
       "faq": {
@@ -605,7 +605,8 @@
   "shared": {
     "cartUpsell": {
       "addToOrderLabel": "Add to your order",
-      "addAriaLabel": "Add {name} to cart"
+      "addAriaLabel": "Add {name} to cart",
+      "viewAriaLabel": "View {name}"
     },
     "cartDrawer": {
       "dialogAriaLabel": "Cart",

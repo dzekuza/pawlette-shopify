@@ -1,12 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getCollars, getLeashes } from '@/lib/shopify'
+import { fixBrandName, getCollars, getLeashes } from '@/lib/shopify'
 import { buildCollarProduct, buildGroupedLeashProduct } from '@/lib/catalog'
 
 export async function GET(request: NextRequest) {
   const titlesParam = request.nextUrl.searchParams.get('titles') ?? ''
   const cartTitles = titlesParam
     .split(',')
-    .map((title) => title.trim().toLowerCase())
+    // Cart lines carry the raw Shopify title, the catalogue the corrected brand name.
+    .map((title) => fixBrandName(title.trim()).toLowerCase())
     .filter(Boolean)
 
   // Locale is threaded through so buildGroupedLeashProduct/buildCollarProduct

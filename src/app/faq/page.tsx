@@ -45,7 +45,7 @@ const PRODUCT_FAQS: AccordionItem[] = [
     id: 'durability',
     title: 'Kiek patvari BioThane medžiaga?',
     content:
-      'PawsCharm antkakliai sukurti ilgam. BioThane atspari UV spinduliams, sūriam vandeniui, chlorui ir kasdieniam nešiojimui. Ji netrūkinėja ir nenusibraukia taip greitai kaip įprastos medžiagos.',
+      'PawsCharm antkakliai sukurti kasdieniam nešiojimui. Tvirtumą BioThane juostai suteikia poliesterio pagrindas, o danga saugo jį nuo vandens ir purvo. Po pasivaikščiojimo pakanka nuvalyti drėgna šluoste.',
   },
   {
     id: 'charm-compatibility',

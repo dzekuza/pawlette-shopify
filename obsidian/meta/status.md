@@ -14,7 +14,7 @@ updated: 2026-11-01
 
 ## Current focus
 
-Branch `fix/leash-stock-ai-visibility`, waiting for review as a pull request (Rysard merges): leash stock status, sold-out colours, JSON-LD escaping, nylon guide and `/pavadeliai` text. See [[changelog]].
+Branch `fix/faq-claims-cart-upsell`, waiting for review as a pull request (Rysard merges): unsourced BioThane claims out of the FAQ and home, cart upsell recognises misspelled Shopify titles. [PR 6](https://github.com/dzekuza/pawlette-shopify/pull/6) (leash stock, sold-out colours, JSON-LD escaping, nylon guide, `/pavadeliai`) is merged and checked on the live site. See [[changelog]].
 
 ## Done recently
 
@@ -27,11 +27,12 @@ Branch `fix/leash-stock-ai-visibility`, waiting for review as a pull request (Ry
 
 ## Next up
 
-- After it deploys: check that `/products/pawcharms-pavadelis` says InStock on the live page, then request indexing of `/guide/silicone-vs-nylon-dog-collars` in Search Console (Google has not crawled it yet)
-- `/faq` and the home page still claim UV, salt water and chlorine resistance for BioThane; no manufacturer source found for these
+- Request indexing of `/guide/silicone-vs-nylon-dog-collars` in Search Console (Google has not crawled it yet)
+- `/faq`, home and product copy still say BioThane does not absorb odours or stains and keeps its colour for years; the manufacturer says DEET can stain it
 - The charm page HTML is about 590 KB because it carries every charm variant's full data; sending only the fields the picker uses would shrink it
 - Product pages are 62px too wide at exactly 768px (two-column grid with a fixed 440px panel)
 - Paste the updated facts from `docs/ai-chat-prompt.md` into the live chat widget
+- Shopify: all five leash colours use the same blue photo, and the leash title is spelled "PawCharms", which shows in the cart
 - Whole-storefront polish pass (PDP, cart, checkout) not started
 
 ## Blockers & open questions
