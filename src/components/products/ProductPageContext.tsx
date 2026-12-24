@@ -2,7 +2,6 @@
 
 import { createContext, use, useEffect, useState, type ReactNode } from 'react'
 import { useCollarConfigurator, type CollarConfiguratorState } from '@/lib/useCollarConfigurator'
-import { useWindowWidth } from '@/hooks/useWindowWidth'
 import type { ProductDetail } from '@/lib/catalog'
 import type { ShopifyCollar } from '@/lib/shopify'
 import { trackMetaEvent } from '@/components/shared/MetaPixel'
@@ -26,8 +25,6 @@ interface ProductPageActions {
 
 interface ProductPageMeta {
   product: ProductDetail
-  /** Below the md breakpoint, known only after hydration. Charm pages only: the collar/leash hero switches layout in CSS. */
-  isMobile: boolean
   isCollar: boolean
   isLeash: boolean
   isCollarOrLeash: boolean
@@ -60,8 +57,6 @@ interface ProductPageProviderProps {
 
 /** The only place that knows how the product page's configurator, gallery, lightbox and view tracking are managed. */
 export function ProductPageProvider({ product, initialCollars, children }: ProductPageProviderProps) {
-  const isMobile = (useWindowWidth() ?? 1200) < 768
-
   const isCollar = product.productType === 'collar'
   const isLeash = product.productType === 'leash'
   const isCollarOrLeash = isCollar || isLeash
@@ -112,7 +107,6 @@ export function ProductPageProvider({ product, initialCollars, children }: Produ
         actions: { openLightbox: setLightboxIndex, closeLightbox: () => setLightboxIndex(null), setLightboxIndex },
         meta: {
           product,
-          isMobile,
           isCollar,
           isLeash,
           isCollarOrLeash,

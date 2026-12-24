@@ -9,6 +9,12 @@ Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`. Record *why*, not just
 *what*; the diff already covers *what*.
 
+## 2026-12-25 — Charm page paints before JavaScript
+
+- Phones got the desktop layout from the server and redrew it after hydration, and loaded the first photo twice in two sizes. The charm page now uses the same CSS-switched hero as collars and leashes (`ProductHero` in `ProductPageBody`), so no product page picks its layout in JS any more.
+- The size picker is in the first HTML. It used to appear after a browser request and push the page down.
+- Both galleries are in the page, so `Charm3DGalleryTile` starts its 3D scene only in the one that is shown.
+
 ## 2026-12-25 — Collar and leash pages paint before JavaScript
 
 - Cause of the 6–9 s mobile LCP: the server always sent the desktop layout, and the photos, colours and sizes came from a Shopify request made in the browser. Phones redrew the whole hero after hydration, which also caused layout shifts up to 0.154.

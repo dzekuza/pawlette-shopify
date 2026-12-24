@@ -14,7 +14,7 @@ updated: 2026-11-01
 
 ## Current focus
 
-Mobile LCP on collar and leash pages, branch `perf/product-page-lcp`, going into `main` by pull request on 2026-12-25: 8.6 s → 2.2 s on the collar page, 5.7 s → 2.2 s on the leash page (Lighthouse mobile, local build). The same pull request carries `fix/shop-facts-videos-biotanas` (shop facts, video weight, "biotanas"). See [[changelog]].
+Mobile LCP on the charm page, branch `perf/charm-page-lcp`, going into `main` by pull request on 2026-12-25: 6.1 s → 2.6 s (Lighthouse mobile, local build). The collar and leash fix is live since 2026-12-25 ([PR 4](https://github.com/dzekuza/pawlette-shopify/pull/4)): 2.1 s and 1.8 s on the live pages. See [[changelog]].
 
 ## Done recently
 
@@ -24,11 +24,11 @@ Mobile LCP on collar and leash pages, branch `perf/product-page-lcp`, going into
 
 ## In progress
 
-- After the merge deploys: measure LCP again on the live site and check a real phone
+- After the charm page merge deploys: measure it live and check the product pages on a real phone
 
 ## Next up
 
-- The charm page (`/products/pawcharms-pakabuciai`) still picks its phone or desktop layout in JS, so phones get the desktop layout first
+- The charm page HTML is about 590 KB because it carries every charm variant's full data; sending only the fields the picker uses would shrink it
 - Product pages are 62px too wide at exactly 768px (two-column grid with a fixed 440px panel); this was there before the LCP work
 - After deploy: request indexing of `/guide/silicone-vs-nylon-dog-collars` in Search Console
 - Paste the updated facts from `docs/ai-chat-prompt.md` into the live chat widget
