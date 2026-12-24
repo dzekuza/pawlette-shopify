@@ -82,6 +82,7 @@ const LEASH_COLOR_FEM_TO_MASC_LT: Record<string, string> = {
   Rožinė: 'Rožinis',
   Violetinė: 'Violetinis',
   Mėlyna: 'Mėlynas',
+  'Tamsiai mėlyna': 'Tamsiai mėlynas',
 }
 
 // Localizes charm/leash display names sourced verbatim from Shopify variant titles
@@ -352,8 +353,13 @@ export function buildLeashProduct (leash: ShopifyCollar, opts?: { useParentMedia
   }, locale)
 }
 
+/** The variant that stands for a whole product: the first one in stock, so one sold-out colour never marks the product sold out. */
+function pickRepresentative (variants: ShopifyCollar[]): ShopifyCollar | undefined {
+  return variants.find((variant) => variant.availableForSale) ?? variants[0]
+}
+
 export function buildGroupedLeashProduct (leashes: ShopifyCollar[], locale: string = 'lt'): ProductDetail {
-  const base = leashes[0]
+  const base = pickRepresentative(leashes) ?? leashes[0]
   const allColors = [...new Set(leashes.flatMap(l => l.colors))]
   const allVariants = leashes.flatMap(l => l.variants)
   return {
@@ -446,14 +452,14 @@ export async function getProductBySlugAsync (slug: string, locale: string = 'lt'
   if (collar) return buildCollarProduct(collar, undefined, locale)
 
   // Raw Shopify product handle (e.g. "pawcharms-antkaklis") — use the main product's own image/description, not a color variant's
-  const parentCollar = collars.find((c) => c.nodeHandle === collarHandle || c.nodeHandle === slug)
+  const parentCollar = pickRepresentative(collars.filter((c) => c.nodeHandle === collarHandle || c.nodeHandle === slug))
   if (parentCollar) return buildCollarProduct(parentCollar, { useParentMedia: true, slugOverride: parentCollar.nodeHandle || slug }, locale)
 
   const leashes = await getLeashes()
   const directLeash = leashes.find((l) => l.handle === slug || l.id === slug)
   if (directLeash) return buildLeashProduct(directLeash, undefined, locale)
 
-  const parentLeash = leashes.find((l) => l.nodeHandle === slug)  // parent handle fallback (e.g. "pawlette-leash")
+  const parentLeash = pickRepresentative(leashes.filter((l) => l.nodeHandle === slug))  // parent handle fallback (e.g. "pawlette-leash")
   if (parentLeash) return buildLeashProduct(parentLeash, { useParentMedia: true, slugOverride: parentLeash.nodeHandle || slug }, locale)
 
   return undefined

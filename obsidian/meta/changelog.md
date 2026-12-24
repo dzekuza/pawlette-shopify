@@ -9,6 +9,14 @@ Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`. Record *why*, not just
 *what*; the diff already covers *what*.
 
+## 2026-12-25 — Correct leash stock, sold-out colours, safer JSON-LD, sourced BioThane claims
+
+- The main leash page told search engines OutOfStock because it copied the first colour (pink), which is sold out. Parent pages now stand on the first colour in stock (`pickRepresentative` in `catalog.ts`), so they are OutOfStock only when every colour is.
+- Sold-out colours are struck through in the picker, "Išparduota" shows on cards and on the disabled buy button. Before, nothing in the shop showed it and pink could be added. The cart upsell offers only colours in stock; it used to preselect pink.
+- All JSON-LD goes through `serializeJsonLd` (`lib/json-ld.ts`), which escapes `<`, so a `</script>` in a Shopify product name cannot break out of the tag.
+- Nylon guide: fixed "Sugerio", removed claims without a source (never frays, most chemicals, dries in seconds, sensitive skin), added the manufacturer FAQ as source and the DEET and colour transfer limits, linked the collar page. The table scrolls on phones; it used to be cut off.
+- `/pavadeliai`: price, colours with stock, delivery and returns in the facts table, from Shopify and `site-config.ts`; link to the leash product page. The FAQ and its schema share `lib/leash-faq.ts`.
+
 ## 2026-12-25 — Charm page paints before JavaScript
 
 - Phones got the desktop layout from the server and redrew it after hydration, and loaded the first photo twice in two sizes. The charm page now uses the same CSS-switched hero as collars and leashes (`ProductHero` in `ProductPageBody`), so no product page picks its layout in JS any more.

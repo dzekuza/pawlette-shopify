@@ -25,10 +25,14 @@ export async function GET(request: NextRequest) {
     cartTitles.includes(collar.title.toLowerCase()) || cartTitles.includes((collar.parentTitle ?? '').toLowerCase())
   )
 
-  const product = !hasLeashInCart && leashes.length > 0
-    ? buildGroupedLeashProduct(leashes, locale)
-    : !hasCollarInCart && collars.length > 0
-      ? buildCollarProduct(collars[0], undefined, locale)
+  // Only offer colours the shopper can actually buy.
+  const leashesInStock = leashes.filter((leash) => leash.availableForSale)
+  const collarInStock = collars.find((collar) => collar.availableForSale)
+
+  const product = !hasLeashInCart && leashesInStock.length > 0
+    ? buildGroupedLeashProduct(leashesInStock, locale)
+    : !hasCollarInCart && collarInStock
+      ? buildCollarProduct(collarInStock, undefined, locale)
       : null
 
   if (!product) return NextResponse.json({ product: null })

@@ -63,8 +63,20 @@ function FieldLabel({ label, value }: { label: string; value?: string }) {
   )
 }
 
+/** Diagonal strike over a sold-out option. Sits above the 3D preview canvas (z-5). */
+function SoldOutStrike() {
+  return (
+    <span aria-hidden='true' className='absolute inset-0 z-10 bg-white/50'>
+      <svg viewBox='0 0 100 100' preserveAspectRatio='none' className='h-full w-full stroke-bark/50'>
+        <line x1='0' y1='100' x2='100' y2='0' strokeWidth='1.5' vectorEffect='non-scaling-stroke' />
+      </svg>
+    </span>
+  )
+}
+
 /** The colour swatch row on its own (no label) — reused by <Colors /> and the guided stepper. */
 export function ColorSwatches() {
+  const t = useTranslations('products.configurator')
   const tPdp = useTranslations('products.pdp')
   const { state: { configurator: { selectedColor, onColorChange } }, meta: { colorOptions } } = useCollarConfiguratorContext()
   const pageIdle = useIdleAfterLoad()
@@ -76,17 +88,20 @@ export function ColorSwatches() {
       <div className='flex gap-2.5'>
         {colorOptions.map((option) => {
           const isSelected = option.color === selectedColor
+          const colorName = translateColorLabel(tPdp, option.color)
+          const label = option.soldOut ? `${colorName} (${t('soldOut')})` : colorName
           return (
             <button
               key={option.color}
               type='button'
-              title={translateColorLabel(tPdp, option.color)}
+              title={label}
               onClick={() => onColorChange(option.color)}
               className={cn(
                 'relative flex aspect-square min-w-0 flex-1 items-center justify-center overflow-hidden rounded-2xl border-2 bg-surface-2 p-0 transition-[border-color,transform] duration-200 ease-out active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage',
-                isSelected ? 'border-bark' : 'border-transparent hover:-translate-y-0.5 hover:border-bark/25',
+                isSelected ? 'border-bark' : 'border-transparent hover:border-bark/25',
+                !isSelected && !option.soldOut && 'hover:-translate-y-0.5',
               )}
-              aria-label={option.color}
+              aria-label={label}
               aria-pressed={isSelected}
             >
               {/* Colour dot shown until the 3D collar has loaded, then fades out. */}
@@ -95,6 +110,7 @@ export function ColorSwatches() {
                 style={{ background: option.fallback }}
                 className={cn('h-1/2 w-1/2 rounded-full transition-opacity duration-300', previewReady && 'opacity-0')}
               />
+              {option.soldOut && <SoldOutStrike />}
               {isSelected && (
                 <span className='absolute bottom-1 right-1 z-10 flex h-5 w-5 items-center justify-center rounded-full bg-bark text-cream'>
                   <Check className='h-3 w-3' strokeWidth={3} aria-hidden='true' />
@@ -116,11 +132,13 @@ export function ColorSwatches() {
 export function Colors() {
   const t = useTranslations('products.configurator')
   const tPdp = useTranslations('products.pdp')
-  const { state: { configurator: { selectedColor } }, meta: { hasColors } } = useCollarConfiguratorContext()
+  const { state: { configurator: { selectedColor } }, meta: { hasColors, colorOptions } } = useCollarConfiguratorContext()
   if (!hasColors) return null
+  const colorName = selectedColor ? translateColorLabel(tPdp, selectedColor) : undefined
+  const soldOut = colorOptions.some((option) => option.color === selectedColor && option.soldOut)
   return (
     <div>
-      <FieldLabel label={t('chooseColor')} value={selectedColor ? translateColorLabel(tPdp, selectedColor) : undefined} />
+      <FieldLabel label={t('chooseColor')} value={soldOut ? `${colorName} · ${t('soldOut')}` : colorName} />
       <ColorSwatches />
     </div>
   )
@@ -129,21 +147,24 @@ export function Colors() {
 /** The size buttons plus the "how to measure" link on their own (no label) — reused by <Sizes /> and the guided stepper. */
 export function SizeOptions() {
   const t = useTranslations('products.configurator')
-  const { state: { configurator: { collar, selectedSize, onSizeChange } }, actions: { openFitGuide } } = useCollarConfiguratorContext()
+  const { state: { configurator: { collar, selectedSize, onSizeChange, isSizeSoldOut } }, actions: { openFitGuide } } = useCollarConfiguratorContext()
   return (
     <div className='flex flex-col gap-3'>
       <div className='flex gap-1 rounded-2xl bg-surface-2 p-1'>
         {(collar?.sizes ?? []).map((s) => {
           const isSelected = s === selectedSize
+          const soldOut = isSizeSoldOut(s)
           return (
             <button
               key={s}
               type='button'
               onClick={() => onSizeChange(s)}
               aria-pressed={isSelected}
+              aria-label={soldOut ? `${s} (${t('soldOut')})` : undefined}
               className={cn(
                 'min-w-0 flex-1 rounded-xl px-2 py-2.5 text-sm font-semibold transition-[background-color,color,transform] duration-200 ease-out active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage',
                 isSelected ? 'bg-bark text-cream' : 'text-bark hover:bg-white',
+                soldOut && 'line-through opacity-60',
               )}
             >
               {s}
@@ -207,10 +228,12 @@ export function Charms() {
 /** Add-to-cart — label reflects any charms already picked so the payoff of customizing is visible at purchase. */
 export function AddToCart() {
   const t = useTranslations('products.configurator')
-  const { state: { configurator: { selectedCollarCharmCount, canAddToCart }, added }, actions: { addToCart: handleAddToCart }, meta: { price } } = useCollarConfiguratorContext()
+  const { state: { configurator: { selectedCollarCharmCount, canAddToCart, isSoldOut }, added }, actions: { addToCart: handleAddToCart }, meta: { price } } = useCollarConfiguratorContext()
   return (
     <PrimaryButton variant='sage' size='lg' fullWidth className='h-14 text-base font-semibold' onClick={handleAddToCart} disabled={!canAddToCart}>
-      {!canAddToCart
+      {isSoldOut
+        ? t('soldOut')
+        : !canAddToCart
         ? t('selectOptionsToBuy')
         : added
         ? t('addedToCart')

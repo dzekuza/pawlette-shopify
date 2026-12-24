@@ -5,14 +5,16 @@ import { LandingFooter } from '@/components/landing/LandingFooter'
 import { useCartCount } from '@/hooks/useCartCount'
 import type { ProductDetail } from '@/lib/catalog'
 import { ProductCard } from './ProductCard'
+import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { PageHero } from '@/components/storefront/PageHero'
 import { useWindowWidth } from '@/hooks/useWindowWidth'
 import { useViewItemList } from '@/hooks/useViewItemList'
 import { Accordion } from '@/components/shared/Accordion'
-import type { AccordionItem } from '@/components/shared/Accordion'
 import { PrimaryButton } from '@/components/shared/PrimaryButton'
 import { BodyCopy, DisplayHeading, Eyebrow } from '@/components/storefront/Typography'
+import { LEASH_FAQ_LT } from '@/lib/leash-faq'
+import { FREE_SHIPPING_THRESHOLD_TEXT, SHIPPING_COST } from '@/lib/site-config'
 
 interface Props {
   leashes: ProductDetail[]
@@ -29,32 +31,25 @@ const LEASH_FACTS = [
   { label: 'Pagaminta', value: 'Rankomis Vilniuje' },
 ] as const
 
-const FAQ_ITEMS: AccordionItem[] = [
-  {
-    id: 'length',
-    title: 'Koks pavadėlio ilgis tinka mano šuniui?',
-    content:
-      'PawsCharm pavadėlis yra vieno ilgio – 1,5 m. Toks ilgis patogus kasdieniams pasivaikščiojimams mieste ir parke. Juostos plotis – 20 mm.',
-  },
-  {
-    id: 'waterproof',
-    title: 'Ar pavadėlis atsparus vandeniui?',
-    content:
-      'Taip. Pavadėlis pagamintas iš BioThane juostos, todėl atlaiko lietų, balas ir purviną žolę — pakanka nuvalyti drėgna šluoste, ir jis vėl atrodo kaip naujas.',
-  },
-  {
-    id: 'color-match',
-    title: 'Ar galima derinti pavadėlį su antkakliu pagal spalvą?',
-    content:
-      'Taip. Pavadėliai gaminami tomis pačiomis spalvomis kaip PawsCharm antkakliai, todėl galite lengvai suderinti visą rinkinį — antkaklį, pavadėlį ir pakabukus.',
-  },
-  {
-    id: 'care',
-    title: 'Kaip prižiūrėti BioThane pavadėlį?',
-    content:
-      'Priežiūra minimali — nuvalykite drėgna šluoste arba nuskalaukite po čiaupu ir leiskite išdžiūti. BioThane nereikia jokios specialios priežiūros ar impregnavimo, priešingai nei odiniams ar nailoniniams pavadėliams.',
-  },
-]
+/** Parent product page, used when Shopify returns no leashes. */
+const LEASH_PRODUCT_SLUG = 'pawcharms-pavadelis'
+
+const formatEuro = (value: number) => `${value.toFixed(2).replace('.', ',')} €`
+
+/** Price, colours and delivery come from Shopify and site-config, so they never drift from the shop. */
+function buildShopFacts (leashes: ProductDetail[]) {
+  const colours = leashes
+    .filter((leash) => leash.colorLabel)
+    .map((leash) => leash.availableForSale ? leash.colorLabel : `${leash.colorLabel} (išparduota)`)
+    .join(', ')
+  return [
+    ...(leashes[0] ? [{ label: 'Kaina', value: leashes[0].price }] : []),
+    ...(colours ? [{ label: 'Spalvos', value: colours }] : []),
+    { label: 'Pristatymas Lietuvoje', value: `1–3 darbo dienos, ${formatEuro(SHIPPING_COST)}, nuo ${FREE_SHIPPING_THRESHOLD_TEXT} nemokamai` },
+    { label: 'Pristatymas ES', value: '3–7 darbo dienos' },
+    { label: 'Grąžinimas', value: 'Nemokamas per 30 dienų, jei nenaudotas' },
+  ]
+}
 
 export function PavadeliaiPageContent ({ leashes }: Props) {
   const router = useRouter()
@@ -62,6 +57,9 @@ export function PavadeliaiPageContent ({ leashes }: Props) {
   const width = useWindowWidth() ?? 1200
   const isMobile = width < 768
   useViewItemList('products_leashes', leashes)
+  const price = leashes[0]?.price
+  const productHref = `/products/${leashes[0]?.parentHandle ?? LEASH_PRODUCT_SLUG}`
+  const facts = [...LEASH_FACTS, ...buildShopFacts(leashes)]
 
   return (
     <>
@@ -73,7 +71,7 @@ export function PavadeliaiPageContent ({ leashes }: Props) {
           stacked
           eyebrow='Pavadėlis šuniui'
           title='BioThane pavadėlis šuniui — rankų darbo Vilniuje'
-          description='Biotano (BioThane) pavadėlis šuniui nesugeria vandens ir nuvalomas drėgna šluoste. Jis 1,5 m ilgio ir 20 mm pločio, su dviem karabinais ir paminkštinta rankena. Pavadėlį siuvame rankomis Vilniuje iš tos pačios juostos kaip ir antkaklius, tomis pačiomis spalvomis. Nenaudotą galite nemokamai grąžinti per 30 dienų.'
+          description={`Biotano (BioThane) pavadėlis šuniui ${price ? `kainuoja ${price}, ` : ''}yra 1,5 m ilgio ir 20 mm pločio, su dviem karabinais ir paminkštinta rankena. Jis nesugeria vandens ir nuvalomas drėgna šluoste. Pavadėlį siuvame rankomis Vilniuje ir Lietuvoje pristatome per 1–3 darbo dienas.`}
         />
 
         <div id={GRID_ID} className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -85,13 +83,16 @@ export function PavadeliaiPageContent ({ leashes }: Props) {
         <section className="mt-16 max-w-[720px] md:mt-24">
           <DisplayHeading size="compact" className="mb-6">Pavadėlio matmenys ir detalės</DisplayHeading>
           <dl className="m-0 divide-y divide-bark/10 border-y border-bark/10">
-            {LEASH_FACTS.map(({ label, value }) => (
+            {facts.map(({ label, value }) => (
               <div key={label} className="flex justify-between gap-6 py-3 font-sans text-[15px]">
                 <dt className="text-bark-light">{label}</dt>
                 <dd className="m-0 text-right font-medium text-bark">{value}</dd>
               </div>
             ))}
           </dl>
+          <PrimaryButton href={productHref} size="lg" className="mt-8">
+            Peržiūrėti pavadėlio spalvas
+          </PrimaryButton>
         </section>
 
         {/* Material + pairing — real supporting copy for the leash landing page, not just the product grid */}
@@ -100,7 +101,8 @@ export function PavadeliaiPageContent ({ leashes }: Props) {
             <Eyebrow className="mb-3">Medžiaga</Eyebrow>
             <DisplayHeading size="compact" className="mb-4">Biotano pavadėlis: patvarus kasdieniams pasivaikščiojimams</DisplayHeading>
             <BodyCopy>
-              Pavadėlis siuvamas iš biotano (BioThane) juostos — vandeniui atsparios, kvapų nesugeriančios ir lengvai nuvalomos drėgna šluoste po lietaus ar purvino pasivaikščiojimo. Rankena patogi laikyti tiek trumpuose, tiek ilguose pasivaikščiojimuose. Medžiaga atspari UV spinduliams ir sūriam vandeniui, todėl pavadėlis nepraranda formos ir spalvos metų metus. Kraštai nesišerpetoja ir neirsta net intensyviai naudojant kasdien.
+              Pavadėlis siuvamas iš biotano (BioThane) juostos: poliesterio audinio, padengto TPU arba PVC. Tvirtumą suteikia poliesteris, o danga nepraleidžia vandens ir purvo, todėl po lietaus ar purvino pasivaikščiojimo pakanka drėgnos šluostės. Paminkštintą rankeną patogu laikyti ir ilgesniuose pasivaikščiojimuose. Kuo ši medžiaga skiriasi nuo nailono, skaitykite{' '}
+              <Link href="/guide/silicone-vs-nylon-dog-collars" className="text-bark underline underline-offset-4">BioThane ir nailono palyginime</Link>.
             </BodyCopy>
           </div>
           <div>
@@ -115,7 +117,7 @@ export function PavadeliaiPageContent ({ leashes }: Props) {
         {/* FAQ — also lets the target keyword phrase appear naturally a second time */}
         <div className="mt-16 max-w-[720px] md:mt-24">
           <DisplayHeading size="compact" className="mb-6">Dažnai užduodami klausimai</DisplayHeading>
-          <Accordion items={FAQ_ITEMS} />
+          <Accordion items={LEASH_FAQ_LT} />
         </div>
       </main>
 

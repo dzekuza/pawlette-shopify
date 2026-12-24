@@ -11,6 +11,7 @@ interface ColorOption {
   fallback: string
   /** Strap colour (hex) fed to the 3D swatch preview. */
   strapColour: string
+  soldOut: boolean
 }
 
 interface CollarConfiguratorContextState {
@@ -77,6 +78,7 @@ export function CollarConfiguratorProvider({ configurator, name, price, children
         image: representativeVariant?.image || c.image,
         fallback: COLOR_SWATCHES[colorName] ?? (c.color || DEFAULT_STRAP_COLOUR),
         strapColour: c.color || DEFAULT_STRAP_COLOUR,
+        soldOut: !c.availableForSale,
       }
     })
   // eslint-disable-next-line react-hooks/exhaustive-deps

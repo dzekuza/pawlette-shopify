@@ -127,7 +127,11 @@ export function useCollarConfigurator (options: UseCollarConfiguratorOptions = {
 
   // Nothing is preselected: the buyer must pick a colour and (when the product has sizes) a size
   // before anything can be added to the cart.
-  const canAddToCart = !!selectedColor && (!collar?.sizes?.length || !!selectedSize)
+  const hasAllOptions = !!selectedColor && (!collar?.sizes?.length || !!selectedSize)
+  const isSizeSoldOut = (size: string) =>
+    !!selectedColor && !!collar && !collar.variants.some((v) => v.color === selectedColor && v.size === size && v.availableForSale)
+  const isSoldOut = !!selectedColor && !!collar && (!collar.availableForSale || (!!selectedSize && isSizeSoldOut(selectedSize)))
+  const canAddToCart = hasAllOptions && !isSoldOut
 
   const selectedVariantImage = collar?.variants.find((variant) =>
     (selectedColor ? variant.color === selectedColor : true) &&
@@ -282,6 +286,8 @@ export function useCollarConfigurator (options: UseCollarConfiguratorOptions = {
     mounted,
     selectedVariantImage,
     canAddToCart,
+    isSoldOut,
+    isSizeSoldOut,
     // color/size
     onColorChange: handleColorChange,
     onSizeChange: setSelectedSize,
