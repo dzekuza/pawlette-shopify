@@ -9,6 +9,10 @@ Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`. Record *why*, not just
 *what*; the diff already covers *what*.
 
+## 2026-12-25 — IndexNow key file
+
+- `public/efcb85d02a4d45f78ac2df66910e48d4.txt` proves site ownership to IndexNow, so changed pages can be sent to Bing instead of waiting for a crawl. The key is public by design; do not delete or rename the file. Google does not use IndexNow.
+
 ## 2026-12-25 — No UV, salt or chlorine claims, cart upsell knows misspelled products
 
 - The FAQ (and its schema) and the shared material paragraph on home and product pages claimed UV, salt water and chlorine resistance. No manufacturer source was found, so they now say what the manufacturer does: the strength comes from the polyester core.

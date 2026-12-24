@@ -14,7 +14,7 @@ updated: 2026-11-01
 
 ## Current focus
 
-Branch `fix/faq-claims-cart-upsell`, waiting for review as a pull request (Rysard merges): unsourced BioThane claims out of the FAQ and home, cart upsell recognises misspelled Shopify titles. [PR 6](https://github.com/dzekuza/pawlette-shopify/pull/6) (leash stock, sold-out colours, JSON-LD escaping, nylon guide, `/pavadeliai`) is merged and checked on the live site. See [[changelog]].
+Branch `chore/indexnow-key`, waiting for review as a pull request (Rysard merges): the IndexNow key file. [PR 7](https://github.com/dzekuza/pawlette-shopify/pull/7) (no UV, salt or chlorine claims, cart upsell fixes) is merged and checked on the live site. See [[changelog]].
 
 ## Done recently
 
@@ -23,7 +23,7 @@ Branch `fix/faq-claims-cart-upsell`, waiting for review as a pull request (Rysar
 
 ## In progress
 
-- The pull request above: not merged, not live
+- The pull request above: not merged, not live. After the merge, submit the changed pages to IndexNow (OpenSEO `submit_indexnow_urls`)
 
 ## Next up
 
