@@ -12,13 +12,11 @@ import { PrimaryButton } from '@/components/shared/PrimaryButton';
 import { CartUpsell } from '@/components/shared/CartUpsell';
 import { EmptyState } from '@/components/storefront/EmptyState';
 import { PaymentBadges } from '@/components/storefront/PaymentBadges';
-import { FREE_SHIPPING_THRESHOLD } from '@/lib/site-config';
+import { FREE_SHIPPING_THRESHOLD, SHIPPING_COST } from '@/lib/site-config';
 import ltMessages from '@/messages/lt.json';
 import enMessages from '@/messages/en.json';
 
 export const CART_DRAWER_OPEN_EVENT = 'cart-drawer:open';
-
-const SHIPPING_COST = 4.9;
 
 // CartDrawer is mounted globally in the root layout (src/app/layout.tsx),
 // outside the `[locale]` route segment — it has no NextIntlClientProvider

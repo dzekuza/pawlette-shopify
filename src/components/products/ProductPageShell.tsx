@@ -34,6 +34,7 @@ export function ProductPageShell({ name, children }: ProductPageShellProps) {
     meta: { product },
   } = useProductPage()
   const displayName = name ?? product.name
+  const isCollar = product.productType === 'collar'
 
   return (
     <div className="bg-cream min-h-screen font-sans" style={{ background: 'var(--color-cream)' }}>
@@ -64,8 +65,8 @@ export function ProductPageShell({ name, children }: ProductPageShellProps) {
 
       <ProductStorySection
         eyebrow={t('story.eyebrow')}
-        title={t('story.title')}
-        body={t('story.body')}
+        title={t(isCollar ? 'collarStory.title' : 'story.title')}
+        body={t(isCollar ? 'collarStory.body' : 'story.body')}
       />
 
       <ProductValueShowcase name={displayName} />

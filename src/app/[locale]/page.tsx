@@ -21,13 +21,13 @@ export async function generateMetadata({
     ? 'Personalized Dog Collars with Name & Charms'
     : 'Antkakliai šunims su vardu ir pakabukais';
   const description = locale === 'en'
-    ? `Personalized dog collars with your dog's name — waterproof, with charms you can swap in 5 seconds. Choose a color, engrave the name. Free shipping over ${FREE_SHIPPING_THRESHOLD_TEXT}.`
-    : `Antkaklis su vardu šuniui — vandeniui atsparus BioThane, graviruotas vardas, pakabukai keičiami per 5 s. Rankų darbas Vilniuje. Pristatymas nemokamas nuo ${FREE_SHIPPING_THRESHOLD_TEXT}.`;
+    ? `Personalized dog collars with your dog's name in letter charms you can swap in 5 seconds. Waterproof, handmade in Vilnius. Free shipping over ${FREE_SHIPPING_THRESHOLD_TEXT}.`
+    : `Antkaklis su vardu šuniui — vandeniui atsparus BioThane, vardas iš raidžių pakabukų, keičiamų per 5 s. Rankų darbas Vilniuje. Pristatymas nemokamas nuo ${FREE_SHIPPING_THRESHOLD_TEXT}.`;
   const ogDescription = locale === 'en'
-    ? 'Personalized, waterproof dog collars with a name tag and charms you can swap in 5 seconds. Mix colors, add charms, engrave the name.'
-    : 'Personalizuoti, vandeniui atsparūs šunų antkakliai su vardu ir per 5 sekundes keičiamais pakabukais. Derinkite spalvas, pridėkite pakabukų, graviruokite vardą.';
+    ? 'Personalized, waterproof dog collars with your dog\'s name in charms you can swap in 5 seconds. Mix colors, letters and shapes.'
+    : 'Personalizuoti, vandeniui atsparūs šunų antkakliai su vardu ir per 5 sekundes keičiamais pakabukais. Derinkite spalvas ir sudėliokite vardą iš raidžių.';
   const twitterDescription = locale === 'en'
-    ? 'Personalized, waterproof dog collars with a name tag, swappable in 5 seconds. Handmade in Vilnius, Lithuania.'
+    ? 'Personalized, waterproof dog collars with your dog\'s name in charms, swappable in 5 seconds. Handmade in Vilnius, Lithuania.'
     : 'Personalizuoti, vandeniui atsparūs šunų antkakliai su vardu, keičiami per 5 sekundes. Pagaminta Vilniuje, Lietuvoje.';
 
   return {
@@ -91,8 +91,8 @@ export default async function Page({
       },
       {
         '@type': 'Question',
-        name: t('engraving.question'),
-        acceptedAnswer: { '@type': 'Answer', text: t('engraving.answer') },
+        name: t('nameOnCollar.question'),
+        acceptedAnswer: { '@type': 'Answer', text: t('nameOnCollar.answer') },
       },
       {
         '@type': 'Question',

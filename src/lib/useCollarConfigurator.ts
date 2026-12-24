@@ -22,6 +22,16 @@ export interface UseCollarConfiguratorOptions {
   matchSlug?: string
   /** Falls back to matching by accent color when id/handle matching doesn't find anything. */
   accentColor?: string
+  /** Collars (or leashes) already loaded on the server. Puts colours, sizes and photos in the first HTML and skips the browser fetch. */
+  initialItems?: ShopifyCollar[]
+}
+
+function findItem (items: ShopifyCollar[], { isLeash, matchId, matchSlug, accentColor }: UseCollarConfiguratorOptions): ShopifyCollar | null {
+  const key = isLeash ? matchSlug : matchId
+  return items.find((item) => item.id === key || item.handle === key)
+    ?? items.find((item) => item.color === accentColor)
+    ?? items[0]
+    ?? null
 }
 
 /**
@@ -32,11 +42,12 @@ export interface UseCollarConfiguratorOptions {
  * both render the literal same <CollarConfigurator /> experience.
  */
 export function useCollarConfigurator (options: UseCollarConfiguratorOptions = {}) {
-  const { isLeash = false, matchId, matchSlug, accentColor } = options
+  const { isLeash = false, matchId, matchSlug, accentColor, initialItems } = options
+  const hasInitialItems = !!initialItems?.length
 
-  const [allCollars, setAllCollars] = useState<ShopifyCollar[]>([])
+  const [allCollars, setAllCollars] = useState<ShopifyCollar[]>(initialItems ?? [])
   const [charms, setCharms] = useState<ShopifyCharm[]>([])
-  const [collar, setCollar] = useState<ShopifyCollar | null>(null)
+  const [collar, setCollar] = useState<ShopifyCollar | null>(() => findItem(initialItems ?? [], options))
   const [selectedColor, setSelectedColor] = useState<string>('')
   const [selectedSize, setSelectedSize] = useState<string>('')
   const [mounted, setMounted] = useState(false)
@@ -57,27 +68,14 @@ export function useCollarConfigurator (options: UseCollarConfiguratorOptions = {
   const [cartToastItems, setCartToastItems] = useState<CartToastItem[] | null>(null)
 
   useEffect(() => {
-    if (isLeash) {
-      getLeashes().then((data) => {
-        setAllCollars(data)
-        const match = data.find((l) => l.handle === matchSlug || l.id === matchSlug)
-          ?? data.find((l) => l.color === accentColor)
-          ?? data[0]
-          ?? null
-        setCollar(match)
-      })
-    } else {
-      getCollars().then((data) => {
-        setAllCollars(data)
-        const match = data.find((c) => c.id === matchId || c.handle === matchId)
-          ?? data.find((c) => c.color === accentColor)
-          ?? data[0]
-          ?? null
-        setCollar(match)
-      })
-    }
     getCharms().then(setCharms)
-  }, [isLeash, matchId, matchSlug, accentColor])
+    if (hasInitialItems) return
+    const load = isLeash ? getLeashes : getCollars
+    load().then((data) => {
+      setAllCollars(data)
+      setCollar(findItem(data, { isLeash, matchId, matchSlug, accentColor }))
+    })
+  }, [isLeash, matchId, matchSlug, accentColor, hasInitialItems])
 
   const handleColorChange = (color: string) => {
     setSelectedColor(color)

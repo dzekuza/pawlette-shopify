@@ -1,10 +1,10 @@
 # Pricing — PawsCharm
 
-Last updated: 2026-07-22
+Last updated: 2026-12-25
 
 ## Collar — €32.99
 
-BioThane dog collar, compatible with all PawsCharm charms.
+BioThane dog collar. The first 5 charms are included; a collar holds up to 6.
 
 | Product | Price | Colors | Sizes available |
 |---------|-------|--------|-----------------|
@@ -16,9 +16,11 @@ Material: BioThane webbing — waterproof, easy to clean, durable.
 
 BioThane dog leash, matches the collar colors.
 
-| Product | Price | Colors | Sizes available |
-|---------|-------|--------|-----------------|
-| PawsCharm leash | €32.99 | Dark blue, blue, yellow, pink, purple | S (up to 10 kg), M (10–25 kg), L (25 kg+) |
+| Product | Price | Colors | Size |
+|---------|-------|--------|------|
+| PawsCharm leash | €32.99 | Dark blue, blue, yellow, pink, purple | One size: 1.5 m long, 20 mm wide |
+
+Two carabiner clips and a padded handle.
 
 ## Charms — €3.99 each
 
@@ -33,17 +35,18 @@ Magnetic silicone charms that snap onto the collar without tools.
 
 | Destination | Cost | Delivery time |
 |-------------|------|---------------|
-| Lithuania | Free over €50, otherwise standard rate | 1–3 business days |
-| EU countries | Free over €50, otherwise standard rate | 3–7 business days |
+| Lithuania | Free from €40, otherwise €4.90 | 1–3 business days |
+| EU countries | Free from €40, otherwise shown at checkout | 3–7 business days |
 
 - Ships from Vilnius, Lithuania
-- Orders dispatched the next business day after payment
+- Orders dispatched within 1–2 business days
 
 ## Returns
 
 - 30-day return window from delivery date
 - Condition: unused, in original packaging
-- Personalised (charm-spelled) orders: non-refundable unless defective
+- Return cost: free
+- Collars with a name can be returned too
 - Contact: hello@pawscharm.com
 
 ## Where to order

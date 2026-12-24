@@ -30,10 +30,10 @@ const PRODUCT_FAQS: AccordionItem[] = [
       'Išmatuokite plačiausią šuns kaklo vietą ir patogumui pridėkite 2–3 cm. Antkaklio ilgis: S — 36 cm, M — 44 cm, L — 52 cm. Jei šuo tarp dydžių, rinkitės didesnį.',
   },
   {
-    id: 'engrave',
-    title: 'Ar galiu išgraviruoti savo šuns vardą ant antkaklio?',
+    id: 'name-on-collar',
+    title: 'Kaip ant antkaklio atsiranda šuns vardas?',
     content:
-      'Taip — personalizuotas graviravimas galimas atsiskaitymo metu. Galite pridėti vardą, trumpą žinutę arba telefono numerį saugumui. Graviravimas lazeriu atliekamas tiesiai ant BioThane juostos.',
+      'Vardą sudėliojate iš prisegamų raidžių pakabukų: telpa iki 6. Pirmi 5 pakabukai įskaičiuoti į antkaklio kainą, šeštas kainuoja 3,99 €. Graviravimo nesiūlome.',
   },
   {
     id: 'origin',
@@ -51,7 +51,7 @@ const PRODUCT_FAQS: AccordionItem[] = [
     id: 'charm-compatibility',
     title: 'Ar pakabukai tinka visiems antkaklių dydžiams?',
     content:
-      'Taip — visi PawsCharm pakabukai turi universalią prisegamą jungtį, todėl tinka visiems antkaklių dydžiams nuo XS iki L.',
+      'Taip — visi PawsCharm pakabukai turi universalią prisegamą jungtį, todėl tinka visiems antkaklių dydžiams nuo S iki L.',
   },
 ];
 
@@ -60,13 +60,13 @@ const ORDERS_FAQS: AccordionItem[] = [
     id: 'shipping-time',
     title: 'Kiek laiko trunka pristatymas?',
     content:
-      'Standartinis pristatymas Lietuvoje trunka 1–3 darbo dienas. Į ES šalis siuntos paprastai keliauja 3–7 darbo dienas. Užsakymai išsiunčiami kitą darbo dieną po apmokėjimo.',
+      'Standartinis pristatymas Lietuvoje trunka 1–3 darbo dienas. Į ES šalis siuntos paprastai keliauja 3–7 darbo dienas. Užsakymai išsiunčiami per 1–2 darbo dienas.',
   },
   {
     id: 'returns',
     title: 'Kokia jūsų grąžinimo politika?',
     content:
-      'Grąžinimus priimame per 30 dienų nuo pristatymo, jei prekė nenaudota ir originalioje pakuotėje. Personalizuoti užsakymai negrąžinami, nebent prekė brokuota.',
+      'Grąžinimus priimame per 30 dienų nuo pristatymo, jei prekė nenaudota ir originalioje pakuotėje. Tai galioja ir antkakliams su vardu. Grąžinimas nemokamas.',
   },
   {
     id: 'gift-wrapping',

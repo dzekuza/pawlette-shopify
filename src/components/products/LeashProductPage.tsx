@@ -33,7 +33,7 @@ function colorToHex (name: string) {
 
 const LEASH_FEATURES = [
   { icon: Droplets, label: 'Vandeniui atsparus', desc: '100% atsparus vandeniui BioThane' },
-  { icon: Ruler, label: 'Reguliuojamas ilgis', desc: 'Pritaikomas prie jūsų šuns ir stiliaus' },
+  { icon: Ruler, label: '1,5 m ilgio, 20 mm pločio', desc: 'Du karabinai ir paminkštinta rankena' },
   { icon: Shield, label: 'Patvarus', desc: 'Atsparumas UV spinduliams ir kvapams' },
   { icon: Sparkles, label: 'Lengva valyti', desc: 'Paprasčiausiai nušluostykite arba nuplaukite' },
 ]

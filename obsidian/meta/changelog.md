@@ -1,6 +1,6 @@
 ---
 tags: [meta, changelog]
-updated: 2026-10-25
+updated: 2026-12-25
 ---
 
 # Changelog
@@ -8,6 +8,25 @@ updated: 2026-10-25
 Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`. Record *why*, not just
 *what*; the diff already covers *what*.
+
+## 2026-12-25 — Collar and leash pages paint before JavaScript
+
+- Cause of the 6–9 s mobile LCP: the server always sent the desktop layout, and the photos, colours and sizes came from a Shopify request made in the browser. Phones redrew the whole hero after hydration, which also caused layout shifts up to 0.154.
+- The page now loads the collars or leashes on the server (cached, cleared by the Shopify webhook) and passes them to `useCollarConfigurator` as `initialItems`. Charms still load in the browser.
+- `ProductPageBody` renders one collar/leash hero that switches layout with `md:` classes, with a single buy panel and H1. Both galleries use `HERO_IMAGE_SIZES`, so phones download the first photo once.
+- The collar's first slide shows a photo until the 3D collar is ready. The 3D files, including the 1.6 MB light map, load only after the page is idle and the tile is on screen.
+- The H1 no longer changes after hydration. English pages used to switch to the Lithuanian Shopify title, and colour pages to the generic product title. Server H1s and titles are unchanged.
+- Colour swatches show the real strap colour, not grey, until their 3D previews are ready.
+
+## 2026-12-25 — One version of shop facts, lighter product videos, "biotanas"
+
+- Facts confirmed by Rysard: free shipping from €40, otherwise €4.90 in LT; delivery LT 1–3 and EU 3–7 business days; all unused items returnable free within 30 days, names included; 5 charms come with collars only; names are letter charms, **no engraving**; leash is 1.5 m × 20 mm with two carabiners; contact is hello@pawscharm.com.
+- Removed the placeholder 4.9 star badge (`PRODUCT_REVIEW_RATING`); there are no real reviews in `lib/reviews.ts`.
+- Prices keep their cents (€32.99, not €33). `formatEuroPrice` rounded them, also in the structured data. The `/products` schema listed four invented sets at €28; it now lists the real products.
+- Offer schema: shipping is €4.90 below €40 (was €0). Shared `buildOfferPolicies` in `lib/seo.ts`; `SHIPPING_COST` lives in `site-config.ts`.
+- Leash and collar fallback copy said "silicone"; now BioThane.
+- Videos: compressed copies and posters in `public/videos`, mapped from the Shopify URLs by `lib/optimized-videos.ts`. They load near the viewport, or on tap for the PDP circles. New Shopify videos without a copy still work, but at full size.
+- "Biotanas" added to `/pavadeliai`, the collar PDP story and the nylon guide. Titles and H1s unchanged.
 
 ## 2026-11-02 — Landing page unslop pass (polish)
 

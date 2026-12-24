@@ -10,29 +10,34 @@ updated: 2026-11-01
 > it (don't append) whenever the state changes. History belongs in [[session-log]]
 > and [[changelog]], not here.
 
-**Last updated:** 2026-11-02
+**Last updated:** 2026-12-25
 
 ## Current focus
 
-Landing page unslop (polish) pass: flat surfaces, no ambient motion. Remaining checks listed in [[session-log]].
+Mobile LCP on collar and leash pages, branch `perf/product-page-lcp`, going into `main` by pull request on 2026-12-25: 8.6 s → 2.2 s on the collar page, 5.7 s → 2.2 s on the leash page (Lighthouse mobile, local build). The same pull request carries `fix/shop-facts-videos-biotanas` (shop facts, video weight, "biotanas"). See [[changelog]].
 
 ## Done recently
 
-- 2026-11-02: landing unslop pass (see [[changelog]])
+- 2026-12-25: collar and leash hero (photo, H1, colours, sizes) is in the server HTML for phones and desktop; 3D loads after the page is idle
+- 2026-12-25: shop facts aligned everywhere, 4.9 badge removed, videos compressed and lazy, leash facts table
+- 2026-11-02: landing unslop pass
 
 ## In progress
 
-- _Work started but not finished, with the file or area it touches._
+- After the merge deploys: measure LCP again on the live site and check a real phone
 
 ## Next up
 
-- Mobile render check of landing; clean inline styles in PhotoSlider / StickyVideoWidget / LandingNav
-- Mobile check of landing and collar PDP done (no layout breakage); PDP uppercase/inline-style labels listed in [[session-log]]
-- Whole-storefront pass (PDP, cart, checkout) not started
+- The charm page (`/products/pawcharms-pakabuciai`) still picks its phone or desktop layout in JS, so phones get the desktop layout first
+- Product pages are 62px too wide at exactly 768px (two-column grid with a fixed 440px panel); this was there before the LCP work
+- After deploy: request indexing of `/guide/silicone-vs-nylon-dog-collars` in Search Console
+- Paste the updated facts from `docs/ai-chat-prompt.md` into the live chat widget
+- Whole-storefront polish pass (PDP, cart, checkout) not started
 
 ## Blockers & open questions
 
-- Is the 4.9 rating (and `LANDING_REVIEWS`) real and sourced?
+- Does the Shopify "5 free charms" discount apply only with a collar? Rysard confirmed collars only (2026-12-25); the Shopify rule is not checked
+- `LANDING_REVIEWS` (used on noindex `/landing-v4`) have no known source
 
 ## Environment
 

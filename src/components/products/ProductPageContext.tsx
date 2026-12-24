@@ -4,6 +4,7 @@ import { createContext, use, useEffect, useState, type ReactNode } from 'react'
 import { useCollarConfigurator, type CollarConfiguratorState } from '@/lib/useCollarConfigurator'
 import { useWindowWidth } from '@/hooks/useWindowWidth'
 import type { ProductDetail } from '@/lib/catalog'
+import type { ShopifyCollar } from '@/lib/shopify'
 import { trackMetaEvent } from '@/components/shared/MetaPixel'
 import { trackGaEvent } from '@/components/shared/GoogleAnalytics'
 import { parsePrice } from '@/lib/ga-ecommerce'
@@ -25,7 +26,7 @@ interface ProductPageActions {
 
 interface ProductPageMeta {
   product: ProductDetail
-  /** Below the md breakpoint. Decided once here so layouts never need it drilled as a prop. */
+  /** Below the md breakpoint, known only after hydration. Charm pages only: the collar/leash hero switches layout in CSS. */
   isMobile: boolean
   isCollar: boolean
   isLeash: boolean
@@ -50,8 +51,15 @@ export function useProductPage(): ProductPageContextValue {
   return ctx
 }
 
+interface ProductPageProviderProps {
+  product: ProductDetail
+  /** Collars (or leashes) loaded on the server, so the hero photo and options are in the first HTML. */
+  initialCollars?: ShopifyCollar[]
+  children: ReactNode
+}
+
 /** The only place that knows how the product page's configurator, gallery, lightbox and view tracking are managed. */
-export function ProductPageProvider({ product, children }: { product: ProductDetail; children: ReactNode }) {
+export function ProductPageProvider({ product, initialCollars, children }: ProductPageProviderProps) {
   const isMobile = (useWindowWidth() ?? 1200) < 768
 
   const isCollar = product.productType === 'collar'
@@ -66,6 +74,7 @@ export function ProductPageProvider({ product, children }: { product: ProductDet
     matchId: product.id.replace(/^collar-/, ''),
     matchSlug: product.slug,
     accentColor: product.accentColor,
+    initialItems: initialCollars,
   })
   const { collar, selectedVariantImage } = configurator
 

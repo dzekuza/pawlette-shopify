@@ -12,7 +12,12 @@ export function CollarBuyPanel() {
   // The Shopify title is just "PawsCharm antkaklis"; the main collar page's H1 should carry the
   // keyword searchers use. English already has its own H1 via the locale overlay.
   const isMainCollarPage = product.slug === 'pawcharms-antkaklis'
-  const displayName = locale === 'lt' && isMainCollarPage ? 'Šuns antkaklis su vardu' : (collar?.parentTitle ?? product.name)
+  // Otherwise the H1 is the page's own (localized) name, so it never changes after hydration. Only a colour
+  // page whose shopper picks another colour falls back to the colour-neutral product title.
+  const isColourPage = product.slug !== product.parentHandle
+  const pickedOtherColour = isColourPage && !!collar && collar.colors[0] !== product.colorLabel
+  const pageName = pickedOtherColour ? (collar.parentTitle ?? product.name) : product.name
+  const displayName = locale === 'lt' && isMainCollarPage ? 'Šuns antkaklis su vardu' : pageName
   return (
     <CollarConfigurator.Root
       configurator={configurator}

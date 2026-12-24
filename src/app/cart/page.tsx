@@ -15,9 +15,7 @@ import { EmptyState } from '@/components/storefront/EmptyState';
 import { SurfaceCard } from '@/components/storefront/SurfaceCard';
 import { DisplayHeading, Eyebrow } from '@/components/storefront/Typography';
 import { PaymentBadges } from '@/components/storefront/PaymentBadges';
-import { FREE_SHIPPING_THRESHOLD } from '@/lib/site-config';
-
-const SHIPPING_COST = 4.9;
+import { FREE_SHIPPING_THRESHOLD, SHIPPING_COST } from '@/lib/site-config';
 
 export default function CartPage() {
   const router = useRouter();

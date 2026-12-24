@@ -3,6 +3,8 @@
 import { useRef, useState, useSyncExternalStore } from 'react';
 import { useTranslations } from 'next-intl';
 import { X, Volume2, VolumeX } from 'lucide-react';
+import { useMediaQuery } from '@/hooks/useMediaQuery';
+import { getVideoSource } from '@/lib/optimized-videos';
 
 const DISMISS_KEY = 'pawlette_video_widget_dismissed';
 const DISMISS_EVENT = 'pawlette:video-widget-dismissed';
@@ -20,7 +22,7 @@ function readDismissed() {
     return false;
   }
 }
-const VIDEO_SRC = 'https://cdn.shopify.com/videos/c/o/v/a32c10206bf546289fe5d8bcb6cef346.mp4';
+const VIDEO = getVideoSource('https://cdn.shopify.com/videos/c/o/v/a32c10206bf546289fe5d8bcb6cef346.mp4');
 
 export function StickyVideoWidget({ bottomOffset = 0 }: { bottomOffset?: number }) {
   const t = useTranslations('landing.stickyVideo');
@@ -29,6 +31,8 @@ export function StickyVideoWidget({ bottomOffset = 0 }: { bottomOffset?: number 
   const dismissedEarlier = useSyncExternalStore(subscribeToDismissal, readDismissed, () => false);
   const dismissed = dismissedThisView || dismissedEarlier;
   const videoRef = useRef<HTMLVideoElement>(null);
+  // Hidden on phones, so don't download it there either.
+  const isVisible = useMediaQuery('(min-width: 768px)');
 
   const dismiss = () => {
     setDismissedThisView(true);
@@ -40,7 +44,7 @@ export function StickyVideoWidget({ bottomOffset = 0 }: { bottomOffset?: number 
     }
   };
 
-  if (dismissed) return null;
+  if (dismissed || !isVisible) return null;
 
   const toggle = () => {
     const video = videoRef.current;
@@ -127,7 +131,8 @@ export function StickyVideoWidget({ bottomOffset = 0 }: { bottomOffset?: number 
       >
         <video
           ref={videoRef}
-          src={VIDEO_SRC}
+          src={VIDEO.src}
+          poster={VIDEO.poster}
           autoPlay
           loop
           muted

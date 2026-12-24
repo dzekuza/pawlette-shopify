@@ -7,7 +7,9 @@ import { Check, Plus } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Link } from '@/i18n/navigation';
 import { useTranslations, useLocale } from 'next-intl';
+import { useInViewport } from '@/hooks/useInViewport';
 import { useWindowWidth } from '@/hooks/useWindowWidth';
+import { getVideoSource } from '@/lib/optimized-videos';
 import { DisplayHeading, BodyCopy } from '@/components/storefront/Typography';
 import { Carousel, CarouselContent, CarouselItem, type CarouselApi } from '@/components/ui/carousel';
 import { addLinesToCart } from '@/lib/cart';
@@ -97,49 +99,37 @@ function AddToCartButton({ variantId, label }: { variantId: string; label: strin
 function SocialVideoCard({ video, width, height, autoPlay, onEnded, children }: { video: string; width: number; height: number; autoPlay: boolean; onEnded?: () => void; children?: ReactNode }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const progressRef = useRef<HTMLSpanElement>(null);
+  const inViewport = useInViewport(videoRef);
+  const { src, poster } = getVideoSource(video);
 
   useEffect(() => {
     const el = videoRef.current;
     if (!el) return;
 
-    if (autoPlay) {
-      el.currentTime = 0;
+    // Nothing downloads or plays until the card is near the screen.
+    if (autoPlay && inViewport) {
       el.muted = true;
       el.play().catch(() => {});
       return;
     }
 
     el.pause();
+    if (!autoPlay && el.currentTime > 0) el.currentTime = 0;
+    if (autoPlay || poster || !inViewport) return;
 
     // iOS Safari won't paint a preview frame from preload="metadata" alone —
     // it needs to actually play a frame — and it blocks programmatic play()
-    // for elements that aren't yet visible in the viewport. So wait until the
-    // card scrolls into view, then play+pause once to render a static
-    // thumbnail instead of a blank box.
-    const primeFrame = () => {
-      el.muted = true;
-      el.play()
-        .then(() => {
-          el.pause();
-          el.currentTime = 0;
-        })
-        .catch(() => {});
-    }
-
-    if (typeof IntersectionObserver === 'undefined') {
-      primeFrame();
-      return;
-    }
-
-    const observer = new IntersectionObserver((entries) => {
-      if (entries[0]?.isIntersecting) {
-        primeFrame();
-        observer.disconnect();
-      }
-    }, { threshold: 0.1 });
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [autoPlay]);
+    // for elements that aren't yet visible in the viewport. So videos without a
+    // poster play+pause once on screen to render a static thumbnail instead of
+    // a blank box.
+    el.muted = true;
+    el.play()
+      .then(() => {
+        el.pause();
+        el.currentTime = 0;
+      })
+      .catch(() => {});
+  }, [autoPlay, inViewport, poster]);
 
   const handleEnter = () => {
     if (!autoPlay) videoRef.current?.play().catch(() => {});
@@ -174,13 +164,13 @@ function SocialVideoCard({ video, width, height, autoPlay, onEnded, children }: 
     >
       <video
         ref={videoRef}
-        src={video}
+        src={src}
+        poster={poster}
         className="absolute inset-0 h-full w-full object-cover"
-        autoPlay={autoPlay}
         loop={!autoPlay}
         muted
         playsInline
-        preload={autoPlay ? 'auto' : 'metadata'}
+        preload="none"
         onEnded={autoPlay ? onEnded : undefined}
         onTimeUpdate={autoPlay ? handleTimeUpdate : undefined}
       />

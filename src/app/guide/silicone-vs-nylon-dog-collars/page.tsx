@@ -31,7 +31,7 @@ const articleSchema = {
     url: 'https://pawscharm.com',
   },
   datePublished: '2026-04-26',
-  dateModified: '2026-08-05',
+  dateModified: '2026-12-25',
   url: 'https://pawscharm.com/guide/silicone-vs-nylon-dog-collars',
 };
 
@@ -96,7 +96,7 @@ const COMPARISON = [
   },
   {
     criterion: 'Personalizavimas',
-    biothane: '✓ Prisegami pakabukai, spalvų pasirinkimas, graviravimas.',
+    biothane: '✓ Prisegami pakabukai, spalvų pasirinkimas, vardas iš raidžių.',
     nylon: '△ Dažniausiai tik raštai. Personalizavimas ribotas.',
     winner: 'biothane',
   },
@@ -150,11 +150,11 @@ export default function ComparisonPage() {
           </DisplayHeading>
 
           <p className="text-[17px] text-bark-light leading-[1.7] mb-4">
-            Nailonas dešimtmečius buvo įprastas šunų antkaklių pasirinkimas. BioThane antkakliai yra naujesni, tačiau aktyviems šunims dažnai gerokai praktiškesni. Štai aiškus palyginimas, kad būtų lengviau apsispręsti.
+            Šuniui, kuris dažnai maudosi ar bėgioja per purvą, praktiškesnis biotano antkaklis: jis nesugeria vandens ir kvapų, o nuvalomas drėgna šluoste. Nailonas tinka, jei svarbiau mažesnė kaina, svoris ar raštai. Biotanu lietuviškai vadinama BioThane juosta.
           </p>
 
           <p className="text-sm text-bark-muted mb-12">
-            Atnaujinta: 2026 m. rugpjūtį
+            Atnaujinta: 2026 m. gruodį
           </p>
 
           {/* Comparison table */}

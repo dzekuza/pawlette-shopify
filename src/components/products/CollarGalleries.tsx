@@ -5,21 +5,19 @@ import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { Collar3DGalleryTile } from '@/components/products/Collar3DGalleryTile'
-import { CollarBuyPanel } from '@/components/products/CollarBuyPanel'
 import { useProductPage } from '@/components/products/ProductPageContext'
 import { useSwipeGallery } from '@/components/products/useSwipeGallery'
-import { NAV_H, SPLIT_PANEL_HEIGHT } from '@/components/products/productPageLayout'
+import { HERO_IMAGE_SIZES, NAV_H, SPLIT_PANEL_HEIGHT } from '@/components/products/productPageLayout'
 
-/** Mobile collar/leash hero: swipeable gallery (3D preview is slide 0 for collars) above the buy panel. */
-export function CollarMobileHero() {
+/** Mobile collar/leash gallery, hidden from md up: swipeable photos (3D preview is slide 0 for collars). */
+export function CollarMobileGallery() {
   const t = useTranslations('products.pdp')
   const { state: { configurator: { collar, selectedCollarCharms }, gallery }, meta: { showCollar3DViewer } } = useProductPage()
   const [activeSlide, setActiveSlide] = useState(0)
   const { handleSwipeStart, handleSwipeEnd, clearSwipe } = useSwipeGallery()
 
   return (
-    <>
-          <div style={{ padding: '16px 20px 0' }}>
+          <div className="px-5 pt-4 md:hidden">
             {/* Slider — the 3D preview is slide 0 when this is a collar, so it's visible without any extra tap */}
             {(() => {
               const show3DSlide = showCollar3DViewer
@@ -47,6 +45,7 @@ export function CollarMobileHero() {
                           collar={collar}
                           selectedCharms={selectedCollarCharms}
                           variant="slide"
+                          poster={gallery[0] ? { src: gallery[0], alt: t('gallery.collarAlt', { title: collar?.title ?? '' }) } : undefined}
                         />
                       )}
                       {gallery.map((src, i) => (
@@ -57,8 +56,8 @@ export function CollarMobileHero() {
                               ? t('gallery.collarAltWithPhoto', { title: collar?.title ?? '', n: i + 1 })
                               : t('gallery.collarAlt', { title: collar?.title ?? '' })}
                             fill
-                            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px"
-                            priority={i === 0 && !show3DSlide}
+                            sizes={HERO_IMAGE_SIZES}
+                            preload={i === 0 && !show3DSlide}
                             draggable={false}
                             className='select-none object-cover'
                           />
@@ -125,33 +124,24 @@ export function CollarMobileHero() {
               )
             })()}
           </div>
-
-      {/* Right panel on mobile */}
-      <div style={{ padding: '24px 20px 104px' }}>
-        <CollarBuyPanel />
-      </div>
-    </>
   )
 }
 
-/** Standard desktop collar gallery: 3D tile plus a 2-column photo grid that opens the lightbox. */
+/** Standard desktop collar gallery, shown from md up: 3D tile plus a 2-column photo grid that opens the lightbox. */
 export function CollarPhotoGrid() {
   const t = useTranslations('products.pdp')
   const { state: { configurator: { collar, selectedCollarCharms }, gallery }, actions: { openLightbox }, meta: { showCollar3DViewer } } = useProductPage()
   const setLightboxIndex = openLightbox
   return (
     <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: '1fr 1fr',
-              gap: 10,
-              position: 'sticky', top: NAV_H, alignSelf: 'start', overflow: 'hidden',
-            }}
+            className="sticky hidden grid-cols-2 gap-2.5 self-start overflow-hidden md:grid"
+            style={{ top: NAV_H }}
           >
             {showCollar3DViewer && (
               <Collar3DGalleryTile
                 collar={collar}
                 selectedCharms={selectedCollarCharms}
+                poster={gallery[0] ? { src: gallery[0], alt: t('gallery.collarAltPlain', { title: collar?.title ?? '' }) } : undefined}
               />
             )}
             {gallery.map((src, i) => (
@@ -170,8 +160,8 @@ export function CollarPhotoGrid() {
                   src={src}
                   alt={i === 0 ? t('gallery.collarAltPlain', { title: collar?.title ?? '' }) : ''}
                   fill
-                  sizes='(max-width: 1280px) 50vw, 600px'
-                  priority={i === 0}
+                  sizes={HERO_IMAGE_SIZES}
+                  preload={i === 0}
                   className='object-cover'
                 />
               </button>
@@ -180,18 +170,19 @@ export function CollarPhotoGrid() {
   )
 }
 
-/** Split desktop collar stage: one viewport-height sticky 3D (or hero photo) panel. */
+/** Split desktop collar stage, shown from md up: one viewport-height sticky 3D (or hero photo) panel. */
 export function CollarStage() {
   const t = useTranslations('products.pdp')
   const { state: { configurator: { collar, selectedCollarCharms }, gallery }, meta: { showCollar3DViewer } } = useProductPage()
   const splitPanelHeight = SPLIT_PANEL_HEIGHT
   return (
-            <div style={{ position: 'sticky', top: NAV_H, alignSelf: 'start', height: splitPanelHeight, borderRadius: 24, overflow: 'hidden', background: 'var(--color-surface-2)' }}>
+            <div className="hidden md:block" style={{ position: 'sticky', top: NAV_H, alignSelf: 'start', height: splitPanelHeight, borderRadius: 24, overflow: 'hidden', background: 'var(--color-surface-2)' }}>
               {showCollar3DViewer ? (
                 <Collar3DGalleryTile
                   collar={collar}
                   selectedCharms={selectedCollarCharms}
                   variant='slide'
+                  poster={gallery[0] ? { src: gallery[0], alt: t('gallery.collarAltPlain', { title: collar?.title ?? '' }) } : undefined}
                 />
               ) : gallery[0] ? (
                 <div style={{ position: 'relative', width: '100%', height: '100%' }}>
@@ -199,8 +190,8 @@ export function CollarStage() {
                     src={gallery[0]}
                     alt={t('gallery.collarAltPlain', { title: collar?.title ?? '' })}
                     fill
-                    sizes='50vw'
-                    priority
+                    sizes={HERO_IMAGE_SIZES}
+                    preload
                     className='object-cover'
                   />
                 </div>

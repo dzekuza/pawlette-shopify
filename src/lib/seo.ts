@@ -1,5 +1,5 @@
 import type { ProductDetail } from '@/lib/catalog'
-import { FREE_SHIPPING_THRESHOLD_TEXT } from '@/lib/site-config'
+import { FREE_SHIPPING_THRESHOLD, FREE_SHIPPING_THRESHOLD_TEXT, SHIPPING_COST } from '@/lib/site-config'
 import { getTranslations } from 'next-intl/server'
 
 export type ProductLocale = 'lt' | 'en'
@@ -7,10 +7,6 @@ export type ProductLocale = 'lt' | 'en'
 export const SITE_URL = 'https://pawscharm.com'
 export const BRAND_NAME = 'PawsCharm'
 export const BRAND_LOCATION = 'Vilnius, Lietuva'
-// Kept for the visible star badge on ProductCard — that's a separate product-content
-// decision from structured data. See buildProductJsonLd: it no longer emits fake
-// aggregateRating/review schema built from this same placeholder value.
-export const PRODUCT_REVIEW_RATING = 4.9
 
 // The charm hub page. Both "charm-charms" and the thin letter×color charm pages
 // canonicalize to this URL, so search shows /products/pawcharms-pakabuciai instead of
@@ -132,11 +128,11 @@ export function buildProductSeoDescription(product: ProductDetail, locale: Produ
     if (product.productType === 'collar') {
       if (isParentProductPage(product)) {
         return clampDescription(
-          `Personalized BioThane dog collar with 5 interchangeable charms, engraving and a waterproof build. Handmade in Vilnius. Free shipping over ${FREE_SHIPPING_THRESHOLD_TEXT} across the EU.`
+          `Personalized BioThane dog collar: spell your dog's name in letter charms, 5 included. Waterproof, handmade in Vilnius. Free shipping over ${FREE_SHIPPING_THRESHOLD_TEXT}.`
         )
       }
       return clampDescription(
-        `${product.name} — waterproof BioThane dog collar with interchangeable charms and engraving. Handmade in Vilnius, free shipping over ${FREE_SHIPPING_THRESHOLD_TEXT}.`
+        `${product.name} — waterproof BioThane dog collar with your dog's name in swappable letter charms. Handmade in Vilnius, free shipping over ${FREE_SHIPPING_THRESHOLD_TEXT}.`
       )
     }
     if (product.productType === 'leash') {
@@ -162,12 +158,12 @@ export function buildProductSeoDescription(product: ProductDetail, locale: Produ
   if (product.productType === 'collar') {
     if (isParentProductPage(product)) {
       return clampDescription(
-        `Personalizuotas BioThane antkaklis: pasirinkite spalvą, graviruokite vardą, 5 pakabukai įskaičiuoti. Rankų darbas Vilniuje, pristatymas nemokamas nuo ${FREE_SHIPPING_THRESHOLD_TEXT}.`
+        `Personalizuotas BioThane antkaklis: vardas iš raidžių pakabukų, 5 pakabukai įskaičiuoti. Rankų darbas Vilniuje, pristatymas nemokamas nuo ${FREE_SHIPPING_THRESHOLD_TEXT}.`
       )
     }
 
     return clampDescription(
-      `${agreeingColorAdjective(product, 'antkaklis')} BioThane šuns antkaklis su pakabukais, graviravimu ir vandeniui atsparia medžiaga. Rankų darbas Vilniuje, pristatymas nuo ${FREE_SHIPPING_THRESHOLD_TEXT}.`
+      `${agreeingColorAdjective(product, 'antkaklis')} BioThane šuns antkaklis su vardu iš raidžių pakabukų, atsparus vandeniui. Rankų darbas Vilniuje, pristatymas nemokamas nuo ${FREE_SHIPPING_THRESHOLD_TEXT}.`
     )
   }
 
@@ -230,6 +226,36 @@ export async function buildProductFaqSchema(product: ProductDetail, locale: Prod
   }
 }
 
+/** Plain number string for schema.org, e.g. "€32.99" → "32.99". */
+export function schemaPrice (product: ProductDetail): string {
+  return product.price.replace(/[^\d.]/g, '')
+}
+
+/** Return policy and Lithuanian delivery shared by every Offer. The rate is what a single unit pays at checkout. */
+export function buildOfferPolicies (price: string) {
+  const shippingRate = Number(price) >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_COST
+  return {
+    hasMerchantReturnPolicy: {
+      '@type': 'MerchantReturnPolicy',
+      applicableCountry: 'LT',
+      returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+      merchantReturnDays: 30,
+      returnMethod: 'https://schema.org/ReturnByMail',
+      returnFees: 'https://schema.org/FreeReturn',
+    },
+    shippingDetails: {
+      '@type': 'OfferShippingDetails',
+      shippingRate: { '@type': 'MonetaryAmount', value: shippingRate.toFixed(2), currency: 'EUR' },
+      shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'LT' },
+      deliveryTime: {
+        '@type': 'ShippingDeliveryTime',
+        handlingTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 2, unitCode: 'DAY' },
+        transitTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 3, unitCode: 'DAY' },
+      },
+    },
+  }
+}
+
 export function buildProductJsonLd(product: ProductDetail, locale: ProductLocale = 'lt') {
   const productUrl = localeUrl(`/products/${canonicalProductSlug(product)}`, locale)
   const description = buildProductSeoDescription(product, locale)
@@ -275,14 +301,14 @@ export function buildProductJsonLd(product: ProductDetail, locale: ProductLocale
         ? [{
             '@type': 'PropertyValue',
             name: locale === 'en' ? 'Personalization' : 'Personalizavimas',
-            value: locale === 'en' ? 'Laser engraving available' : 'Galimas graviravimas lazeriu',
+            value: locale === 'en' ? 'Name spelled with letter charms' : 'Vardas iš raidžių pakabukų',
           }]
         : []),
     ],
     offers: {
       '@type': 'Offer',
       url: productUrl,
-      price: product.price.replace(/[^\d.]/g, ''),
+      price: schemaPrice(product),
       priceCurrency: 'EUR',
       validFrom: getPriceValidFrom(),
       priceValidUntil: getPriceValidUntil(),
@@ -292,31 +318,7 @@ export function buildProductJsonLd(product: ProductDetail, locale: ProductLocale
         '@type': 'Organization',
         name: BRAND_NAME,
       },
-      hasMerchantReturnPolicy: {
-        '@type': 'MerchantReturnPolicy',
-        applicableCountry: 'LT',
-        returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
-        merchantReturnDays: 30,
-        returnMethod: 'https://schema.org/ReturnByMail',
-        returnFees: 'https://schema.org/FreeReturn',
-      },
-      shippingDetails: {
-        '@type': 'OfferShippingDetails',
-        shippingRate: {
-          '@type': 'MonetaryAmount',
-          value: '0',
-          currency: 'EUR',
-        },
-        shippingDestination: {
-          '@type': 'DefinedRegion',
-          addressCountry: 'LT',
-        },
-        deliveryTime: {
-          '@type': 'ShippingDeliveryTime',
-          handlingTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 2, unitCode: 'DAY' },
-          transitTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 3, unitCode: 'DAY' },
-        },
-      },
+      ...buildOfferPolicies(schemaPrice(product)),
     },
   }
 }

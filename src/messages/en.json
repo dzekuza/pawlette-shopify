@@ -9,7 +9,7 @@
       "heading": "Personalized dog collars with a name",
       "buyNow": "Buy now",
       "imageAlt": "A laughing woman with two dogs wearing PawsCharm collars with the names EDIS and BAZ",
-      "subheading": "Waterproof BioThane collars that keep up with every adventure — engraved name, swappable charms.",
+      "subheading": "Waterproof BioThane collars that keep up with every adventure, with your dog's name in swappable letter charms.",
       "secondaryCta": "Browse charms",
       "chipHandmade": "Handmade in Vilnius",
       "chipShipping": "Free shipping over {threshold}",
@@ -121,7 +121,7 @@
       },
       "delivery": {
         "question": "How long does delivery take?",
-        "answer": "Orders ship from Vilnius within 1–2 business days and usually arrive in 2–4 days across Lithuania and the EU. Shipping is free on orders over €40."
+        "answer": "Orders ship from Vilnius within 1–2 business days. Delivery takes 1–3 business days in Lithuania and 3–7 business days to other EU countries. Shipping is free on orders over €40."
       },
       "returns": {
         "question": "Can I return my collar?",
@@ -222,7 +222,7 @@
       "heading": "Loved by dogs and the people who walk them"
     },
     "stickyCta": {
-      "productLine": "Waterproof collar sets — from €33.00",
+      "productLine": "Waterproof collar sets — from €32.99",
       "charmsIncludedLine": "5 charms included · {shipping}",
       "returnsBadge": "✓ 30-day returns",
       "cta": "Build your collar →"
@@ -301,7 +301,7 @@
           {
             "id": "production-time",
             "question": "How long does production take?",
-            "answer": "Every personalized collar with a name is handmade in Vilnius and ready to ship within 1–2 business days. Delivery within the EU typically takes another 3–7 business days."
+            "answer": "Every personalized collar with a name is handmade in Vilnius and ready to ship within 1–2 business days. Delivery takes another 1–3 business days in Lithuania and 3–7 to other EU countries."
           }
         ]
       },
@@ -338,6 +338,10 @@
         "eyebrow": "Our story",
         "title": "Handmade to last for years",
         "body": "Every PawsCharm collar is hand-sewn in Lithuania from BioThane — resistant to water, mud, and fading. Pick a size, color, and charms that match your dog's personality, and get a collar built to handle every adventure."
+      },
+      "collarStory": {
+        "title": "A BioThane dog collar, handmade in Vilnius",
+        "body": "We sew every PawsCharm collar from BioThane webbing. It does not absorb water or odors, and a damp cloth is enough to clean it after a walk. Pick a size and color, then spell your dog's name in letter charms."
       },
       "aboutHeading": {
         "eyebrow": "About us",
@@ -389,7 +393,7 @@
       "buyWithCharms": "{count, plural, one {Buy with # charm →} other {Buy with # charms →}}",
       "chooseUpToCharms": "Choose up to {max} charms",
       "madeInLithuania": "Made in Lithuania",
-      "trustPoints": ["2–4 day delivery", "30-day returns", "Made in Lithuania"],
+      "trustPoints": ["EU delivery in 3–7 business days", "30-day returns", "Made in Lithuania"],
       "allCharms": {
         "eyebrow": "All charms",
         "title": "Browse every charm"
@@ -418,7 +422,7 @@
         "descriptionTitle": "Description",
         "descriptionContent": "Attachable silicone charms for every PawsCharm collar. Each charm clips on and off in about five seconds, no tools needed.",
         "shippingTitle": "Shipping & returns",
-        "shippingContent": "Free shipping on orders over €40 · Delivery in 2–4 business days · Returns accepted within 30 days in original condition"
+        "shippingContent": "Free shipping on orders over €40 · Delivery in 1–3 business days in Lithuania, 3–7 in the EU · Returns accepted within 30 days in original condition"
       },
       "colorNames": {
         "blue": "Blue",
@@ -457,7 +461,7 @@
           },
           "shipping": {
             "question": "How long does shipping take?",
-            "answer": "Orders are usually prepared within 1 business day. Delivery within Lithuania typically takes 1-3 business days, and 3-7 business days to other EU countries."
+            "answer": "Orders ship within 1–2 business days. Delivery within Lithuania typically takes 1-3 business days, and 3-7 business days to other EU countries."
           }
         }
       }
@@ -539,7 +543,7 @@
         "includes": "What's in the set",
         "includesContent": "Collar in your chosen color and size · Five swappable charms — the first five included free, each extra +€3.99 · Adjustable secure buckle · Linen storage pouch",
         "shipping": "Shipping & returns",
-        "shippingContent": "Free shipping on orders over €40 · Delivery in 2–4 business days · Returns accepted within 30 days in original condition"
+        "shippingContent": "Free shipping on orders over €40 · Delivery in 1–3 business days in Lithuania, 3–7 in the EU · Returns accepted within 30 days in original condition"
       },
       "personaliseModal": {
         "title": "Add charms",
@@ -583,9 +587,9 @@
         "question": "How do I choose the right collar size?",
         "answer": "Measure the widest part of your dog's neck and add 2-3 cm for comfort. Collar length is 36 cm for S, 44 cm for M and 52 cm for L."
       },
-      "engraving": {
-        "question": "Can I engrave my dog's name on the collar?",
-        "answer": "Yes - personalized engraving is available at checkout. You can add your dog's name, a short message, or a phone number for safety."
+      "nameOnCollar": {
+        "question": "How does my dog's name go on the collar?",
+        "answer": "You spell the name with snap-on letter charms, up to 6 per collar. The first 5 charms are included in the collar price and the sixth costs €3.99. We do not offer engraving."
       },
       "manufacturing": {
         "question": "Where are PawsCharm collars made?",
@@ -593,25 +597,7 @@
       }
     },
     "productListSchema": {
-      "itemListName": "PawsCharm Dog Collar Sets",
-      "collars": [
-        {
-          "name": "Blossom Set",
-          "color": "Pink BioThane dog collar with interchangeable charms"
-        },
-        {
-          "name": "Sage Set",
-          "color": "Sage green BioThane dog collar with interchangeable charms"
-        },
-        {
-          "name": "Sky Set",
-          "color": "Sky blue BioThane dog collar with interchangeable charms"
-        },
-        {
-          "name": "Honey Set",
-          "color": "Honey yellow BioThane dog collar with interchangeable charms"
-        }
-      ]
+      "itemListName": "PawsCharm collars, leashes and charms"
     }
   },
   "shared": {

@@ -1,16 +1,13 @@
 import { getLocale, getTranslations } from 'next-intl/server'
 import { ProductsPageContent } from '@/components/products/ProductsPageContent'
 import { getLandingProducts } from '@/lib/db'
-
-const COLLAR_PRICE = '28'
+import { buildOfferPolicies, buildProductSeoDescription, canonicalProductSlug, schemaPrice, SITE_URL } from '@/lib/seo'
 
 export default async function ProductsPage () {
   const locale = await getLocale()
   const products = await getLandingProducts(locale)
 
   const t = await getTranslations('seo.productListSchema')
-  const translatedCollars = t.raw('collars') as Array<{ name: string, color: string }>
-  const collars = translatedCollars.map((collar) => ({ ...collar, price: COLLAR_PRICE }))
   const productsUrl = locale === 'en' ? 'https://pawscharm.com/en/products' : 'https://pawscharm.com/products'
 
   const tContent = await getTranslations('products.pageContent')
@@ -50,51 +47,32 @@ export default async function ProductsPage () {
     '@type': 'ItemList',
     name: t('itemListName'),
     url: productsUrl,
-    numberOfItems: collars.length,
-    itemListElement: collars.map((c, i) => ({
-      '@type': 'ListItem',
-      position: i + 1,
-      item: {
-        '@type': 'Product',
-        name: `PawsCharm ${c.name}`,
-        description: c.color,
-        image: 'https://pawscharm.com/og-image.jpg',
-        brand: { '@type': 'Brand', name: 'PawsCharm' },
-        url: productsUrl,
-        offers: {
-          '@type': 'Offer',
-          price: c.price,
-          priceCurrency: 'EUR',
-          availability: 'https://schema.org/InStock',
-          seller: { '@type': 'Organization', name: 'PawsCharm' },
-          hasMerchantReturnPolicy: {
-            '@type': 'MerchantReturnPolicy',
-            applicableCountry: 'LT',
-            returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
-            merchantReturnDays: 30,
-            returnMethod: 'https://schema.org/ReturnByMail',
-            returnFees: 'https://schema.org/FreeReturn',
-          },
-          shippingDetails: {
-            '@type': 'OfferShippingDetails',
-            shippingRate: {
-              '@type': 'MonetaryAmount',
-              value: '0',
-              currency: 'EUR',
-            },
-            shippingDestination: {
-              '@type': 'DefinedRegion',
-              addressCountry: 'LT',
-            },
-            deliveryTime: {
-              '@type': 'ShippingDeliveryTime',
-              handlingTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 2, unitCode: 'DAY' },
-              transitTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 3, unitCode: 'DAY' },
-            },
+    numberOfItems: products.length,
+    itemListElement: products.map((product, i) => {
+      const url = `${SITE_URL}${locale === 'en' ? '/en' : ''}/products/${canonicalProductSlug(product)}`
+      const price = schemaPrice(product)
+      return {
+        '@type': 'ListItem',
+        position: i + 1,
+        item: {
+          '@type': 'Product',
+          name: product.name,
+          description: buildProductSeoDescription(product, locale === 'en' ? 'en' : 'lt'),
+          image: product.image || 'https://pawscharm.com/og-image.jpg',
+          brand: { '@type': 'Brand', name: 'PawsCharm' },
+          url,
+          offers: {
+            '@type': 'Offer',
+            url,
+            price,
+            priceCurrency: 'EUR',
+            availability: product.availableForSale ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+            seller: { '@type': 'Organization', name: 'PawsCharm' },
+            ...buildOfferPolicies(price),
           },
         },
-      },
-    })),
+      }
+    }),
   }
 
   return (
