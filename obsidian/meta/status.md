@@ -14,7 +14,7 @@ updated: 2026-11-01
 
 ## Current focus
 
-Mobile LCP on collar and leash pages, branch `perf/product-page-lcp` (local worktree, not pushed or deployed): 8.6 s → 2.2 s on the collar page, 5.7 s → 2.2 s on the leash page (Lighthouse mobile, local build). It builds on `fix/shop-facts-videos-biotanas`, which is merged into local `main` only. See [[changelog]].
+Mobile LCP on collar and leash pages, branch `perf/product-page-lcp`, going into `main` by pull request on 2026-12-25: 8.6 s → 2.2 s on the collar page, 5.7 s → 2.2 s on the leash page (Lighthouse mobile, local build). The same pull request carries `fix/shop-facts-videos-biotanas` (shop facts, video weight, "biotanas"). See [[changelog]].
 
 ## Done recently
 
@@ -24,7 +24,7 @@ Mobile LCP on collar and leash pages, branch `perf/product-page-lcp` (local work
 
 ## In progress
 
-- Review, merge and deploy the two branches above, then measure LCP again on the live site
+- After the merge deploys: measure LCP again on the live site and check a real phone
 
 ## Next up
 
