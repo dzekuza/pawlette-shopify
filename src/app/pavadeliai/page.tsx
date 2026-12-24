@@ -37,7 +37,7 @@ const faqSchema = {
       name: 'Koks pavadėlio ilgis tinka mano šuniui?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'PawsCharm pavadėlis tinka visų dydžių šunims — nuo mažiausio iki didžiausio. Rankena ir kilpa sukurtos taip, kad pavadėlis būtų patogus laikyti tiek trumpiems, tiek ilgiems pasivaikščiojimams.',
+        text: 'PawsCharm pavadėlis yra vieno ilgio – 1,5 m. Toks ilgis patogus kasdieniams pasivaikščiojimams mieste ir parke. Juostos plotis – 20 mm.',
       },
     },
     {

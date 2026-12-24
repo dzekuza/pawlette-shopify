@@ -69,7 +69,7 @@ export async function generateMetadata ({ params }: ProductPageProps): Promise<M
           product.name,
           product.productType === 'collar' ? 'personalized dog collar' : product.productType === 'leash' ? 'waterproof dog leash' : 'interchangeable dog collar charms',
           product.productType === 'collar' ? 'BioThane dog collar' : product.productType === 'leash' ? 'BioThane dog leash' : 'charms for dog collars',
-          product.productType === 'collar' ? 'engraved dog collar' : product.productType === 'leash' ? 'dog leash' : 'letter charms for dogs',
+          product.productType === 'collar' ? 'dog collar with name' : product.productType === 'leash' ? 'dog leash' : 'letter charms for dogs',
           'PawsCharm',
           'Vilnius',
         ]
@@ -77,7 +77,7 @@ export async function generateMetadata ({ params }: ProductPageProps): Promise<M
           product.name,
           product.productType === 'collar' ? 'personalizuotas šuns antkaklis' : product.productType === 'leash' ? 'vandeniui atsparus pavadėlis šuniui' : 'keičiami pakabukai šunims',
           product.productType === 'collar' ? 'BioThane antkaklis šuniui' : product.productType === 'leash' ? 'BioThane pavadėlis šuniui' : 'pakabukai šunų antkakliams',
-          product.productType === 'collar' ? 'graviruotas šuns antkaklis' : product.productType === 'leash' ? 'pavadėlis šuniui' : 'raidiniai pakabukai šunims',
+          product.productType === 'collar' ? 'biotano antkaklis šuniui' : product.productType === 'leash' ? 'pavadėlis šuniui' : 'raidiniai pakabukai šunims',
           'PawsCharm',
           'Vilnius',
         ],

@@ -29,9 +29,9 @@ const COLLAR_SHORT_DESCRIPTION_EN =
   'Waterproof BioThane collar with snap-on personalized charms.'
 
 const LEASH_LONG_DESCRIPTION_EN =
-  'A waterproof silicone dog leash built for everyday walks — easy to wipe clean, durable enough for muddy trails and rainy days, and finished with a comfortable, secure handle. Matches every PawsCharm collar.'
+  'A waterproof BioThane dog leash built for everyday walks — easy to wipe clean, durable enough for muddy trails and rainy days, and finished with a comfortable, secure handle. Matches every PawsCharm collar.'
 const LEASH_SHORT_DESCRIPTION_EN =
-  'Waterproof silicone leash with a comfortable handle grip.'
+  'Waterproof BioThane leash with a comfortable handle grip.'
 
 const CHARM_COLLECTION_SHORT_DESCRIPTION_EN =
   "Magnetic silicone PawsCharm charms — personalize your dog's collar with colorful shapes and letters."

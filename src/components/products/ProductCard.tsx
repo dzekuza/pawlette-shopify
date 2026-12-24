@@ -1,8 +1,7 @@
-import { Star, ChevronRight, Check } from 'lucide-react'
+import { ChevronRight, Check } from 'lucide-react'
 import { usePathname } from 'next/navigation'
 import type { ProductDetail } from '@/lib/catalog'
 import type { LandingCollar } from '@/lib/db'
-import { PRODUCT_REVIEW_RATING } from '@/lib/seo'
 import { trackSelectItem } from '@/lib/ga-ecommerce'
 import { ProductPrice } from '@/components/storefront/ProductPrice'
 import {
@@ -16,9 +15,9 @@ import {
 import ltMessages from '@/messages/lt.json'
 import enMessages from '@/messages/en.json'
 import { localizeHref } from '@/lib/locale-path'
+import { FREE_CHARMS } from '@/components/products/pdpConstants'
 
 type ProductCardProduct = LandingCollar | ProductDetail
-const INCLUDED_CHARMS_COUNT = 5
 
 // ProductCard is rendered both under the migrated `[locale]` routes (with a
 // NextIntlClientProvider ancestor) and from PavadeliaiPageContent on the
@@ -56,8 +55,11 @@ export function ProductCard ({ product, href: hrefProp, listName, index = 0 }: P
   const title = product.name
   const price = product.price
   const originalPrice = product.originalPrice
-  const features = t.features[isDetail ? product.productType : 'collar']
-  const charmsCount = isDetail ? INCLUDED_CHARMS_COUNT : product.charms.length
+  const productType = isDetail ? product.productType : 'collar'
+  // Free charms come with collars only, never with a leash or a charm.
+  const features = productType === 'collar'
+    ? [t.charmsIncluded.replace('{count}', String(FREE_CHARMS)), ...t.features.collar]
+    : t.features[productType]
 
   return (
     <CatalogCardLink
@@ -66,19 +68,6 @@ export function ProductCard ({ product, href: hrefProp, listName, index = 0 }: P
       onClick={listName ? () => trackSelectItem(listName, product, index) : undefined}
     >
       <CatalogCard className='gap-3'>
-        <div className='flex items-center justify-between gap-2'>
-          <span className='inline-flex shrink-0 items-center gap-2 rounded-full bg-bark/5 px-3 py-2'>
-            <Star className='h-3.5 w-3.5 fill-honey-dark text-honey-dark' strokeWidth={0} aria-hidden='true' />
-            <span className='font-sans text-[13px] font-semibold leading-none text-bark'>{PRODUCT_REVIEW_RATING}</span>
-          </span>
-          {charmsCount > 0 ? (
-            <span className='inline-flex shrink-0 items-center rounded-full bg-sage/10 px-3 py-2'>
-              <span className='whitespace-nowrap font-sans text-[13px] font-medium leading-none text-interactive-text'>
-                {t.charmsIncluded.replace('{count}', String(charmsCount))}
-              </span>
-            </span>
-          ) : null}
-        </div>
         <CatalogCardMedia alt={title} background={background} image={product.image} images={isDetail ? product.images : undefined} className='rounded-[16px]' />
         <CatalogCardBody className='gap-2.5 px-0 pb-0 pt-0'>
           <ul className='m-0 flex list-none flex-wrap gap-1.5 p-0'>

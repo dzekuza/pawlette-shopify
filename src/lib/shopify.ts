@@ -191,7 +191,7 @@ function formatEuroPrice(amount?: string | null, fallback = '') {
   const parsed = parseFloat(amount);
   if (Number.isNaN(parsed)) return fallback;
 
-  return `€${parsed.toFixed(0)}`;
+  return `€${Number.isInteger(parsed) ? parsed : parsed.toFixed(2)}`;
 }
 
 function normalizeShopText(value?: string | null) {

@@ -20,12 +20,21 @@ interface Props {
 
 const GRID_ID = 'pavadeliu-rinkinys'
 
+const LEASH_FACTS = [
+  { label: 'Ilgis', value: '1,5 m' },
+  { label: 'Plotis', value: '20 mm' },
+  { label: 'Tvirtinimas', value: 'Du karabinai' },
+  { label: 'Rankena', value: 'Paminkštinta' },
+  { label: 'Medžiaga', value: 'Biotanas (BioThane)' },
+  { label: 'Pagaminta', value: 'Rankomis Vilniuje' },
+] as const
+
 const FAQ_ITEMS: AccordionItem[] = [
   {
     id: 'length',
     title: 'Koks pavadėlio ilgis tinka mano šuniui?',
     content:
-      'PawsCharm pavadėlis tinka visų dydžių šunims — nuo mažiausio iki didžiausio. Rankena ir kilpa sukurtos taip, kad pavadėlis būtų patogus laikyti tiek trumpiems, tiek ilgiems pasivaikščiojimams.',
+      'PawsCharm pavadėlis yra vieno ilgio – 1,5 m. Toks ilgis patogus kasdieniams pasivaikščiojimams mieste ir parke. Juostos plotis – 20 mm.',
   },
   {
     id: 'waterproof',
@@ -64,7 +73,7 @@ export function PavadeliaiPageContent ({ leashes }: Props) {
           stacked
           eyebrow='Pavadėlis šuniui'
           title='BioThane pavadėlis šuniui — rankų darbo Vilniuje'
-          description='Pavadėlis šuniui, sukurtas kasdieniams pasivaikščiojimams — vandeniui atsparus, lengvai valomas ir spalvomis suderintas su PawsCharm antkakliais. Kiekvienas pavadėlis siuvamas rankomis Vilniuje iš tos pačios BioThane juostos kaip ir mūsų antkakliai, todėl atlaiko lietų, purvą ir kasdienį naudojimą. Kaip ir visi PawsCharm gaminiai, jis turi 30 dienų grąžinimo garantiją.'
+          description='Biotano (BioThane) pavadėlis šuniui nesugeria vandens ir nuvalomas drėgna šluoste. Jis 1,5 m ilgio ir 20 mm pločio, su dviem karabinais ir paminkštinta rankena. Pavadėlį siuvame rankomis Vilniuje iš tos pačios juostos kaip ir antkaklius, tomis pačiomis spalvomis. Nenaudotą galite nemokamai grąžinti per 30 dienų.'
         />
 
         <div id={GRID_ID} className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -73,13 +82,25 @@ export function PavadeliaiPageContent ({ leashes }: Props) {
           ))}
         </div>
 
+        <section className="mt-16 max-w-[720px] md:mt-24">
+          <DisplayHeading size="compact" className="mb-6">Pavadėlio matmenys ir detalės</DisplayHeading>
+          <dl className="m-0 divide-y divide-bark/10 border-y border-bark/10">
+            {LEASH_FACTS.map(({ label, value }) => (
+              <div key={label} className="flex justify-between gap-6 py-3 font-sans text-[15px]">
+                <dt className="text-bark-light">{label}</dt>
+                <dd className="m-0 text-right font-medium text-bark">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
         {/* Material + pairing — real supporting copy for the leash landing page, not just the product grid */}
         <div className="mt-16 grid grid-cols-1 gap-10 md:mt-24 md:grid-cols-2 md:gap-14">
           <div>
             <Eyebrow className="mb-3">Medžiaga</Eyebrow>
-            <DisplayHeading size="compact" className="mb-4">BioThane: patvarumas kiekvienam pasivaikščiojimui</DisplayHeading>
+            <DisplayHeading size="compact" className="mb-4">Biotano pavadėlis: patvarus kasdieniams pasivaikščiojimams</DisplayHeading>
             <BodyCopy>
-              Pavadėlis siuvamas iš BioThane juostos — vandeniui atsparios, kvapų nesugeriančios ir lengvai nuvalomos drėgna šluoste po lietaus ar purvino pasivaikščiojimo. Rankena patogi laikyti tiek trumpuose, tiek ilguose pasivaikščiojimuose. Medžiaga atspari UV spinduliams ir sūriam vandeniui, todėl pavadėlis nepraranda formos ir spalvos metų metus. Kraštai nesišerpetoja ir neirsta net intensyviai naudojant kasdien.
+              Pavadėlis siuvamas iš biotano (BioThane) juostos — vandeniui atsparios, kvapų nesugeriančios ir lengvai nuvalomos drėgna šluoste po lietaus ar purvino pasivaikščiojimo. Rankena patogi laikyti tiek trumpuose, tiek ilguose pasivaikščiojimuose. Medžiaga atspari UV spinduliams ir sūriam vandeniui, todėl pavadėlis nepraranda formos ir spalvos metų metus. Kraštai nesišerpetoja ir neirsta net intensyviai naudojant kasdien.
             </BodyCopy>
           </div>
           <div>

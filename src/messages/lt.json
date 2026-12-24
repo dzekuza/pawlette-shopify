@@ -9,7 +9,7 @@
       "heading": "Antkaklis šuniui su vardu",
       "buyNow": "Pirkti dabar",
       "imageAlt": "Besijuokianti moteris su dviem šunimis, dėvinčiais PawsCharm antkaklius su vardų raidėmis EDIS ir BAZ",
-      "subheading": "Pritaikyk per 5 sekundes: vandeniui atsparus BioThane antkaklis su graviruotu vardu ir keičiamais pakabukais.",
+      "subheading": "Pritaikyk per 5 sekundes: vandeniui atsparus BioThane antkaklis su šuns vardu iš keičiamų raidžių pakabukų.",
       "secondaryCta": "Žiūrėti pakabukus",
       "chipHandmade": "Rankų darbas Vilniuje",
       "chipShipping": "Nemokamas pristatymas nuo {threshold}",
@@ -121,7 +121,7 @@
       },
       "delivery": {
         "question": "Kiek laiko trunka pristatymas?",
-        "answer": "Užsakymai išsiunčiami iš Vilniaus per 1–2 darbo dienas ir paprastai pasiekia jus per 2–4 dienas Lietuvoje ir ES. Pristatymas nemokamas užsakymams nuo 40 €."
+        "answer": "Užsakymai išsiunčiami iš Vilniaus per 1–2 darbo dienas. Pristatymas Lietuvoje trunka 1–3 darbo dienas, į kitas ES šalis – 3–7 darbo dienas. Pristatymas nemokamas užsakymams nuo 40 €."
       },
       "returns": {
         "question": "Ar galiu grąžinti antkaklį?",
@@ -222,7 +222,7 @@
       "heading": "Ką sako šunų šeimininkai"
     },
     "stickyCta": {
-      "productLine": "Vandeniui atsparūs antkaklių rinkiniai — nuo 33.00 €",
+      "productLine": "Vandeniui atsparūs antkaklių rinkiniai — nuo 32,99 €",
       "charmsIncludedLine": "5 pakabukai įskaičiuoti · {shipping}",
       "returnsBadge": "✓ 30 dienų grąžinimas",
       "cta": "Kurk savo antkaklį →"
@@ -339,6 +339,10 @@
         "title": "Gaminama rankomis, kad tarnautų metų metus",
         "body": "Kiekvienas PawsCharm antkaklis siuvamas rankomis Lietuvoje iš BioThane medžiagos — atsparios vandeniui, purvui ir nubluko spalvai. Pasirinkite dydį, spalvą ir pakabukus, kurie atspindi jūsų šuns charakterį, ir gaukite daiktą, kuris atlaikys kiekvieną nuotykį."
       },
+      "collarStory": {
+        "title": "Biotano antkaklis šuniui, siuvamas rankomis Vilniuje",
+        "body": "Kiekvieną PawsCharm antkaklį siuvame iš biotano (BioThane) juostos. Ji nesugeria vandens ir kvapų, o po pasivaikščiojimo pakanka nuvalyti drėgna šluoste. Pasirinkite dydį ir spalvą, tada sudėliokite šuns vardą iš raidžių pakabukų."
+      },
       "aboutHeading": {
         "eyebrow": "Apie mus",
         "title": "Šunų antkakliai su vardu.<br></br>Pritaikyti jūsų šuniui"
@@ -389,7 +393,7 @@
       "buyWithCharms": "{count, plural, one {Pirkti su # pakabuku →} few {Pirkti su # pakabukais →} other {Pirkti su # pakabukais →}}",
       "chooseUpToCharms": "Pasirinkite iki {max} pakabukų",
       "madeInLithuania": "Pagaminta Lietuvoje",
-      "trustPoints": ["2–4 d. pristatymas", "30 d. grąžinimas", "Pagaminta Lietuvoje"],
+      "trustPoints": ["Pristatymas LT per 1–3 d. d.", "30 d. grąžinimas", "Pagaminta Lietuvoje"],
       "allCharms": {
         "eyebrow": "Visi pakabukai",
         "title": "Naršykite kiekvieną pakabuką"
@@ -418,7 +422,7 @@
         "descriptionTitle": "Aprašymas",
         "descriptionContent": "Prisegami silikoniniai pakabukai visiems PawsCharm antkakliams. Kiekvienas pakabukas užsisega ir nusiima maždaug per penkias sekundes be įrankių.",
         "shippingTitle": "Pristatymas ir grąžinimas",
-        "shippingContent": "Nemokamas pristatymas užsakymams nuo 40 € · Pristatymas per 2–4 darbo dienas · Grąžinimas priimamas per 30 dienų, jei prekė originalios būklės"
+        "shippingContent": "Nemokamas pristatymas užsakymams nuo 40 € · Pristatymas Lietuvoje per 1–3 darbo dienas, ES per 3–7 · Grąžinimas priimamas per 30 dienų, jei prekė originalios būklės"
       },
       "colorNames": {
         "blue": "Mėlyna",
@@ -457,7 +461,7 @@
           },
           "shipping": {
             "question": "Per kiek laiko išsiunčiamas užsakymas?",
-            "answer": "Užsakymai paprastai paruošiami per 1 darbo dieną. Lietuvoje pristatymas dažniausiai trunka 1-3 darbo dienas, o į kitas ES šalis 3-7 darbo dienas."
+            "answer": "Užsakymai išsiunčiami per 1–2 darbo dienas. Lietuvoje pristatymas dažniausiai trunka 1-3 darbo dienas, o į kitas ES šalis 3-7 darbo dienas."
           }
         }
       }
@@ -539,7 +543,7 @@
         "includes": "Į rinkinį įeina",
         "includesContent": "Antkaklis pasirinktos spalvos ir dydžio · Penki keičiami prisegami pakabukai — pirmi penki įskaičiuoti nemokamai, kiekvienas papildomas + €3.99 · Reguliuojama saugi sagtis · Lininis laikymo maišelis",
         "shipping": "Pristatymas ir grąžinimas",
-        "shippingContent": "Nemokamas pristatymas užsakymams nuo 40 € · Pristatymas per 2–4 darbo dienas · Grąžinimas priimamas per 30 dienų, jei prekė originalios būklės"
+        "shippingContent": "Nemokamas pristatymas užsakymams nuo 40 € · Pristatymas Lietuvoje per 1–3 darbo dienas, ES per 3–7 · Grąžinimas priimamas per 30 dienų, jei prekė originalios būklės"
       },
       "personaliseModal": {
         "title": "Pridėkite pakabukų",
@@ -583,9 +587,9 @@
         "question": "Kaip pasirinkti tinkamą antkaklio dydį?",
         "answer": "Išmatuokite plačiausią savo šuns kaklo vietą ir patogumui pridėkite 2–3 cm. Antkaklio ilgis: S — 36 cm, M — 44 cm, L — 52 cm."
       },
-      "engraving": {
-        "question": "Ar galiu išgraviruoti savo šuns vardą ant antkaklio?",
-        "answer": "Taip — personalizuotas graviravimas galimas atsiskaitymo metu. Galite pridėti savo šuns vardą, trumpą žinutę arba telefono numerį saugumui."
+      "nameOnCollar": {
+        "question": "Kaip ant antkaklio atsiranda šuns vardas?",
+        "answer": "Vardą sudėliojate iš prisegamų raidžių pakabukų: telpa iki 6. Pirmi 5 pakabukai įskaičiuoti į antkaklio kainą, šeštas kainuoja 3,99 €. Graviravimo nesiūlome."
       },
       "manufacturing": {
         "question": "Kur gaminami PawsCharm antkakliai?",
@@ -593,25 +597,7 @@
       }
     },
     "productListSchema": {
-      "itemListName": "PawsCharm šunų antkaklių rinkiniai",
-      "collars": [
-        {
-          "name": "Blossom rinkinys",
-          "color": "Rožinis BioThane šuns antkaklis su keičiamais pakabukais"
-        },
-        {
-          "name": "Sage rinkinys",
-          "color": "Šalavijo žalios spalvos BioThane šuns antkaklis su keičiamais pakabukais"
-        },
-        {
-          "name": "Sky rinkinys",
-          "color": "Dangaus mėlynumo BioThane šuns antkaklis su keičiamais pakabukais"
-        },
-        {
-          "name": "Honey rinkinys",
-          "color": "Medaus geltonumo BioThane šuns antkaklis su keičiamais pakabukais"
-        }
-      ]
+      "itemListName": "PawsCharm antkakliai, pavadėliai ir pakabukai"
     }
   },
   "shared": {

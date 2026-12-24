@@ -71,8 +71,8 @@ export default function ChooseCollarWithNameGuidePage () {
         <p>Vardą ant antkaklio galima pateikti keliais būdais:</p>
         <GuideBullets items={NAME_METHODS} />
         <p>
-          PawsCharm antkakliams personalizuotas graviravimas užsakomas atsiskaitymo metu, o keičiami pakabukai
-          prisegami ir nusegami maždaug per 5 sekundes be įrankių. Visus modelius rasite puslapyje{' '}
+          Ant PawsCharm antkaklio vardą sudėliojate iš raidžių pakabukų: telpa iki 6, o kiekvienas prisegamas ir
+          nusegamas maždaug per 5 sekundes be įrankių. Visus modelius rasite puslapyje{' '}
           <GuideLink href='/products'>rankų darbo antkakliai šunims</GuideLink>.
         </p>
       </GuideSection>
@@ -80,7 +80,7 @@ export default function ChooseCollarWithNameGuidePage () {
       <GuideSection heading='4. Ką užrašyti ant antkaklio'>
         <p>
           Svarbiausia — telefono numeris. Jei šuo pasiklystų, radėjas iškart galėtų paskambinti. Vardas patogus, bet
-          nėra būtinas. PawsCharm galima užsakyti šuns vardą, trumpą žinutę arba telefono numerį.
+          nėra būtinas. PawsCharm antkaklis skirtas vardui, todėl numeriui prisekite atskirą metalinį pakabuką.
         </p>
         <p>
           Rinkitės trumpą tekstą, kuris išliks įskaitomas. Namų adreso dažnai nerašoma, kad jo nematytų pašaliniai.
@@ -115,7 +115,7 @@ export default function ChooseCollarWithNameGuidePage () {
 
       <GuideCta
         title='Susikurkite savo antkaklį su vardu'
-        text='Pasirinkite spalvą, dydį ir pridėkite graviravimą arba pakabukus.'
+        text='Pasirinkite spalvą bei dydį ir sudėliokite vardą iš raidžių pakabukų.'
         href='/products'
         label='Rankų darbo antkakliai šunims →'
       />

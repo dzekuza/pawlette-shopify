@@ -279,8 +279,8 @@ function buildCharmProduct (charm: ShopifyCharm, locale: string = 'lt'): Product
 
 export function buildCollarProduct (collar: ShopifyCollar, opts?: { useParentMedia?: boolean, slugOverride?: string }, locale: string = 'lt'): ProductDetail {
   const shortDescription = opts?.useParentMedia
-    ? (normalizeMarketingCopy(collar.parentDescription) || normalizeMarketingCopy(extractPlainText(collar.description)) || `${collar.parentTitle} — vandeniui atsparus silikoninis antkaklis su prisegamais pakabukais.`)
-    : (normalizeMarketingCopy(extractPlainText(collar.description)) || `${collar.title} — vandeniui atsparus silikoninis antkaklis su prisegamais pakabukais.`)
+    ? (normalizeMarketingCopy(collar.parentDescription) || normalizeMarketingCopy(extractPlainText(collar.description)) || `${collar.parentTitle} — vandeniui atsparus BioThane antkaklis su prisegamais pakabukais.`)
+    : (normalizeMarketingCopy(extractPlainText(collar.description)) || `${collar.title} — vandeniui atsparus BioThane antkaklis su prisegamais pakabukais.`)
   const image = opts?.useParentMedia ? (collar.parentImage || collar.image) : collar.image
   const name = opts?.useParentMedia ? (collar.parentTitle || collar.title) : collar.title
 
@@ -297,7 +297,7 @@ export function buildCollarProduct (collar: ShopifyCollar, opts?: { useParentMed
     originalPrice: collar.originalPrice,
     availableForSale: collar.availableForSale,
     shortDescription,
-    longDescription: normalizeMarketingCopy(opts?.useParentMedia ? collar.parentDescription : collar.description) || `${collar.title} yra vandeniui atsparus silikoninis antkaklio rinkinys su penkiais prisegamais pakabukais. Sukurtas kasdieniam nešiojimui ir lengvam valymui po lietaus, dienų paplūdimyje ar purvinų pasivaikščiojimų.`,
+    longDescription: normalizeMarketingCopy(opts?.useParentMedia ? collar.parentDescription : collar.description) || `${collar.title} yra vandeniui atsparus BioThane antkaklio rinkinys su penkiais prisegamais pakabukais. Sukurtas kasdieniam nešiojimui ir lengvam valymui po lietaus, dienų paplūdimyje ar purvinų pasivaikščiojimų.`,
     image,
     images: uniqueStrings([image, ...collar.images]),
     accentColor: collar.color,
@@ -316,8 +316,8 @@ export function buildCollarProduct (collar: ShopifyCollar, opts?: { useParentMed
 
 export function buildLeashProduct (leash: ShopifyCollar, opts?: { useParentMedia?: boolean, slugOverride?: string }, locale: string = 'lt'): ProductDetail {
   const shortDescription = opts?.useParentMedia
-    ? (normalizeMarketingCopy(leash.parentDescription) || normalizeMarketingCopy(extractPlainText(leash.description)) || `${leash.parentTitle} — vandeniui atsparus silikoninis pavadėlis su patogiu rankenos dizainu.`)
-    : (normalizeMarketingCopy(extractPlainText(leash.description)) || `${leash.title} — vandeniui atsparus silikoninis pavadėlis su patogiu rankenos dizainu.`)
+    ? (normalizeMarketingCopy(leash.parentDescription) || normalizeMarketingCopy(extractPlainText(leash.description)) || `${leash.parentTitle} — vandeniui atsparus BioThane pavadėlis su patogiu rankenos dizainu.`)
+    : (normalizeMarketingCopy(extractPlainText(leash.description)) || `${localizeLeashName(leash.title)} — vandeniui atsparus BioThane pavadėlis su patogiu rankenos dizainu.`)
   const image = opts?.useParentMedia ? (leash.parentImage || leash.image) : leash.image
   const name = localizeLeashName(opts?.useParentMedia ? (leash.parentTitle || leash.title) : leash.title)
 
@@ -334,7 +334,7 @@ export function buildLeashProduct (leash: ShopifyCollar, opts?: { useParentMedia
     originalPrice: leash.originalPrice,
     availableForSale: leash.availableForSale,
     shortDescription,
-    longDescription: normalizeMarketingCopy(opts?.useParentMedia ? leash.parentDescription : leash.description) || `${leash.title} yra vandeniui atsparus silikoninis pavadėlis, sukurtas kasdieniam naudojimui. Lengvai valomas, patvarus ir stilingas.`,
+    longDescription: normalizeMarketingCopy(opts?.useParentMedia ? leash.parentDescription : leash.description) || `${name} yra vandeniui atsparus BioThane pavadėlis, sukurtas kasdieniam naudojimui. Lengvai valomas, patvarus ir stilingas.`,
     image,
     images: uniqueStrings([image, ...leash.images]),
     accentColor: leash.color,

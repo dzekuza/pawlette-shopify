@@ -10,29 +10,32 @@ updated: 2026-11-01
 > it (don't append) whenever the state changes. History belongs in [[session-log]]
 > and [[changelog]], not here.
 
-**Last updated:** 2026-11-02
+**Last updated:** 2026-12-25
 
 ## Current focus
 
-Landing page unslop (polish) pass: flat surfaces, no ambient motion. Remaining checks listed in [[session-log]].
+SEO audit fixes on branch `fix/shop-facts-videos-biotanas` (pushed, not merged or deployed): shop facts, product-page video weight, "biotanas" wording. See [[changelog]].
 
 ## Done recently
 
-- 2026-11-02: landing unslop pass (see [[changelog]])
+- 2026-12-25: shop facts aligned everywhere, 4.9 badge removed, videos compressed and lazy, leash facts table
+- 2026-11-02: landing unslop pass
 
 ## In progress
 
-- _Work started but not finished, with the file or area it touches._
+- Review, merge and deploy the branch above
 
 ## Next up
 
-- Mobile render check of landing; clean inline styles in PhotoSlider / StickyVideoWidget / LandingNav
-- Mobile check of landing and collar PDP done (no layout breakage); PDP uppercase/inline-style labels listed in [[session-log]]
-- Whole-storefront pass (PDP, cart, checkout) not started
+- Mobile LCP on product pages is still 8–9 s in lab tests: the content paints only after JS runs (render delay), not because of video
+- After deploy: request indexing of `/guide/silicone-vs-nylon-dog-collars` in Search Console
+- Paste the updated facts from `docs/ai-chat-prompt.md` into the live chat widget
+- Whole-storefront polish pass (PDP, cart, checkout) not started
 
 ## Blockers & open questions
 
-- Is the 4.9 rating (and `LANDING_REVIEWS`) real and sourced?
+- Does the Shopify "5 free charms" discount apply only with a collar? Rysard confirmed collars only (2026-12-25); the Shopify rule is not checked
+- `LANDING_REVIEWS` (used on noindex `/landing-v4`) have no known source
 
 ## Environment
 

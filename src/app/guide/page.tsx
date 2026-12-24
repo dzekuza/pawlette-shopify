@@ -125,7 +125,7 @@ export default function GuideIndexPage () {
           Antkaklis su vardu gaminamas pagal jūsų užsakymą, todėl verta iš anksto apsispręsti dėl dydžio, medžiagos ir užrašo. Šie gidai padeda pasirinkti dydį pagal šuns kaklo apimtį, palyginti BioThane su nailonu ir pasitikrinti, ar nieko nepamiršote prieš apmokėdami.
         </p>
         <p className='m-0 text-[16px] leading-relaxed text-bark-light'>
-          PawsCharm antkakliai gaminami iš vandeniui atsparaus BioThane, vardas graviruojamas, o pakabukai keičiami maždaug per 5 sekundes. Viską rankomis gaminame Vilniuje.
+          PawsCharm antkakliai gaminami iš vandeniui atsparaus BioThane, vardas sudėliojamas iš raidžių pakabukų, o šie keičiami maždaug per 5 sekundes. Viską rankomis gaminame Vilniuje.
         </p>
         <p className='m-0 text-[16px] leading-relaxed text-bark-light'>
           Jau žinote, ko ieškote? Peržiūrėkite <Link href='/products' className='text-interactive-text underline'>visus antkaklius ir pakabukus</Link> arba <Link href='/pavadeliai' className='text-interactive-text underline'>BioThane pavadėlius</Link>.

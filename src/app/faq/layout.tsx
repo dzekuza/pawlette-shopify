@@ -44,10 +44,10 @@ const faqSchema = {
     },
     {
       '@type': 'Question',
-      name: 'Ar galiu išgraviruoti savo šuns vardą ant antkaklio?',
+      name: 'Kaip ant antkaklio atsiranda šuns vardas?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Taip — personalizuotas graviravimas galimas atsiskaitymo metu. Galite pridėti vardą, trumpą žinutę arba telefono numerį saugumui. Graviravimas lazeriu atliekamas tiesiai ant BioThane juostos.',
+        text: 'Vardą sudėliojate iš prisegamų raidžių pakabukų: telpa iki 6. Pirmi 5 pakabukai įskaičiuoti į antkaklio kainą, šeštas kainuoja 3,99 €. Graviravimo nesiūlome.',
       },
     },
     {
@@ -79,7 +79,7 @@ const faqSchema = {
       name: 'Kiek laiko trunka pristatymas?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Standartinis pristatymas Lietuvoje trunka 1–3 darbo dienas. Į ES šalis siuntos paprastai keliauja 3–7 darbo dienas. Užsakymai išsiunčiami kitą darbo dieną po apmokėjimo.',
+        text: 'Standartinis pristatymas Lietuvoje trunka 1–3 darbo dienas. Į ES šalis siuntos paprastai keliauja 3–7 darbo dienas. Užsakymai išsiunčiami per 1–2 darbo dienas.',
       },
     },
     {
@@ -87,7 +87,7 @@ const faqSchema = {
       name: 'Kokia jūsų grąžinimo politika?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Grąžinimus priimame per 30 dienų nuo pristatymo, jei prekė nenaudota ir originalioje pakuotėje. Personalizuoti užsakymai negrąžinami, nebent prekė brokuota.',
+        text: 'Grąžinimus priimame per 30 dienų nuo pristatymo, jei prekė nenaudota ir originalioje pakuotėje. Tai galioja ir antkakliams su vardu. Grąžinimas nemokamas.',
       },
     },
     {

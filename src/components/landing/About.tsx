@@ -1,5 +1,6 @@
 'use client';
 
+import { LazyVideo } from '@/components/shared/LazyVideo';
 import { PrimaryButton } from '@/components/shared/PrimaryButton';
 import Image from 'next/image';
 import type { ReactNode } from 'react';
@@ -186,12 +187,8 @@ export function About({
       data-animate="card"
       className={cn('group relative flex items-center justify-center overflow-hidden rounded-[28px] ring-1 ring-bark/[0.06] transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] aspect-[3/4] bg-surface-2 md:basis-[340px] md:flex-none', HOVER_LIFT)}
     >
-      <video
+      <LazyVideo
         src="https://cdn.shopify.com/videos/c/o/v/eaad51df2ebc4bdd81140870ab6f1534.mp4"
-        autoPlay
-        muted
-        loop
-        playsInline
         className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-[1.04]"
       />
     </div>

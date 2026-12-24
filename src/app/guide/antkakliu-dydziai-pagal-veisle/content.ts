@@ -36,7 +36,7 @@ export const FAQ_ITEMS: readonly GuideFaqItem[] = [
   },
   {
     question: 'Mano šuns kaklas labai mažas arba didesnis nei 52 cm antkaklio ilgis. Ar turite tinkamą antkaklį?',
-    answer: 'Šiuo metu PawsCharm antkakliai gaminami S, M ir L dydžiais (36, 44 ir 52 cm ilgio). Jei jūsų šuo už šių ribų, parašykite mums į info@pawscharm.com — pranešime, kai atsiras daugiau dydžių.',
+    answer: 'Šiuo metu PawsCharm antkakliai gaminami S, M ir L dydžiais (36, 44 ir 52 cm ilgio). Jei jūsų šuo už šių ribų, parašykite mums į hello@pawscharm.com — pranešime, kai atsiras daugiau dydžių.',
   },
 ]
 

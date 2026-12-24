@@ -78,7 +78,7 @@ export default function OrderingChecklistGuidePage () {
 
       <GuideCta
         title='Pasiruošę užsakyti?'
-        text='Pasirinkite spalvą ir dydį, pridėkite graviravimą arba pakabukus.'
+        text='Pasirinkite spalvą bei dydį ir sudėliokite vardą iš raidžių pakabukų.'
         href='/products'
         label='Rankų darbo antkakliai šunims →'
       />

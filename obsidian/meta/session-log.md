@@ -19,6 +19,11 @@ Entry format:
 - **Next:** the first thing to do next session
 ```
 
+## 2026-12-25 — SEO audit fixes: shop facts, video weight, biotanas
+- **Changed:** `ProductCard`, `seo.ts`, `site-config.ts`, `formatEuroPrice`, FAQ, guides, messages, `llms.txt`, `pricing.md`; new `LazyVideo`, `useInViewport`, `optimized-videos.ts`, `public/videos/` (see [[changelog]]).
+- **Status:** build passes; 18 pages checked on the local production build. Collar and leash pages went from about 53 MB to 4 MB in mobile Lighthouse; LCP did not improve (8–9 s). On branch `fix/shop-facts-videos-biotanas`, not merged or deployed.
+- **Next:** merge and deploy, then fix the render delay on product pages.
+
 ## 2026-11-02 (later) — mobile + PDP check
 - **Changed:** `FeaturesStrip` card gap is `gap-6 md:gap-10` (tall empty cards on phones).
 - **Status:** home and `/en/products/pawcharms-antkaklis` checked at ~430px and desktop, no horizontal overflow. PDP not modified: uppercase tracked labels with inline styles remain in `components/products` (CharmPicker, CharmColorPicker, CharmSizePicker, LeashProductPage, ProductDetailMedia).

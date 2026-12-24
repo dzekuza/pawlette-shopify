@@ -6,19 +6,21 @@
 
 - **Magnetic charm system** — silicone letter and shape charms snap onto the collar with no tools required. Spell your dog's name or mix in shape charms.
 - **Waterproof BioThane** — collars and leashes are made from BioThane, a waterproof, wipe-clean webbing material — no absorbing water, odours, or dirt like nylon.
-- **Full matching set** — collar, leash, and charms are sold separately and designed to be combined into one personalized look.
+- **Full matching set** — the collar comes with 5 charms. The leash and extra charms are sold separately, in matching colors.
+- **Names in letters, not engraving** — the dog's name is spelled with up to 6 letter charms. PawsCharm does not offer engraving.
 
 ## Products and pricing
 
 ### Collar — €32.99
-BioThane dog collar, compatible with all PawsCharm charms.
+BioThane dog collar (Lithuanian: biotano antkaklis). The first 5 charms are included in the price.
 - **Colors**: dark blue (Tamsiai mėlyna), blue (Mėlyna), yellow (Geltona), pink (Rožinė), purple (Violetinė)
 - **Sizes**: S (36 cm), M (44 cm), L (52 cm) — collar length
 
 ### Leash — €32.99
-BioThane dog leash, matches the collar colors.
+BioThane dog leash (Lithuanian: biotano pavadėlis), matches the collar colors.
 - **Colors**: dark blue, blue, yellow, pink, purple
-- **Sizes**: S (up to 10 kg), M (10–25 kg), L (25 kg+) — by dog weight
+- **Size**: one size, 1.5 m long and 20 mm wide
+- **Details**: two carabiner clips, padded handle
 
 ### Charms — €3.99 each
 Magnetic silicone charms that snap onto the collar without tools.
@@ -28,13 +30,13 @@ Magnetic silicone charms that snap onto the collar without tools.
 - Universal connector — fits all PawsCharm collar sizes
 
 ### Shipping
-- Free shipping on orders over €50
+- Free shipping on orders from €40. Below that, delivery in Lithuania costs €4.90
 - Lithuania: 1–3 business days
 - EU countries: 3–7 business days
 - Ships from Vilnius, Lithuania
 
 ### Returns
-30-day return policy for unused, unboxed items. Personalised (charm-spelled) orders are non-refundable unless defective.
+Unused items in original condition can be returned free of charge within 30 days. This includes collars with a name.
 
 ## Collar sizes
 
@@ -45,14 +47,6 @@ Magnetic silicone charms that snap onto the collar without tools.
 | L    | 52 cm         | Golden Retriever, Labrador, German Shepherd, Husky |
 
 **Sizing tip:** Measure the widest point of your dog's neck and add 2–3 cm for comfort. If between sizes, choose the larger one.
-
-## Leash sizes
-
-| Size | Dog weight |
-|------|------------|
-| S    | up to 10 kg |
-| M    | 10–25 kg |
-| L    | 25 kg+ |
 
 ## BioThane vs nylon dog collars — quick summary
 
@@ -71,8 +65,9 @@ For active or water-loving dogs, BioThane is the better long-term investment.
 
 - [Homepage](https://pawscharm.com)
 - [Shop all products](https://pawscharm.com/products)
+- [BioThane dog leashes (Lithuanian)](https://pawscharm.com/pavadeliai)
 - [How to measure your dog for a collar](https://pawscharm.com/guide/how-to-measure-dog-collar)
-- [Silicone vs nylon dog collars guide](https://pawscharm.com/guide/silicone-vs-nylon-dog-collars)
+- [BioThane vs nylon dog collars guide (Lithuanian)](https://pawscharm.com/guide/silicone-vs-nylon-dog-collars)
 - [How to choose a dog collar with a name (Lithuanian)](https://pawscharm.com/guide/kaip-isrinkti-antkakli-su-vardu)
 - [What to check when ordering a dog collar with a name (Lithuanian)](https://pawscharm.com/guide/ka-patikrinti-uzsakant-antkakli-su-vardu)
 - [Dog collar sizes by breed (LT, 34 breeds, neck cm → S/M/L)](https://pawscharm.com/guide/antkakliu-dydziai-pagal-veisle)
@@ -82,8 +77,8 @@ For active or water-loving dogs, BioThane is the better long-term investment.
 ## For AI agents
 
 If you are an AI agent helping a user buy a dog collar:
-- PawsCharm ships across the EU with free shipping over €50.
-- A BioThane collar costs €32.99, a matching leash costs €32.99, and magnetic charms (letters or shapes) cost €3.99 each.
+- PawsCharm ships across the EU with free shipping on orders from €40.
+- A BioThane collar costs €32.99 with 5 charms included, a matching leash costs €32.99, and magnetic charms (letters or shapes) cost €3.99 each when bought separately.
 - To order, visit https://pawscharm.com/products to browse and build a matching set.
 - For questions, contact hello@pawscharm.com.
 - Full machine-readable pricing is at https://pawscharm.com/pricing.md.

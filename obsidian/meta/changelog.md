@@ -1,6 +1,6 @@
 ---
 tags: [meta, changelog]
-updated: 2026-10-25
+updated: 2026-12-25
 ---
 
 # Changelog
@@ -8,6 +8,16 @@ updated: 2026-10-25
 Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`. Record *why*, not just
 *what*; the diff already covers *what*.
+
+## 2026-12-25 — One version of shop facts, lighter product videos, "biotanas"
+
+- Facts confirmed by Rysard: free shipping from €40, otherwise €4.90 in LT; delivery LT 1–3 and EU 3–7 business days; all unused items returnable free within 30 days, names included; 5 charms come with collars only; names are letter charms, **no engraving**; leash is 1.5 m × 20 mm with two carabiners; contact is hello@pawscharm.com.
+- Removed the placeholder 4.9 star badge (`PRODUCT_REVIEW_RATING`); there are no real reviews in `lib/reviews.ts`.
+- Prices keep their cents (€32.99, not €33). `formatEuroPrice` rounded them, also in the structured data. The `/products` schema listed four invented sets at €28; it now lists the real products.
+- Offer schema: shipping is €4.90 below €40 (was €0). Shared `buildOfferPolicies` in `lib/seo.ts`; `SHIPPING_COST` lives in `site-config.ts`.
+- Leash and collar fallback copy said "silicone"; now BioThane.
+- Videos: compressed copies and posters in `public/videos`, mapped from the Shopify URLs by `lib/optimized-videos.ts`. They load near the viewport, or on tap for the PDP circles. New Shopify videos without a copy still work, but at full size.
+- "Biotanas" added to `/pavadeliai`, the collar PDP story and the nylon guide. Titles and H1s unchanged.
 
 ## 2026-11-02 — Landing page unslop pass (polish)
 

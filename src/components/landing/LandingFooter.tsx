@@ -39,7 +39,7 @@ const FOOTER_COLS = [
   { key: 'brand', links: [
     { key: 'ourStory', href: '/#about' },
     { key: 'faq', href: '/faq#products' },
-    { key: 'contact', href: 'mailto:info@pawscharm.com' },
+    { key: 'contact', href: 'mailto:hello@pawscharm.com' },
   ]},
 ] as const;
 
@@ -95,7 +95,7 @@ export function LandingFooter() {
 
         <div className="flex flex-col gap-2 border-t border-cream/10 pt-6 text-sm text-cream/50 md:flex-row md:items-center md:justify-between md:gap-4">
           <div>{t.copyright.replace('{year}', String(new Date().getFullYear()))}</div>
-          <div>{t.contactLine.replace('{email}', 'info@pawscharm.com')}</div>
+          <div>{t.contactLine.replace('{email}', 'hello@pawscharm.com')}</div>
         </div>
       </div>
     </footer>
