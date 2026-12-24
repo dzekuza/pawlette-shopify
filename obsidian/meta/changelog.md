@@ -9,6 +9,12 @@ Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`. Record *why*, not just
 *what*; the diff already covers *what*.
 
+## 2026-12-25 — One address for the charms page
+
+- The charm collection was built with the slug `charm-charms`, so home and product list cards and the breadcrumb schema pointed at a duplicate of `/products/pawcharms-pakabuciai`. The slug is now `CHARM_HUB_SLUG` everywhere and the old address redirects (308), LT and EN. The analytics item id stays `charm-charms`.
+- Legacy product redirects in `proxy.ts` now also work under `/en`.
+- The five leash colour pages keep their canonical to `/products/pawcharms-pavadelis`: same product, one search result. An audit notice about them needs no action.
+
 ## 2026-12-25 — IndexNow key file
 
 - `public/efcb85d02a4d45f78ac2df66910e48d4.txt` proves site ownership to IndexNow, so changed pages can be sent to Bing instead of waiting for a crawl. The key is public by design; do not delete or rename the file. Google does not use IndexNow.

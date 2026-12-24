@@ -1,5 +1,5 @@
 import type { ProductDetail } from '@/lib/catalog'
-import { FREE_SHIPPING_THRESHOLD, FREE_SHIPPING_THRESHOLD_TEXT, SHIPPING_COST } from '@/lib/site-config'
+import { CHARM_HUB_SLUG, FREE_SHIPPING_THRESHOLD, FREE_SHIPPING_THRESHOLD_TEXT, SHIPPING_COST } from '@/lib/site-config'
 import { getTranslations } from 'next-intl/server'
 
 export type ProductLocale = 'lt' | 'en'
@@ -8,15 +8,10 @@ export const SITE_URL = 'https://pawscharm.com'
 export const BRAND_NAME = 'PawsCharm'
 export const BRAND_LOCATION = 'Vilnius, Lietuva'
 
-// The charm hub page. Both "charm-charms" and the thin letter×color charm pages
-// canonicalize to this URL, so search shows /products/pawcharms-pakabuciai instead of
-// an individual letter page like "Mėlyna raidė D".
-export const CHARM_HUB_SLUG = 'pawcharms-pakabuciai'
-
 export function canonicalProductSlug (product: ProductDetail) {
   // Letter and icon charm color pages are near-duplicates of each other, so they all point at the hub.
   const isVariantCharm = product.productType === 'charm' && (product.charmCategory === 'letter' || product.charmCategory === 'icon')
-  if (product.slug === 'charm-charms' || isVariantCharm) return CHARM_HUB_SLUG
+  if (isVariantCharm) return CHARM_HUB_SLUG
   // Collar and leash color variants point at their parent product page.
   if (product.productType !== 'charm' && product.parentHandle && product.slug !== product.parentHandle) return product.parentHandle
   return product.slug
@@ -71,7 +66,7 @@ function getProductKeyword(product: ProductDetail, locale: ProductLocale) {
         ? 'waterproof BioThane dog leash'
         : 'BioThane dog leash'
     }
-    if (product.slug === 'charm-charms') return 'interchangeable charms for dog collars'
+    if (product.slug === CHARM_HUB_SLUG) return 'interchangeable charms for dog collars'
     return 'dog collar charm'
   }
 
@@ -85,7 +80,7 @@ function getProductKeyword(product: ProductDetail, locale: ProductLocale) {
       ? 'vandeniui atsparus BioThane pavadėlis šuniui'
       : `${product.colorLabel?.toLowerCase() ?? ''} BioThane pavadėlis šuniui`.trim()
   }
-  if (product.slug === 'charm-charms') return 'keičiami pakabukai šunų antkakliams'
+  if (product.slug === CHARM_HUB_SLUG) return 'keičiami pakabukai šunų antkakliams'
   return 'pakabukas šuns antkakliui'
 }
 
@@ -103,7 +98,7 @@ export function buildProductSeoTitle(product: ProductDetail, locale: ProductLoca
       if (isParentProductPage(product)) return 'Waterproof BioThane Dog Leash'
       return `${product.name} — Waterproof BioThane Dog Leash`
     }
-    if (product.slug === 'charm-charms') return 'Interchangeable Charms for Dog Collars'
+    if (product.slug === CHARM_HUB_SLUG) return 'Interchangeable Charms for Dog Collars'
     return `${product.name} — Dog Collar Charm`
   }
 
@@ -117,7 +112,7 @@ export function buildProductSeoTitle(product: ProductDetail, locale: ProductLoca
     if (isParentProductPage(product)) return 'Vandeniui atsparus BioThane pavadėlis šuniui'
     return `${agreeingColorAdjective(product, 'pavadėlis')} BioThane pavadėlis šuniui`
   }
-  if (product.slug === 'charm-charms') return 'Keičiami pakabukai šunų antkakliams'
+  if (product.slug === CHARM_HUB_SLUG) return 'Keičiami pakabukai šunų antkakliams'
   return `${product.name} pakabukas šuns antkakliui`
 }
 
@@ -145,7 +140,7 @@ export function buildProductSeoDescription(product: ProductDetail, locale: Produ
         `${product.name} — waterproof BioThane dog leash that matches every PawsCharm collar. Easy to clean and built for everyday walks.`
       )
     }
-    if (product.slug === 'charm-charms') {
+    if (product.slug === CHARM_HUB_SLUG) {
       return clampDescription(
         'Interchangeable PawsCharm charms for dog collars — letters, hearts, stars, and more designs that snap on in 5 seconds, no tools required. Pick a shape.'
       )
@@ -179,7 +174,7 @@ export function buildProductSeoDescription(product: ProductDetail, locale: Produ
     )
   }
 
-  if (product.slug === 'charm-charms') {
+  if (product.slug === CHARM_HUB_SLUG) {
     return clampDescription(
       `Keičiami PawsCharm pakabukai šunų antkakliams - raidės, širdelės, žvaigždės ir kiti dizainai, kuriuos prisegsite per 5 sekundes be įrankių. Rinkitės formą.`
     )

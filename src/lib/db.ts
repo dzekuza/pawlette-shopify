@@ -1,5 +1,6 @@
 import { getCollars, getLeashes } from './shopify';
 import { getProductBySlugAsync, buildCollarProduct, buildGroupedLeashProduct, slugFromProductName, applyLocaleOverlay, type ProductDetail } from './catalog';
+import { CHARM_HUB_SLUG } from '@/lib/site-config';
 export type { ProductDetail };
 
 export interface LandingCollar {
@@ -41,7 +42,7 @@ export async function getLandingProducts(locale: string = 'lt'): Promise<Product
       const [collars, leashes, charmCollection] = await Promise.all([
         getCollars(),
         getLeashes(),
-        getProductBySlugAsync('charm-charms', locale),
+        getProductBySlugAsync(CHARM_HUB_SLUG, locale),
       ]);
       const collarProduct = collars[0] ? (() => {
         return buildCollarProduct(collars[0], {

@@ -14,7 +14,7 @@ updated: 2026-11-01
 
 ## Current focus
 
-Branch `chore/indexnow-key`, waiting for review as a pull request (Rysard merges): the IndexNow key file. [PR 7](https://github.com/dzekuza/pawlette-shopify/pull/7) (no UV, salt or chlorine claims, cart upsell fixes) is merged and checked on the live site. See [[changelog]].
+Branch `fix/charms-duplicate-url`, waiting for review as a pull request (Rysard merges): `/products/charm-charms` redirects to `/products/pawcharms-pakabuciai` and nothing links to it any more. PR 7 and PR 8 are merged and live. See [[changelog]].
 
 ## Done recently
 
@@ -23,10 +23,12 @@ Branch `chore/indexnow-key`, waiting for review as a pull request (Rysard merges
 
 ## In progress
 
-- The pull request above: not merged, not live. After the merge, submit the changed pages to IndexNow (OpenSEO `submit_indexnow_urls`)
+- The pull request above: not merged, not live
 
 ## Next up
 
+- Self-host DM Sans and Caveat (`next/font/local`): a production build failed on 2026-12-25 because of a bad Google Fonts response
+- After publishing pages, submit them to IndexNow (OpenSEO `submit_indexnow_urls`)
 - Request indexing of `/guide/silicone-vs-nylon-dog-collars` in Search Console (Google has not crawled it yet)
 - `/faq`, home and product copy still say BioThane does not absorb odours or stains and keeps its colour for years; the manufacturer says DEET can stain it
 - The charm page HTML is about 590 KB because it carries every charm variant's full data; sending only the fields the picker uses would shrink it

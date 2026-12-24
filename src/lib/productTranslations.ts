@@ -7,7 +7,7 @@
 //   - collars/leashes: the raw Shopify handle (individual color variant) or the
 //     parent product's `nodeHandle` (grouped/collection views)
 //   - charms:          `slugFromCharmId(charm.id)`
-//   - charm collection: the fixed slug 'charm-charms'
+//   - charm collection: the fixed slug 'pawcharms-pakabuciai' (CHARM_HUB_SLUG)
 //
 // A missing key, or a missing field within an entry, falls back to the
 // Lithuanian Shopify value at render time (see applyLocaleOverlay in catalog.ts)
@@ -39,8 +39,8 @@ const CHARM_COLLECTION_LONG_DESCRIPTION_EN =
   "Magnetic silicone PawsCharm charms let you personalize your dog's collar with colorful shapes and letters. Choose from a range of colors and designs — paws, hearts, stars, flowers, letters, and more. Charms snap on and off in seconds, no tools required, so you can change the look as often as you like. Compatible with every PawsCharm collar."
 
 export const PRODUCT_TRANSLATIONS_EN: Record<string, ProductTranslationOverride> = {
-  // ---- Charm collection card (slug: 'charm-charms') ----
-  'charm-charms': {
+  // ---- Charm collection card (slug: CHARM_HUB_SLUG) ----
+  'pawcharms-pakabuciai': {
     name: 'PawsCharm Charms — Large (M/L)',
     shortDescription: CHARM_COLLECTION_SHORT_DESCRIPTION_EN,
     longDescription: CHARM_COLLECTION_LONG_DESCRIPTION_EN,

@@ -21,10 +21,8 @@ const STATIC_LAST_MODIFIED: Record<string, string> = {
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const lastModified = new Date()
   const products = await getAllProductSlugs()
-  // Exclude aliases that canonicalize to another URL (e.g. "charm-charms" -> "pawcharms-pakabuciai")
-  // and thin letter×color charm variants (noindexed in generateMetadata, see products/[slug]/page.tsx)
+  // Exclude thin letter×color charm variants (noindexed in generateMetadata, see products/[slug]/page.tsx)
   // — a sitemap should only list self-canonical, index-worthy URLs.
-  const CANONICAL_ALIASES = new Set(['charm-charms'])
   // "-mazi" (small size) charm pages canonicalize to their base charm page, so they are left out too.
   const allSlugs = new Set(products.map(({ slug }) => slug))
   const isSizeTwin = (slug: string) => slug.endsWith('-mazi') && allSlugs.has(slug.replace(/-mazi$/, ''))
@@ -32,7 +30,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // canonicalize to the charm hub, so none of them belong in the sitemap either.
   const isColorVariant = (slug: string, parentSlug?: string) => Boolean(parentSlug && parentSlug !== slug)
   const indexableProducts = products.filter(({ slug, charmCategory, parentSlug }) => (
-    !CANONICAL_ALIASES.has(slug) && charmCategory !== 'letter' && charmCategory !== 'icon' && !isSizeTwin(slug) && !isColorVariant(slug, parentSlug)
+    charmCategory !== 'letter' && charmCategory !== 'icon' && !isSizeTwin(slug) && !isColorVariant(slug, parentSlug)
   ))
   const productEntries = indexableProducts.map(({ slug, updatedAt }) => ({
     url: `https://pawscharm.com/products/${slug}`,
