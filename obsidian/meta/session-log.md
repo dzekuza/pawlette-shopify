@@ -19,6 +19,11 @@ Entry format:
 - **Next:** the first thing to do next session
 ```
 
+## 2026-12-25 (late night) — PR 7 live, IndexNow key
+- **Changed:** `public/efcb85d02a4d45f78ac2df66910e48d4.txt` (IndexNow key for Bing, DuckDuckGo and Yahoo; public by design).
+- **Status:** PR 7 is live: 12 pages and a real cart checked. Its first production build failed because `next/font` could not process Google's DM Sans response; a redeploy of the same commit passed.
+- **Next:** merge the key file, then submit the changed pages to IndexNow.
+
 ## 2026-12-25 (late night) — FAQ claims and cart upsell
 - **Changed:** `faq/page.tsx`, `faq/layout.tsx`, `messages/*.json`, `api/cart-upsell/route.ts`, `CartUpsell`, `CartDrawer` (see [[changelog]]).
 - **Status:** build, type check and lint pass; 12 pages and the cart upsell checked on the local production build. On branch `fix/faq-claims-cart-upsell`, not merged.
