@@ -16,6 +16,8 @@ import { MAX_CHARMS, translateColorLabel } from '@/components/products/pdpConsta
 // the collar configurator has its own copy of this same mapping internally (useCollarConfigurator.ts).
 const COLOR_BG_MAP: Record<string, string> = { blue: '#B8D8F4', 'sky blue': '#B8D8F4', 'dark blue': '#6B9FD4', green: '#A8D5A2', red: '#F4B5C0', pink: '#F4B5C0', yellow: '#F9E4A0', purple: '#D4B8F4' }
 
+const NO_CHARMS: ShopifyCharm[] = []
+
 interface CharmColorOption {
   value: string
   label: string
@@ -97,7 +99,9 @@ export function useCharmProduct(): CharmProductContextValue {
 export function CharmProductProvider({ children }: { children: ReactNode }) {
   const t = useTranslations('products.pdp')
   const { state: { configurator }, meta: { product } } = useProductPage()
-  const { charms: allSizeCharms, mounted } = configurator
+  const { charms: fetchedCharms, mounted } = configurator
+  // The server already sent every charm with the product, so the size picker is in the first HTML and never pushes the page down.
+  const allSizeCharms = fetchedCharms.length > 0 ? fetchedCharms : (product.charmVariants ?? NO_CHARMS)
 
   const [selectedCharms, setSelectedCharms] = useState<(ShopifyCharm | null)[]>(Array(MAX_CHARMS).fill(null))
   // Large (M/L) first: it is the product the page is titled after and the one the page always built with.

@@ -3,11 +3,9 @@
 import type { ProductDetail } from '@/lib/catalog'
 import type { ShopifyCollar } from '@/lib/shopify'
 import { CharmStage } from '@/components/products/CharmGalleries'
-import { CharmBuilderPanel } from '@/components/products/CharmBuilderPanel'
 import { CollarStage } from '@/components/products/CollarGalleries'
 import { ProductPageBody } from '@/components/products/ProductPageBody'
 import { ProductPageProvider } from '@/components/products/ProductPageContext'
-import { NAV_H, SPLIT_PANEL_HEIGHT } from '@/components/products/productPageLayout'
 
 /** Split product page: a viewport-height sticky 3D/media stage on the left and an independently scrollable detail panel on the right. */
 export function SingleProductPageSplit({ product, initialCollars }: { product: ProductDetail; initialCollars?: ShopifyCollar[] }) {
@@ -15,15 +13,8 @@ export function SingleProductPageSplit({ product, initialCollars }: { product: P
     <ProductPageProvider product={product} initialCollars={initialCollars}>
       <ProductPageBody
         desktopCollarGallery={<CollarStage />}
-        collarPanelClassName="md:sticky md:top-[72px] md:h-[calc(100vh-72px)] md:overflow-y-auto md:pb-6"
-        desktopCharm={
-          <>
-            <CharmStage />
-            <div style={{ position: 'sticky', top: NAV_H, alignSelf: 'start', height: SPLIT_PANEL_HEIGHT, overflowY: 'auto', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 24, paddingBottom: 24 }}>
-              <CharmBuilderPanel />
-            </div>
-          </>
-        }
+        desktopCharmGallery={<CharmStage />}
+        panelClassName="md:sticky md:top-[72px] md:h-[calc(100vh-72px)] md:overflow-y-auto md:pb-6"
       />
     </ProductPageProvider>
   )

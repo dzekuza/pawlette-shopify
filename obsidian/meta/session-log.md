@@ -19,6 +19,11 @@ Entry format:
 - **Next:** the first thing to do next session
 ```
 
+## 2026-12-25 (evening) — mobile LCP on the charm page
+- **Changed:** `ProductPageBody` has one `ProductHero` for collars, leashes and charms; `CharmMobileHero` is now `CharmMobileGallery`; `meta.isMobile` is gone from `ProductPageContext`; `CharmProductContext` starts from the server's `charmVariants`; `Charm3DGalleryTile` starts its scene only in the visible gallery (see [[changelog]]).
+- **Status:** build and lint pass. Median of 3 mobile Lighthouse runs: LCP 6.1 → 2.6 s (LT), 5.1 → 2.5 s (EN). Letters, size switch, 3D preview and add-to-cart checked on phone and desktop; collar and leash flows rechecked. The collar and leash fix was merged and is live. Goes into `main` by pull request from `perf/charm-page-lcp`; not tested on a real phone.
+- **Next:** measure the live charm page after the deploy.
+
 ## 2026-12-25 (later) — mobile LCP on collar and leash pages
 - **Changed:** `useCollarConfigurator` takes server-loaded `initialItems` (`getConfiguratorItems` in `lib/catalog.ts`); `ProductPageBody` renders one responsive collar/leash hero; `Collar3DGalleryTile` has a photo `poster`; new `useIdleAfterLoad`; `CollarBuyPanel` keeps the server H1 (see [[changelog]]).
 - **Status:** build and lint pass. Median of 3 mobile Lighthouse runs: LCP collar 8.6 → 2.2 s, leash 5.7 → 2.2 s, EN collar 8.4 → 2.0 s, EN leash 5.6 → 2.0 s. Colour, size, letter charms and add-to-cart checked on phone and desktop. Goes into `main` by pull request from `perf/product-page-lcp`; not tested on a real phone.

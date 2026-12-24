@@ -1,7 +1,9 @@
 'use client'
 
 import dynamic from 'next/dynamic'
+import { useRef } from 'react'
 import { Box } from 'lucide-react'
+import { useInViewport } from '@/hooks/useInViewport'
 import type { CharmSpec } from '@/lib/collar3d'
 
 const Charm3DScene = dynamic(() => import('@/components/products/Charm3DScene'), {
@@ -22,8 +24,13 @@ type Charm3DGalleryTileProps = {
 
 /** Inline, always-live 3D preview of the selection — no click/modal step, unlike Collar3DGalleryTile. */
 export function Charm3DGalleryTile({ items, variant = 'grid' }: Charm3DGalleryTileProps) {
+  const rootRef = useRef<HTMLDivElement>(null)
+  // The phone and desktop galleries are both in the page. A tile inside the hidden one never intersects,
+  // so only one WebGL scene starts; the huge margin starts it even while the shopper is down at the picker.
+  const isDisplayed = useInViewport(rootRef, '9999px')
   return (
     <div
+      ref={rootRef}
       style={variant === 'grid'
         ? {
           gridColumn: 'span 2',
@@ -43,7 +50,7 @@ export function Charm3DGalleryTile({ items, variant = 'grid' }: Charm3DGalleryTi
           background: 'var(--color-surface-2)',
         }}
     >
-      <Charm3DScene items={items} autoRotate={false} />
+      {isDisplayed && <Charm3DScene items={items} autoRotate={false} />}
 
       <div
         style={{

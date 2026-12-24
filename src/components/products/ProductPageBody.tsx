@@ -3,7 +3,8 @@
 import type { ReactNode } from 'react'
 import { Link } from '@/i18n/navigation'
 import { useTranslations } from 'next-intl'
-import { CharmMobileHero } from '@/components/products/CharmGalleries'
+import { CharmBuilderPanel } from '@/components/products/CharmBuilderPanel'
+import { CharmMobileGallery } from '@/components/products/CharmGalleries'
 import { CharmProductProvider, useCharmProduct } from '@/components/products/CharmProductContext'
 import { CollarBuyPanel } from '@/components/products/CollarBuyPanel'
 import { CollarMobileGallery } from '@/components/products/CollarGalleries'
@@ -24,42 +25,27 @@ function ProductBreadcrumb({ className }: { className?: string }) {
   )
 }
 
+interface ProductHeroProps {
+  mobileGallery: ReactNode
+  desktopGallery: ReactNode
+  panel: ReactNode
+  panelClassName: string
+}
+
 /**
- * Collar/leash hero. The phone and desktop layouts come from the same HTML and switch in CSS, so the
- * server already sends phones their own layout. The buy panel (and its h1) is rendered once.
+ * Product hero. The phone and desktop layouts come from the same HTML and switch in CSS, so the
+ * server already sends phones their own layout. The panel (and its h1) is rendered once.
  */
-function CollarHero({ desktopGallery, panelClassName }: { desktopGallery: ReactNode; panelClassName: string }) {
+function ProductHero({ mobileGallery, desktopGallery, panel, panelClassName }: ProductHeroProps) {
   return (
     <div className="mx-auto w-full max-w-[1200px] md:px-6 md:pb-12">
       <ProductBreadcrumb className="hidden md:flex" />
       <div className="md:grid md:min-h-[80vh] md:grid-cols-[1fr_440px] md:gap-8">
-        <CollarMobileGallery />
+        {mobileGallery}
         {desktopGallery}
-        <div className={cn('px-5 pb-[104px] pt-6 md:min-w-0 md:self-start md:px-2 md:pt-0', panelClassName)}>
-          <CollarBuyPanel />
+        <div className={cn('px-5 pt-6 md:min-w-0 md:self-start md:pt-0', panelClassName)}>
+          {panel}
         </div>
-      </div>
-    </div>
-  )
-}
-
-/** Desktop charm hero frame: breadcrumb above a two-column grid (gallery | detail panel) supplied by the layout variant. */
-function DesktopHero({ children }: { children: ReactNode }) {
-  return (
-    <div
-      className="w-full mx-auto px-6"
-      style={{ maxWidth: 1200, paddingBottom: 48 }}
-    >
-      <ProductBreadcrumb />
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: '1fr 440px',
-          gap: 32,
-          minHeight: '80vh',
-        }}
-      >
-        {children}
       </div>
     </div>
   )
@@ -82,23 +68,28 @@ function CharmProductShell({ children }: { children: ReactNode }) {
 interface ProductPageBodyProps {
   /** Desktop gallery column for collar and leash products; must hide itself below md. */
   desktopCollarGallery: ReactNode
-  /** Desktop-only (`md:`) positioning of the collar/leash buy panel column. */
-  collarPanelClassName: string
-  /** Desktop gallery + panel columns for charm products. */
-  desktopCharm: ReactNode
+  /** Desktop gallery column for charm products; must hide itself below md. */
+  desktopCharmGallery: ReactNode
+  /** Desktop-only (`md:`) positioning of the buy panel column. */
+  panelClassName: string
 }
 
 /**
- * Picks the collar/leash or charm flow and the mobile or desktop hero. Layout variants
+ * Picks the collar/leash or charm flow. Layout variants
  * (SingleProductPageStandard / SingleProductPageSplit) differ only in the desktop parts they pass in.
  */
-export function ProductPageBody({ desktopCollarGallery, collarPanelClassName, desktopCharm }: ProductPageBodyProps) {
-  const { meta: { isMobile, isCollarOrLeash } } = useProductPage()
+export function ProductPageBody({ desktopCollarGallery, desktopCharmGallery, panelClassName }: ProductPageBodyProps) {
+  const { meta: { isCollarOrLeash } } = useProductPage()
 
   if (isCollarOrLeash) {
     return (
       <ProductPageShell>
-        <CollarHero desktopGallery={desktopCollarGallery} panelClassName={collarPanelClassName} />
+        <ProductHero
+          mobileGallery={<CollarMobileGallery />}
+          desktopGallery={desktopCollarGallery}
+          panel={<CollarBuyPanel />}
+          panelClassName={cn('pb-[104px] md:px-2', panelClassName)}
+        />
       </ProductPageShell>
     )
   }
@@ -106,7 +97,12 @@ export function ProductPageBody({ desktopCollarGallery, collarPanelClassName, de
   return (
     <CharmProductProvider>
       <CharmProductShell>
-        {isMobile ? <CharmMobileHero /> : <DesktopHero>{desktopCharm}</DesktopHero>}
+        <ProductHero
+          mobileGallery={<CharmMobileGallery />}
+          desktopGallery={desktopCharmGallery}
+          panel={<CharmBuilderPanel />}
+          panelClassName={cn('flex flex-col gap-6 pb-20 md:px-0', panelClassName)}
+        />
       </CharmProductShell>
     </CharmProductProvider>
   )

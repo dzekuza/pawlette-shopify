@@ -3,13 +3,12 @@
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { Charm3DGalleryTile } from '@/components/products/Charm3DGalleryTile'
-import { CharmBuilderPanel } from '@/components/products/CharmBuilderPanel'
 import { useCharmProduct } from '@/components/products/CharmProductContext'
 import { useSwipeGallery } from '@/components/products/useSwipeGallery'
-import { CHARM_GALLERY_SURFACE, NAV_H, SPLIT_PANEL_HEIGHT } from '@/components/products/productPageLayout'
+import { CHARM_GALLERY_SURFACE, HERO_IMAGE_SIZES, NAV_H, SPLIT_PANEL_HEIGHT } from '@/components/products/productPageLayout'
 
-/** Mobile charm hero: swipeable photo gallery (3D preview first when charms are picked) above the builder. */
-export function CharmMobileHero() {
+/** Mobile charm gallery, hidden from md up: swipeable photos (3D preview first when charms are picked). */
+export function CharmMobileGallery() {
   const t = useTranslations('products.pdp')
   const {
     state: { displayName, gallery: { images: visibleCharmGallery, index: safeCharmGalleryIndex, charms3D: previewCharms3D, showHero3D: showCharmHero3D } },
@@ -18,8 +17,7 @@ export function CharmMobileHero() {
   const { handleSwipeStart, handleSwipeEnd, clearSwipe } = useSwipeGallery()
 
   return (
-    <>
-          <div style={{ margin: '16px 16px 0' }}>
+          <div className="mx-4 mt-4 md:hidden">
             <div
               style={{ height: 'auto', borderRadius: 20, overflow: 'hidden', position: 'relative', background: CHARM_GALLERY_SURFACE, aspectRatio: '1 / 1', touchAction: 'pan-y' }}
               onPointerDown={(e) => {
@@ -40,8 +38,8 @@ export function CharmMobileHero() {
                         src={src}
                         alt={index === safeCharmGalleryIndex ? displayName : ''}
                         fill
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px"
-                        priority={index === safeCharmGalleryIndex && index === 0}
+                        sizes={HERO_IMAGE_SIZES}
+                        preload={index === 0}
                         draggable={false}
                         className='select-none object-cover'
                       />
@@ -74,26 +72,22 @@ export function CharmMobileHero() {
               </div>
             )}
           </div>
-      <div style={{ padding: '24px 20px 80px', display: 'flex', flexDirection: 'column', gap: 24 }}>
-        <CharmBuilderPanel />
-      </div>
-    </>
   )
 }
 
-/** Standard desktop charm gallery: full-width hero on top, 2x2 thumbnail grid below. */
+/** Standard desktop charm gallery, shown from md up: full-width hero on top, 2x2 thumbnail grid below. */
 export function CharmPhotoGrid() {
   const {
     state: { displayName, gallery: { index: safeCharmGalleryIndex, heroImage: charmHeroImage, thumbnails: charmThumbnails, charms3D: previewCharms3D, showHero3D: showCharmHero3D } },
     actions: { setGalleryIndex: setCharmGalleryIndex },
   } = useCharmProduct()
   return (
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, position: 'sticky', top: NAV_H, alignSelf: 'start', overflow: 'hidden' }}>
+          <div className="sticky hidden grid-cols-2 gap-2.5 self-start overflow-hidden md:grid" style={{ top: NAV_H }}>
             {showCharmHero3D ? (
               <Charm3DGalleryTile items={previewCharms3D} variant="grid" />
             ) : (
               <div style={{ gridColumn: 'span 2', borderRadius: '20px 20px 8px 8px', overflow: 'hidden', background: CHARM_GALLERY_SURFACE, display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'background-color 300ms', aspectRatio: '1 / 1', position: 'relative' }}>
-                {charmHeroImage ? <Image src={charmHeroImage} alt={displayName} fill sizes='(max-width: 1280px) 50vw, 600px' priority className='object-cover' /> : null}
+                {charmHeroImage ? <Image src={charmHeroImage} alt={displayName} fill sizes={HERO_IMAGE_SIZES} preload className='object-cover' /> : null}
               </div>
             )}
             {charmThumbnails.map(({ src, index }, thumbIndex) => (
@@ -105,19 +99,19 @@ export function CharmPhotoGrid() {
   )
 }
 
-/** Split desktop charm stage: one viewport-height sticky 3D (or hero photo) panel. */
+/** Split desktop charm stage, shown from md up: one viewport-height sticky 3D (or hero photo) panel. */
 export function CharmStage() {
   const {
     state: { displayName, gallery: { heroImage: charmHeroImage, charms3D: previewCharms3D, showHero3D: showCharmHero3D } },
   } = useCharmProduct()
   const splitPanelHeight = SPLIT_PANEL_HEIGHT
   return (
-            <div style={{ position: 'sticky', top: NAV_H, alignSelf: 'start', height: splitPanelHeight, borderRadius: 24, overflow: 'hidden', background: CHARM_GALLERY_SURFACE }}>
+            <div className="hidden md:block" style={{ position: 'sticky', top: NAV_H, alignSelf: 'start', height: splitPanelHeight, borderRadius: 24, overflow: 'hidden', background: CHARM_GALLERY_SURFACE }}>
               {showCharmHero3D ? (
                 <Charm3DGalleryTile items={previewCharms3D} variant='slide' />
               ) : charmHeroImage ? (
                 <div style={{ position: 'relative', width: '100%', height: '100%' }}>
-                  <Image src={charmHeroImage} alt={displayName} fill sizes='50vw' priority className='object-cover' />
+                  <Image src={charmHeroImage} alt={displayName} fill sizes={HERO_IMAGE_SIZES} preload className='object-cover' />
                 </div>
               ) : null}
             </div>
