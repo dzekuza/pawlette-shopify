@@ -51,12 +51,12 @@ export function LandingFooter() {
   const shippingCopy = tCommon.freeShipping.replace('{threshold}', String(FREE_SHIPPING_THRESHOLD_EURO));
   const homeHref = localizeHref('/', locale);
   return (
-    <footer className="bg-cream px-4 pb-6 pt-8 text-cream md:px-6 md:pb-8 md:pt-12">
+    <footer className="bg-white px-4 pb-6 pt-8 text-cream md:px-6 md:pb-8 md:pt-12">
       <div className="mx-auto max-w-[1152px] rounded-[32px] bg-bark p-7 md:p-12">
-        <div className="mb-12 grid gap-10 md:mb-16 md:gap-12 xl:grid-cols-[1.6fr_2fr]">
+        <div className="mb-12 grid gap-10 md:mb-16 md:gap-12 lg:grid-cols-[1.6fr_1fr_1fr_1fr] lg:gap-8">
           <div className="flex flex-col items-start gap-5">
             <Link href={homeHref} aria-label={t.logoAriaLabel} className="inline-flex">
-              <Image src="/pawcharms.svg" alt="PawsCharm" width={64} height={32} className="block h-9 w-auto" />
+              <Image src="/pawcharms.svg" alt="PawsCharm" width={120} height={60} className="block h-[60px] w-auto" />
             </Link>
             <p className="m-0 max-w-[300px] text-[15px] leading-relaxed text-cream/70">{t.tagline}</p>
             <p className="m-0 font-handwriting text-xl leading-none text-sage">{t.swapNote}</p>
@@ -72,11 +72,11 @@ export function LandingFooter() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-3">
+          <div className="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-3 lg:contents">
             {FOOTER_COLS.map((col, index) => (
               <div key={col.key} className={index === FOOTER_COLS.length - 1 ? 'col-span-2 md:col-span-1' : ''}>
-                <Eyebrow className="mb-5 text-cream/45">{t.columns[col.key].title}</Eyebrow>
-                <ul className="m-0 flex list-none flex-col gap-3 p-0">
+                <Eyebrow className="mb-3 text-cream/45">{t.columns[col.key].title}</Eyebrow>
+                <ul className="m-0 flex list-none flex-col gap-1.5 p-0">
                   {col.links.map((l) => (
                     <li key={l.key}>
                       <Link

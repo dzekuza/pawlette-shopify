@@ -22,7 +22,7 @@ function getAccountButtonClass({
   align?: 'center' | 'start';
 }) {
   return cn(
-    'inline-flex items-center gap-2.5 rounded-2xl px-5 py-3 text-[14px] font-semibold leading-none transition-[background,color,border-color,box-shadow,transform] duration-150',
+    'inline-flex items-center gap-2.5 rounded-2xl px-5 py-3 text-[14px] font-semibold leading-none transition-[background,color,border-color,box-shadow,transform,translate,scale,rotate] duration-150',
     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bark focus-visible:ring-offset-2 focus-visible:ring-offset-cream',
     'disabled:pointer-events-none disabled:opacity-55',
     fullWidth && 'w-full',

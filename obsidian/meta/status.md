@@ -14,7 +14,7 @@ updated: 2026-12-25
 
 ## Current focus
 
-Branch `fix/english-cart`, open as a pull request (Rysard decides on the merge): English cart page at `/en/cart` and English names in the cart drawer. English colour names on `/en` product pages, and the leash button asks only for a colour (PR 15, live 2026-12-25). Leash colour buttons show colour dots instead of 3D collars (PR 14, live 2026-12-25). DM Sans and Caveat are stored in the project, so builds no longer download them from Google (PR 13, live 2026-12-25). The product facts Rysard confirmed (slip-on charms, two charm sizes, 20 mm strap, stainless steel buckle, no gift wrapping, no smell or fading promises) and the name field fix for Lithuanian letters are live (PR 12, 2026-12-25). See [[changelog]].
+Branch `fix/landing-ui-polish` (pushed, not merged): header button backgrounds, gallery with the Edis and Meta studio photos, hover and press animations fixed, four-column white-surround footer. English cart is live (PR 16). The M collar charm change is on `fix/m-collar-charm-size` and must not merge before the Shopify large-charm discount is corrected. See [[changelog]].
 
 ## Done recently
 
@@ -23,7 +23,8 @@ Branch `fix/english-cart`, open as a pull request (Rysard decides on the merge):
 
 ## In progress
 
-- The pull request above: not merged, not live
+- `fix/landing-ui-polish`: needs a pull request and Rysard's merge
+- `fix/m-collar-charm-size`: waits for the Shopify discount fix
 
 ## Next up
 

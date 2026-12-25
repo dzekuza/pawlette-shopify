@@ -27,7 +27,7 @@ export function CharmSizePicker({ value, options, onChange }: CharmSizePickerPro
               onClick={() => onChange(group)}
               aria-pressed={isSelected}
               className={cn(
-                'min-w-0 flex-1 rounded-xl px-2 py-2.5 text-sm font-semibold transition-[background-color,color,transform] duration-200 ease-out active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage',
+                'min-w-0 flex-1 rounded-xl px-2 py-2.5 text-sm font-semibold transition-[background-color,color,transform,translate,scale,rotate] duration-200 ease-out active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage',
                 isSelected ? 'bg-bark text-cream' : 'text-bark hover:bg-white',
               )}
             >

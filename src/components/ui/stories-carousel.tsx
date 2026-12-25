@@ -50,7 +50,7 @@ export const Story = ({ className, ...props }: StoryProps) => (
     <div
       className={cn(
         'group relative overflow-hidden rounded-xl bg-muted/40',
-        'cursor-pointer transition-[transform,box-shadow] duration-200 ease-out',
+        'cursor-pointer transition-[transform,translate,scale,rotate,box-shadow] duration-200 ease-out',
         'hover:scale-[1.02] hover:shadow-lg',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
         className

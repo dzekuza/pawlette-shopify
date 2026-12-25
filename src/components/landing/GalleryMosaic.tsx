@@ -9,12 +9,11 @@ import { DisplayHeading } from '@/components/storefront/Typography';
 // 2 columns on phones, 4 on md+. Spans are chosen so each breakpoint tiles with no gaps.
 const TILES = [
   { src: '/hero-figma/bento-dog-leash-meadow.jpg', className: 'col-span-2 row-span-2' },
-  { src: '/hero-figma/hero-dsc01440.jpg', className: 'col-span-2 md:col-span-2' },
-  { src: '/hero-figma/gallery-bazu-beach.png', className: 'row-span-2' },
-  { src: '/hero-figma/gallery-bazu-winter.png', className: '' },
+  { src: '/hero-figma/hero-dsc00912.jpg', className: 'row-span-2' },
+  { src: '/hero-figma/hero-dsc02865.jpg', className: 'row-span-2' },
+  { src: '/hero-figma/hero-dsc01440.jpg', className: 'col-span-2' },
   { src: '/hero-figma/hero-dsc02225.jpg', className: '' },
   { src: '/hero-figma/hero-dsc01458.jpg', className: '' },
-  { src: '/hero-figma/gallery-golden-leash.png', className: '' },
 ] as const;
 
 export function GalleryMosaic() {
@@ -22,7 +21,7 @@ export function GalleryMosaic() {
   const alts = t.raw('alts') as string[];
 
   return (
-    <section className="bg-cream px-4 pb-0 pt-16 md:px-6 md:pt-24">
+    <section className="bg-cream px-4 py-16 md:px-6 md:py-24">
       <div className="mx-auto flex max-w-[1152px] flex-col gap-10 md:gap-14">
         <DisplayHeading as="h2" size="section" className="text-center text-bark">
           {t('heading')}
