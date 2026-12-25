@@ -19,6 +19,11 @@ Entry format:
 - **Next:** the first thing to do next session
 ```
 
+## 2026-12-25 — PR 18 merged
+- **Changed:** landing polish, agent files and hook hardening went to `main`.
+- **Status:** deploys through Vercel. PR 17 stays open until the Shopify discount is fixed.
+- **Next:** fix the discount, merge `main` into PR 17.
+
 ## 2026-12-25 — agent hooks and skills hardened
 - **Changed:** both vault hooks no longer build Python code from file contents; Shopify skill scripts never report usage.
 - **Status:** hooks tested with a hostile marker file. Reinstalling the skills would undo the reporting change.
