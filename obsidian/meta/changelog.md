@@ -13,7 +13,7 @@ This is a human-curated log — not a mirror of `git log`. Record *why*, not jus
 
 - Rysard: charms are "užmaunami" (slip-on), not "prisegami" (snap-on). Changed across LT and EN copy, search descriptions, `llms.txt`, `pricing.md` and the chat prompt.
 - Removed the linen storage pouch from the collar's included items, LT and EN.
-- Leash and charm page text no longer says charms hold with a magnet.
+- Charms are not magnetic (confirmed by Rysard): the word is removed from the site, `llms.txt`, `pricing.md` and the chat prompt.
 
 ## 2026-12-25 — Home page FAQ data matches the page
 

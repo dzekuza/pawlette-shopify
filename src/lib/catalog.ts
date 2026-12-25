@@ -264,7 +264,7 @@ function buildCharmProduct (charm: ShopifyCharm, locale: string = 'lt'): Product
     originalPrice: charm.originalPrice,
     availableForSale: charm.availableForSale,
     shortDescription,
-    longDescription: normalizeMarketingCopy(charm.description) || `${charm.title} prisisega ir nusiima maždaug per penkias sekundes. Rinkite mėgstamiausius ir keiskite stilių kasdien be jokių įrankių.`,
+    longDescription: normalizeMarketingCopy(charm.description) || `${charm.title} užmaunamas ir numaunamas maždaug per penkias sekundes. Rinkite mėgstamiausius ir keiskite stilių kasdien be jokių įrankių.`,
     image: images[0] ?? '',
     images,
     accentColor: charm.bg,

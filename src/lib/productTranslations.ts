@@ -34,9 +34,9 @@ const LEASH_SHORT_DESCRIPTION_EN =
   'Waterproof BioThane leash with a comfortable handle grip.'
 
 const CHARM_COLLECTION_SHORT_DESCRIPTION_EN =
-  "Magnetic silicone PawsCharm charms — personalize your dog's collar with colorful shapes and letters."
+  "Silicone PawsCharm charms — personalize your dog's collar with colorful shapes and letters."
 const CHARM_COLLECTION_LONG_DESCRIPTION_EN =
-  "Magnetic silicone PawsCharm charms let you personalize your dog's collar with colorful shapes and letters. Choose from a range of colors and designs — paws, hearts, stars, flowers, letters, and more. Charms slip on and off in seconds, no tools required, so you can change the look as often as you like. Compatible with every PawsCharm collar."
+  "Silicone PawsCharm charms let you personalize your dog's collar with colorful shapes and letters. Choose from a range of colors and designs — paws, hearts, stars, flowers, letters, and more. Charms slip on and off in seconds, no tools required, so you can change the look as often as you like. Compatible with every PawsCharm collar."
 
 export const PRODUCT_TRANSLATIONS_EN: Record<string, ProductTranslationOverride> = {
   // ---- Charm collection card (slug: CHARM_HUB_SLUG) ----

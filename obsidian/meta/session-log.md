@@ -22,7 +22,8 @@ Entry format:
 ## 2026-12-25 (late night) — Slip-on charm wording, linen pouch removed
 - **Changed:** `messages/*.json`, `productTranslations.ts`, `seo.ts`, `catalog.ts`, `/faq`, guides, `llms.txt`, `pricing.md`, chat prompt (see [[changelog]]).
 - **Status:** build passes, changed files lint clean, 22 pages of the local production build have no old wording. On branch `fix/slip-on-charm-wording`, not merged.
-- **Next:** merge; Rysard decides on the "magnetic" wording and pastes the updated chat prompt into the widget.
+- **Decided:** Rysard confirmed the charms are not magnetic; the word is removed from all site copy, `llms.txt`, `pricing.md` and the chat prompt.
+- **Next:** merge; Rysard pastes the updated chat prompt into the widget.
 
 ## 2026-12-25 (late night) — Home page FAQ data and Lithuanian DEET note
 - **Changed:** `app/[locale]/page.tsx`, `seo.ts`, both product routes, `messages/*.json` (see [[changelog]]).

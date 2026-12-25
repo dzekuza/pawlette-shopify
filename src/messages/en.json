@@ -25,7 +25,7 @@
         },
         {
           "title": "Swap charms in 5 seconds",
-          "desc": "Just clip a charm on or off to instantly change your collar's style."
+          "desc": "Just slip a charm on or off to instantly change your collar's style."
         },
         {
           "title": "BioThane material, colour that never fades",
@@ -77,7 +77,7 @@
       "dog1Alt": "Dog wearing a PawsCharm collar",
       "dog2Alt": "Dog with glasses wearing a PawsCharm collar",
       "dog3Alt": "Wet golden retriever puppy shaking off water in a PawsCharm collar",
-      "dog4Alt": "Border collie wearing a PawsCharm collar while a charm letter is clipped on",
+      "dog4Alt": "Border collie wearing a PawsCharm collar while a charm letter is slipped on",
       "timeline": [
         {
           "week": "Week 1",
@@ -259,7 +259,7 @@
     "pageContent": {
       "eyebrow": "Dog collars",
       "title": "Handmade dog collars",
-      "description": "PawsCharm dog collars are sewn by hand in Vilnius from BioThane webbing. It does not absorb water or odors, and a damp cloth is enough to clean it after a walk. Sizes S, M and L, and charms clip onto the collar in 5 seconds with no tools.",
+      "description": "PawsCharm dog collars are sewn by hand in Vilnius from BioThane webbing. It does not absorb water or odors, and a damp cloth is enough to clean it after a walk. Sizes S, M and L, and charms slip onto the collar in 5 seconds with no tools.",
       "gridId": "products",
       "related": {
         "accessories": {
@@ -277,7 +277,7 @@
         "personalization": {
           "eyebrow": "How it works",
           "heading": "How personalizing your collar works",
-          "body": "Pick a collar color, add your dog's name, and arrange up to 6 silicone charms. Each charm clips onto the collar in 5 seconds — no tools, no hassle. Want a new look before a walk or a party? Just swap the charms and the collar looks brand new."
+          "body": "Pick a collar color, add your dog's name, and arrange up to 6 silicone charms. Each charm slips onto the collar in 5 seconds — no tools, no hassle. Want a new look before a walk or a party? Just swap the charms and the collar looks brand new."
         },
         "material": {
           "eyebrow": "Material",
@@ -291,7 +291,7 @@
           {
             "id": "swap-charms",
             "question": "Can I change the charms later?",
-            "answer": "Yes. You can swap charms anytime — they clip onto the collar in 5 seconds and need no tools. Extra charms can be bought separately and mixed freely with any PawsCharm collar."
+            "answer": "Yes. You can swap charms anytime — they slip onto the collar in 5 seconds and need no tools. Extra charms can be bought separately and mixed freely with any PawsCharm collar."
           },
           {
             "id": "sizing",
@@ -350,7 +350,7 @@
             "personalization": {
               "eyebrow": "Personalization",
               "heading": "Personalized with signature charms",
-              "description": "Magnetic silicone PawsCharm charms — personalize it your way"
+              "description": "Silicone PawsCharm charms — personalize it your way"
             },
             "pairing": {
               "eyebrow": "Pairing",
@@ -551,7 +551,7 @@
       },
       "accordion": {
         "descriptionTitle": "Description",
-        "descriptionContent": "Attachable silicone charms for every PawsCharm collar. Each charm clips on and off in about five seconds, no tools needed.",
+        "descriptionContent": "Silicone charms for every PawsCharm collar. Each charm slips on and off in about five seconds, no tools needed.",
         "shippingTitle": "Shipping & returns",
         "shippingContent": "Free shipping on orders over €40 · Delivery in 1–3 business days in Lithuania, 3–7 in the EU · Returns accepted within 30 days in original condition"
       },
@@ -655,7 +655,7 @@
       },
       "accordion": {
         "description": "Description",
-        "descriptionContent": "Waterproof BioThane collar with attachable charms. Lightweight, adjustable, and with a secure buckle.",
+        "descriptionContent": "Waterproof BioThane collar with slip-on charms. Lightweight, adjustable, and with a secure buckle.",
         "features": "Features",
         "featuresContent": "Waterproof BioThane · lightweight adjustable fit · secure buckle · resistant to dirt and odor.",
         "includes": "What's in the set",

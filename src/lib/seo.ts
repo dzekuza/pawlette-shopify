@@ -147,7 +147,7 @@ export function buildProductSeoDescription(product: ProductDetail, locale: Produ
       )
     }
     return clampDescription(
-      `${product.name} — a slip-on PawsCharm charm for your dog's collar. ${baseDescription || 'Easy to attach, colorful, and compatible with every PawsCharm collar.'}`
+      `${product.name} — a slip-on PawsCharm charm for your dog's collar. ${baseDescription || 'Easy to slip on, colorful, and compatible with every PawsCharm collar.'}`
     )
   }
 

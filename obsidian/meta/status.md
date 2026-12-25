@@ -14,7 +14,7 @@ updated: 2026-12-25
 
 ## Current focus
 
-Branch `fix/slip-on-charm-wording`, waiting for review as a pull request (Rysard decides on the merge): charms are slip-on ("užmaunami"), not snap-on, and the linen pouch is gone from the included items. The home page FAQ data matches the page and the Lithuanian leash answer has the DEET note (PR 11, merged and live 2026-12-25). Leash and charm pages have their own text and FAQ (PR 10, merged and live 2026-12-25). See [[changelog]].
+Branch `fix/slip-on-charm-wording`, waiting for review as a pull request (Rysard decides on the merge): charms are slip-on ("užmaunami"), not snap-on or magnetic, and the linen pouch is gone from the included items. The home page FAQ data matches the page and the Lithuanian leash answer has the DEET note (PR 11, merged and live 2026-12-25). Leash and charm pages have their own text and FAQ (PR 10, merged and live 2026-12-25). See [[changelog]].
 
 ## Done recently
 
@@ -27,6 +27,7 @@ Branch `fix/slip-on-charm-wording`, waiting for review as a pull request (Rysard
 
 ## Next up
 
+- `scripts/restructure-store.mjs`, `scripts/seed-pawlette.mjs` and `products_export_lt.csv` still say "magnetic"; correct them before running or importing any of them again
 - Self-host DM Sans and Caveat (`next/font/local`): a production build failed on 2026-12-25 because of a bad Google Fonts response
 - After publishing pages, submit them to IndexNow (OpenSEO `submit_indexnow_urls`)
 - Request indexing of `/guide/silicone-vs-nylon-dog-collars` in Search Console (Google has not crawled it yet)
@@ -39,7 +40,6 @@ Branch `fix/slip-on-charm-wording`, waiting for review as a pull request (Rysard
 
 ## Blockers & open questions
 
-- Are the charms magnetic? Rysard says they slip on (2026-12-25), the brand notes describe a clip-on base without a magnet, but collar page copy, `llms.txt`, `pricing.md` and the chat prompt still say "magnetic"
 - `/faq` says every charm fits collars S to L, while the shop sells Small (S) and Large (M/L) charms
 - Are the pink and yellow leashes really sold out? Shopify says so (2026-12-25)
 - Does the Shopify "5 free charms" discount apply only with a collar? Rysard confirmed collars only (2026-12-25); the Shopify rule is not checked

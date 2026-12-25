@@ -10,7 +10,7 @@ export async function generateMetadata({
 
   const title = locale === 'en' ? 'Handmade BioThane Dog Collars with Swap Charms' : 'Rankų darbo antkakliai šunims iš BioThane';
   const description = locale === 'en'
-    ? 'Handmade dog collars from waterproof BioThane webbing. Interchangeable charms clip on in 5 seconds. Sewn in Vilnius, with free shipping over 40 € across the EU.'
+    ? 'Handmade dog collars from waterproof BioThane webbing. Interchangeable charms slip on in 5 seconds. Sewn in Vilnius, with free shipping over 40 € across the EU.'
     : 'Rankų darbo antkakliai šunims iš vandeniui atsparios BioThane juostos. Pakabukai užmaunami per 5 sekundes. Siuvami Vilniuje, pristatymas nemokamas nuo 40 €.';
   const ogDescription = locale === 'en'
     ? 'Waterproof BioThane dog collars with interchangeable charms. Handmade in Vilnius, Lithuania.'
