@@ -102,7 +102,7 @@ export function About({
   eyebrow = 'Apie mus',
   heading = <>Šunų antkakliai su vardu.<br />Pritaikyti jūsų šuniui</>,
   craftsmanshipCard = { eyebrow: 'Rankų darbas', heading: 'Kiekvienas antkaklis gaminamas rankomis', description: 'Aukščiausios kokybės BioThane šuno antkaklis' },
-  personalizationCard = { eyebrow: 'Personalizacija', heading: 'Personalizuojamas išskirtiniais pakabukais', description: 'Magnetiniai silikoniniai PawsCharm pakabučiai — personalizuokite savo stiliumi' },
+  personalizationCard = { eyebrow: 'Personalizacija', heading: 'Personalizuojamas išskirtiniais pakabukais', description: 'Silikoniniai PawsCharm pakabučiai — personalizuokite savo stiliumi' },
   pairingCard = { eyebrow: 'Derinys', heading: 'Sukurti antkaklį, kuris atspindi jūsų šunį', description: 'Rinkitės pavadėlį, kuris tobulai dera su jūsų šuns antkakliu' },
 }: {
   /** Optional slot rendered at the end of the header row (e.g. `<AboutCta />`). */

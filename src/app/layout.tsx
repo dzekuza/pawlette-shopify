@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     default: 'PawsCharm — Rankų darbo šunų antkakliai su vardu',
     template: '%s | PawsCharm',
   },
-  description: 'Personalizuoti šunų antkakliai su vardu — vandeniui atsparūs, su per 5 sekundes keičiamais pakabukais. Pagaminta Vilniuje, Lietuvoje.',
+  description: 'Personalizuoti šunų antkakliai su vardu — vandeniui atsparūs, su per kelias sekundes keičiamais pakabukais. Pagaminta Vilniuje, Lietuvoje.',
   metadataBase: new URL('https://pawscharm.com'),
   robots: {
     index: true,
@@ -86,7 +86,7 @@ const organizationSchema = {
     '@type': 'Place',
     name: 'Vilnius, Lithuania',
   },
-  description: 'Rankų darbo, vandeniui atsparūs BioThane šunų antkakliai su vardu ir per 5 sekundes keičiamais pakabukais. Pagaminta Vilniuje, Lietuvoje.',
+  description: 'Rankų darbo, vandeniui atsparūs BioThane šunų antkakliai su vardu ir per kelias sekundes keičiamais pakabukais. Pagaminta Vilniuje, Lietuvoje.',
   sameAs: [
     'https://www.instagram.com/pawscharm.com',
   ],

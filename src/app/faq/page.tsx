@@ -15,25 +15,25 @@ const PRODUCT_FAQS: AccordionItem[] = [
     id: 'waterproof',
     title: 'Ar PawsCharm antkakliai yra atsparūs vandeniui?',
     content:
-      'Taip. Visi PawsCharm antkakliai pagaminti iš BioThane juostos, todėl puikiai tinka maudynėms, lietui ir purviniems pasivaikščiojimams. Medžiaga nesugeria kvapų ar dėmių.',
+      'Taip. Visi PawsCharm antkakliai pagaminti iš BioThane juostos, todėl puikiai tinka maudynėms, lietui ir purviniems pasivaikščiojimams. Medžiaga nesugeria vandens, o nuvalyti pakanka drėgnos šluostės.',
   },
   {
     id: 'charms',
     title: 'Kaip veikia keičiami pakabukai?',
     content:
-      'Kiekvienas pakabukas turi prisegamą jungtį, kuri užsisega ir nusiima maždaug per 5 sekundes. Jokų įrankių ir jokio vargo. Galite laisvai derinti visus 12 dizainų prie bet kurio PawsCharm antkaklio.',
+      'Atsekate sagtį ir užmaunate pakabukus ant juostos nuo laisvojo galo. Įrankių nereikia. Galite derinti raides ir keturias figūrėles: letenėlę, širdelę, gėlytę ir žvaigždutę.',
   },
   {
     id: 'size',
     title: 'Kaip pasirinkti tinkamą antkaklio dydį?',
     content:
-      'Išmatuokite plačiausią šuns kaklo vietą ir patogumui pridėkite 2–3 cm. Antkaklio ilgis: S — 36 cm, M — 44 cm, L — 52 cm. Jei šuo tarp dydžių, rinkitės didesnį.',
+      'Išmatuokite plačiausią šuns kaklo vietą ir patogumui pridėkite 2–3 cm. Antkaklio ilgis: S — 36 cm, M — 44 cm, L — 52 cm. Visų dydžių juosta yra 20 mm pločio, sagtis – nerūdijančio plieno. Jei šuo tarp dydžių, rinkitės didesnį.',
   },
   {
     id: 'name-on-collar',
     title: 'Kaip ant antkaklio atsiranda šuns vardas?',
     content:
-      'Vardą sudėliojate iš prisegamų raidžių pakabukų: telpa iki 6. Pirmi 5 pakabukai įskaičiuoti į antkaklio kainą, šeštas kainuoja 3,99 €. Graviravimo nesiūlome.',
+      'Vardą sudėliojate iš užmaunamų raidžių pakabukų: telpa iki 6. Pirmi 5 pakabukai įskaičiuoti į antkaklio kainą, šeštas kainuoja 3,99 €. Raidės yra nuo A iki Z, be lietuviškų ženklų: įrašius „Žara“, ant antkaklio bus ZARA. Graviravimo nesiūlome.',
   },
   {
     id: 'origin',
@@ -51,7 +51,7 @@ const PRODUCT_FAQS: AccordionItem[] = [
     id: 'charm-compatibility',
     title: 'Ar pakabukai tinka visiems antkaklių dydžiams?',
     content:
-      'Taip — visi PawsCharm pakabukai turi universalią prisegamą jungtį, todėl tinka visiems antkaklių dydžiams nuo S iki L.',
+      'Pakabukai yra dviejų dydžių. Maži (S) tinka S antkakliui, o dideli (M/L) – M ir L antkakliams.',
   },
 ];
 
@@ -67,12 +67,6 @@ const ORDERS_FAQS: AccordionItem[] = [
     title: 'Kokia jūsų grąžinimo politika?',
     content:
       'Grąžinimus priimame per 30 dienų nuo pristatymo, jei prekė nenaudota ir originalioje pakuotėje. Tai galioja ir antkakliams su vardu. Grąžinimas nemokamas.',
-  },
-  {
-    id: 'gift-wrapping',
-    title: 'Ar siūlote dovanų pakavimą?',
-    content:
-      'Taip. Pasirinkite dovanų pakavimą atsiskaitymo metu, ir užsakymą supakuosime į mūsų firminę dėžutę su juostele bei ranka rašyta kortele.',
   },
 ];
 

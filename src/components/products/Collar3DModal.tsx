@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import type { ShopifyCharm, ShopifyCollar } from '@/lib/shopify'
+import { toCharmLetters } from '@/lib/charm-letters'
 import { DEFAULT_STRAP_COLOUR, HARDWARE_COLOUR } from '@/lib/collar3d'
 import { collar3DCharms, collar3DLetters, compactSlots, extractLetter, hasUnrenderableIconCharms } from '@/lib/collar3dSelection'
 import { MAX_CHARMS, FREE_CHARMS, BORDER_COLOR, TEXT_PRIMARY, TEXT_SECONDARY, TEXT_MUTED, translateColorLabel } from '@/components/products/pdpConstants'
@@ -129,7 +130,7 @@ export function Collar3DModal({
   )
 
   const applyLetters = (rawName: string, colourKey: string) => {
-    const clean = rawName.toUpperCase().replace(/[^A-Z]/g, '').slice(0, MAX_CHARMS)
+    const clean = toCharmLetters(rawName).replace(/\d/g, '').slice(0, MAX_CHARMS)
     const colourHex = LETTER_COLOURS.find((c) => c.key === colourKey)?.hex
     const newLetterCharms = [...clean]
       .map((letter) => charms.find((c) => c.category === 'letter' && extractLetter(c.baseTitle) === letter && c.bg === colourHex))

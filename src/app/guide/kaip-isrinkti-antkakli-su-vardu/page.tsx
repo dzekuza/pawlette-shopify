@@ -71,8 +71,8 @@ export default function ChooseCollarWithNameGuidePage () {
         <p>Vardą ant antkaklio galima pateikti keliais būdais:</p>
         <GuideBullets items={NAME_METHODS} />
         <p>
-          Ant PawsCharm antkaklio vardą sudėliojate iš raidžių pakabukų: telpa iki 6, o kiekvienas prisegamas ir
-          nusegamas maždaug per 5 sekundes be įrankių. Visus modelius rasite puslapyje{' '}
+          Ant PawsCharm antkaklio vardą sudėliojate iš raidžių pakabukų: telpa iki 6. Jie užmaunami ant juostos
+          nuo laisvojo galo, be įrankių. Visus modelius rasite puslapyje{' '}
           <GuideLink href='/products'>rankų darbo antkakliai šunims</GuideLink>.
         </p>
       </GuideSection>

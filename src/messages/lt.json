@@ -9,7 +9,7 @@
       "heading": "Antkaklis šuniui su vardu",
       "buyNow": "Pirkti dabar",
       "imageAlt": "Besijuokianti moteris su dviem šunimis, dėvinčiais PawsCharm antkaklius su vardų raidėmis EDIS ir BAZ",
-      "subheading": "Pritaikyk per 5 sekundes: vandeniui atsparus BioThane antkaklis su šuns vardu iš keičiamų raidžių pakabukų.",
+      "subheading": "Pritaikyk per kelias sekundes: vandeniui atsparus BioThane antkaklis su šuns vardu iš keičiamų raidžių pakabukų.",
       "secondaryCta": "Žiūrėti pakabukus",
       "chipHandmade": "Rankų darbas Vilniuje",
       "chipShipping": "Nemokamas pristatymas nuo {threshold}",
@@ -21,15 +21,15 @@
       "items": [
         {
           "title": "Atsparus vandeniui ir purvui",
-          "desc": "BioThane paviršius lieka švarus ir nekvepia net po aktyviausio pasivaikščiojimo."
+          "desc": "BioThane danga nesugeria vandens. Po pasivaikščiojimo pakanka nuvalyti drėgna šluoste."
         },
         {
-          "title": "Pakabukus keiskite per 5 sek.",
+          "title": "Pakabukus keiskite be įrankių",
           "desc": "Tiesiog užmaukite ar numaukite pakabuką ir per akimirką pakeiskite antkaklio stilių."
         },
         {
-          "title": "BioThane medžiaga, nedylanti spalva",
-          "desc": "Patvari, lengvai nuvaloma medžiaga, kuri nesudyla, nesitrina ir išlaiko ryškią spalvą metų metus."
+          "title": "Patvari BioThane juosta",
+          "desc": "Tvirtumą jai suteikia poliesterio pagrindas, todėl antkaklis tinka nešioti kasdien."
         },
         {
           "title": "Rankų darbo Lietuvoje",
@@ -77,7 +77,7 @@
       "dog1Alt": "Šuo su PawsCharm antkakliu",
       "dog2Alt": "Šuo su akiniais ir PawsCharm antkakliu",
       "dog3Alt": "Šlapias auksaspalvis retriveris su PawsCharm antkakliu purškia vandenį",
-      "dog4Alt": "Borderkolis su PawsCharm antkakliu, kuriam prisegamas pakabuko raidė",
+      "dog4Alt": "Borderkolis su PawsCharm antkakliu, kuriam užmaunama pakabuko raidė",
       "timeline": [
         {
           "week": "1 savaitė",
@@ -92,7 +92,7 @@
         {
           "week": "8 savaitė",
           "title": "Turėsi ilgaamžišką pavadėlį, antkaklį bei pakabukus",
-          "desc": "Medžiaga nesudyla ir neblunka — tas pats antkaklis liks kaip naujas dar ilgai po pirkimo."
+          "desc": "BioThane juosta skirta kasdieniam nešiojimui: nesugeria vandens, o nuvalyti pakanka drėgnos šluostės."
         }
       ]
     },
@@ -109,7 +109,7 @@
       },
       "letterCount": {
         "question": "Kiek raidžių galiu pridėti?",
-        "answer": "Galite užpildyti iki 6 langelių. 5 pakabukai yra įskaičiuoti į antkaklio kainą, o kiekvienas papildomas kainuos €3.99."
+        "answer": "Galite užpildyti iki 6 langelių. 5 pakabukai yra įskaičiuoti į antkaklio kainą, o kiekvienas papildomas kainuos €3.99. Raidės yra nuo A iki Z, be lietuviškų ženklų: įrašius Ž, ant antkaklio bus Z."
       },
       "color": {
         "question": "Kaip pasirinkti spalvą?",
@@ -117,7 +117,7 @@
       },
       "size": {
         "question": "Kaip pasirinkti tinkamą dydį?",
-        "answer": "Prie dydžio pasirinkimo paspauskite mygtuką „Kaip išmatuoti tinkamą dydį\"."
+        "answer": "Prie dydžio pasirinkimo paspauskite mygtuką „Kaip išmatuoti tinkamą dydį\". Antkaklio ilgis: S – 36 cm, M – 44 cm, L – 52 cm. Visų dydžių juosta yra 20 mm pločio."
       },
       "delivery": {
         "question": "Kiek laiko trunka pristatymas?",
@@ -129,14 +129,14 @@
       },
       "care": {
         "question": "Kaip prižiūrėti antkaklį?",
-        "answer": "Po purvinų ar paplūdimio pasivaikščiojimų nuplaukite vandeniu ir nusausinkite minkšta šluoste. BioThane nesugeria kvapų; džiovinkite paguldę ir saugokite nuo tiesioginės aukštos temperatūros."
+        "answer": "Po purvinų ar paplūdimio pasivaikščiojimų nuplaukite vandeniu ir nusausinkite minkšta šluoste. Džiovinkite paguldę ir saugokite nuo aukštos temperatūros bei repelentų su DEET, nes jie gali palikti dėmių."
       }
     },
     "topBar": {
       "slides": [
         "{discountPercent}% nuolaida pirmam užsakymui su kodu {discountCode}",
         "{shippingCopy} · siunčiama iš Vilniaus 🇱🇹",
-        "Pakabukus pakeisite per 5 sekundes ir be jokių įrankių",
+        "Pakabukus pakeisite per kelias sekundes ir be jokių įrankių",
         "BioThane medžiaga – atspari vandeniui, purvui ir dilimui",
         "Personalizuok pakabukais ir sukurk unikalų antkaklio dizainą"
       ],
@@ -159,8 +159,8 @@
     },
     "footer": {
       "logoAriaLabel": "PawsCharm pagrindinis",
-      "tagline": "Vandeniui atsparūs šunų antkakliai su prisegamais pakabukais. Rankų darbo Vilniuje, Lietuvoje.",
-      "swapNote": "Pakabukai keičiami per 5 sekundes.",
+      "tagline": "Vandeniui atsparūs šunų antkakliai su užmaunamais pakabukais. Rankų darbo Vilniuje, Lietuvoje.",
+      "swapNote": "Pakabukai keičiami per kelias sekundes.",
       "returnsBadge": "30 d. grąžinimas",
       "columns": {
         "store": {
@@ -259,7 +259,7 @@
     "pageContent": {
       "eyebrow": "Šunų antkakliai",
       "title": "Rankų darbo antkakliai šunims",
-      "description": "PawsCharm antkakliai šunims siuvami rankomis Vilniuje iš BioThane juostos. Ji nesugeria vandens ir kvapų, o po pasivaikščiojimo pakanka nuvalyti drėgna šluoste. Dydžiai S, M ir L, o pakabukus prie antkaklio prisegsite per 5 sekundes be įrankių.",
+      "description": "PawsCharm antkakliai šunims siuvami rankomis Vilniuje iš BioThane juostos. Ji nesugeria vandens, o po pasivaikščiojimo pakanka nuvalyti drėgna šluoste. Dydžiai S, M ir L, o pakabukus ant antkaklio užmausite per kelias sekundes be įrankių.",
       "gridId": "produktai",
       "related": {
         "accessories": {
@@ -277,12 +277,12 @@
         "personalization": {
           "eyebrow": "Kaip tai veikia",
           "heading": "Kaip veikia personalizuoto antkaklio kūrimas",
-          "body": "Pasirinkite antkaklio spalvą, pridėkite šuns vardą ir sudėliokite iki 6 silikoninių pakabukų. Kiekvienas pakabukas prisegamas prie antkaklio per 5 sekundes — jokių įrankių, jokio vargo. Norite pakeisti derinį prieš pasivaikščiojimą ar šventę? Tiesiog perstumdote pakabukus, ir antkaklis šuniui su vardu atrodo kaip naujas."
+          "body": "Pasirinkite antkaklio spalvą, pridėkite šuns vardą ir sudėliokite iki 6 silikoninių pakabukų. Kiekvienas pakabukas užmaunamas ant antkaklio per kelias sekundes — jokių įrankių, jokio vargo. Norite pakeisti derinį prieš pasivaikščiojimą ar šventę? Tiesiog perstumdote pakabukus, ir antkaklis šuniui su vardu atrodo kaip naujas."
         },
         "material": {
           "eyebrow": "Medžiaga",
           "heading": "BioThane: medžiaga, kuri atlaiko viską",
-          "body": "Kiekvienas antkaklis siuvamas iš BioThane juostos — vandeniui atsparios, kvapų nesugeriančios ir lengvai nuvalomos drėgna šluoste. Dydis reguliuojamas, kad tiktų tiksliai: nuo mažo šuniuko iki didelio veislyno atstovo. Tvirtumą juostai suteikia poliesterio pagrindas, todėl rankų darbo antkaklis tinka nešioti kasdien."
+          "body": "Kiekvienas antkaklis siuvamas iš BioThane juostos — vandeniui atsparios ir lengvai nuvalomos drėgna šluoste. Dydis reguliuojamas, kad tiktų tiksliai: nuo mažo šuniuko iki didelio veislyno atstovo. Tvirtumą juostai suteikia poliesterio pagrindas, todėl rankų darbo antkaklis tinka nešioti kasdien."
         }
       },
       "faq": {
@@ -291,7 +291,7 @@
           {
             "id": "swap-charms",
             "question": "Ar galima pakeisti pakabukus vėliau?",
-            "answer": "Taip. Pakabukus galite keisti bet kada — jie prisegami prie antkaklio per 5 sekundes ir nereikalauja jokių įrankių. Papildomus pakabukus galite įsigyti atskirai ir laisvai derinti su bet kuriuo PawsCharm antkakliu."
+            "answer": "Taip. Pakabukus galite keisti bet kada — jie užmaunami ant antkaklio per kelias sekundes ir nereikalauja jokių įrankių. Papildomus pakabukus galite įsigyti atskirai: S antkakliui rinkitės mažus (S), o M ir L antkakliams – didelius (M/L)."
           },
           {
             "id": "sizing",
@@ -318,15 +318,15 @@
         "collar": [
           "Atsparus vandeniui ir purvui",
           "Reguliuojamas prigludimas",
-          "Saugi sagtis"
+          "Nerūdijančio plieno sagtis"
         ],
         "leash": [
           "Atsparus vandeniui",
           "1,5 m su paminkštinta rankena"
         ],
         "charm": [
-          "Prisegamas per 5 sekundes",
-          "Tinka visiems PawsCharm antkakliams",
+          "Užmaunamas per kelias sekundes",
+          "Du dydžiai: S ir M/L",
           "Minkštas silikonas"
         ]
       }
@@ -350,7 +350,7 @@
             "personalization": {
               "eyebrow": "Personalizacija",
               "heading": "Personalizuojamas išskirtiniais pakabukais",
-              "description": "Magnetiniai silikoniniai PawsCharm pakabučiai — personalizuokite savo stiliumi"
+              "description": "Silikoniniai PawsCharm pakabučiai — personalizuokite savo stiliumi"
             },
             "pairing": {
               "eyebrow": "Derinys",
@@ -361,15 +361,15 @@
           "story": {
             "eyebrow": "Mūsų istorija",
             "title": "Biotano antkaklis šuniui, siuvamas rankomis Vilniuje",
-            "body": "Kiekvieną PawsCharm antkaklį siuvame iš biotano (BioThane) juostos. Ji nesugeria vandens ir kvapų, o po pasivaikščiojimo pakanka nuvalyti drėgna šluoste. Pasirinkite dydį ir spalvą, tada sudėliokite šuns vardą iš raidžių pakabukų."
+            "body": "Kiekvieną PawsCharm antkaklį siuvame iš biotano (BioThane) juostos. Ji nesugeria vandens, o po pasivaikščiojimo pakanka nuvalyti drėgna šluoste. Pasirinkite dydį ir spalvą, tada sudėliokite šuns vardą iš raidžių pakabukų."
           },
           "valueShowcase": {
             "eyebrow": "Kodėl verta rinktis",
             "title": "Kiekviena detalė sukurta jūsų šuniui",
             "values": [
               "Atsparus vandeniui ir purvui",
-              "Pakabukus keiskite per 5 sek.",
-              "BioThane medžiaga, nedylanti spalva",
+              "Pakabukus keiskite be įrankių",
+              "Patvari BioThane juosta",
               "Rankų darbo Lietuvoje",
               "Reguliuojamas dydis šuniui augant",
               "30 dienų grąžinimo garantija"
@@ -395,7 +395,7 @@
             "pairing": {
               "eyebrow": "Patogumas",
               "heading": "Paminkštinta rankena ir du karabinai",
-              "description": "Kasdieniams pasivaikščiojimams mieste ir gamtoje"
+              "description": "Vienas karabinas segamas prie antkaklio, kitu galima padaryti kilpą"
             }
           },
           "story": {
@@ -424,6 +424,10 @@
             "measurements": {
               "question": "Kokie pavadėlio matmenys?",
               "answer": "Ilgis – 1,5 m, plotis – 20 mm. Visų spalvų pavadėliai yra vienodo dydžio, todėl rinktis reikia tik spalvą."
+            },
+            "carabiners": {
+              "question": "Kam pavadėliui du karabinai?",
+              "answer": "Po vieną kiekviename gale. Vieną prisegate prie antkaklio, o kitu galite padaryti kilpą, pavyzdžiui, aplink stulpą."
             },
             "colors": {
               "question": "Kokių spalvų pavadėlį galiu rinktis?",
@@ -457,24 +461,24 @@
             },
             "pairing": {
               "eyebrow": "Keitimas",
-              "heading": "Naujas derinys per 5 sekundes",
-              "description": "Pakabukai laikosi magnetu, įrankių nereikia"
+              "heading": "Naujas derinys per kelias sekundes",
+              "description": "Pakabukai užmaunami ant antkaklio, įrankių nereikia"
             }
           },
           "story": {
             "eyebrow": "Kaip tai veikia",
             "title": "Antkaklis tas pats, o išvaizda – kaskart kita",
-            "body": "Magnetiniai silikoniniai pakabukai prisegami tiesiai prie PawsCharm antkaklio. Šiandien sudėliokite vardą, o šventei pridėkite širdelę ar žvaigždutę. Naujo antkaklio tam nereikia."
+            "body": "Silikoniniai pakabukai užmaunami tiesiai ant PawsCharm antkaklio. Šiandien sudėliokite vardą, o šventei pridėkite širdelę ar žvaigždutę. Naujo antkaklio tam nereikia."
           },
           "valueShowcase": {
             "eyebrow": "Kodėl verta rinktis",
             "title": "Maži pakabukai, daug derinių",
             "values": [
-              "Keičiami per 5 sek.",
+              "Keičiami per kelias sekundes",
               "Raidės ir 4 figūrėlės",
               "Penkios spalvos",
               "Minkštas silikonas",
-              "Prisegami be įrankių",
+              "Užmaunami be įrankių",
               "30 dienų grąžinimas"
             ]
           },
@@ -493,8 +497,12 @@
               "answer": "Raidės šuns vardui ir keturios figūrėlės: letenėlė, širdelė, gėlytė ir žvaigždutė. Spalvos – mėlyna, tamsiai mėlyna, violetinė, rožinė ir geltona."
             },
             "attach": {
-              "question": "Kaip prisegti ir nusegti pakabuką?",
-              "answer": "Pakabukas prie antkaklio laikosi magnetu. Prisegsite ar pakeisite jį maždaug per 5 sekundes, be jokių įrankių."
+              "question": "Kaip užmauti ir numauti pakabuką?",
+              "answer": "Atsekite sagtį ir užmaukite pakabuką ant juostos nuo laisvojo galo. Jei norite pakeisti raidę vardo viduryje, pirma numaukite prieš ją esančias. Įrankių nereikia."
+            },
+            "letters": {
+              "question": "Ar yra lietuviškų raidžių: Č, Š, Ž?",
+              "answer": "Ne, raidės yra tik nuo A iki Z. Vietoj Č rinkitės C, vietoj Š – S, vietoj Ž – Z. Pavyzdžiui, vardą „Žara“ sudėliosite kaip ZARA."
             },
             "separately": {
               "question": "Ar galiu pirkti pakabukus be antkaklio?",
@@ -514,9 +522,9 @@
         "brandLabel": "Pawcharms",
         "competitorLabel": "Kiti",
         "rows": [
-          { "pawcharms": "Keičiami pakabukai per 5 sekundes", "competitor": "Pakabukų nepakeisite" },
+          { "pawcharms": "Keičiami pakabukai per kelias sekundes", "competitor": "Pakabukų nepakeisite" },
           { "pawcharms": "Personalizuojamas dizainas", "competitor": "Vienodas dizainas visiems" },
-          { "pawcharms": "Nesugeria kvapų ir dėmių", "competitor": "Sugeria kvapus ir dėmes" },
+          { "pawcharms": "Nuvalomas drėgna šluoste", "competitor": "Reikia skalbti ir džiovinti" },
           { "pawcharms": "Vandeniui atsparus BioThane", "competitor": "Neatsparus vandeniui" }
         ]
       },
@@ -551,7 +559,7 @@
       },
       "accordion": {
         "descriptionTitle": "Aprašymas",
-        "descriptionContent": "Prisegami silikoniniai pakabukai visiems PawsCharm antkakliams. Kiekvienas pakabukas užsisega ir nusiima maždaug per penkias sekundes be įrankių.",
+        "descriptionContent": "Silikoniniai pakabukai PawsCharm antkakliams: maži (S) tinka S dydžiui, dideli (M/L) – M ir L. Kiekvienas užmaunamas ir numaunamas be įrankių.",
         "shippingTitle": "Pristatymas ir grąžinimas",
         "shippingContent": "Nemokamas pristatymas užsakymams nuo 40 € · Pristatymas Lietuvoje per 1–3 darbo dienas, ES per 3–7 · Grąžinimas priimamas per 30 dienų, jei prekė originalios būklės"
       },
@@ -655,11 +663,11 @@
       },
       "accordion": {
         "description": "Aprašymas",
-        "descriptionContent": "Vandeniui atsparus BioThane antkaklis su prisegamais pakabukais. Lengvas, reguliuojamas ir su saugia sagtimi.",
+        "descriptionContent": "Vandeniui atsparus BioThane antkaklis su užmaunamais pakabukais. Lengvas, reguliuojamas ir su nerūdijančio plieno sagtimi.",
         "features": "Savybės",
-        "featuresContent": "Vandeniui atsparus BioThane · lengvas reguliuojamas prigludimas · saugi sagtis · atsparumas purvui ir kvapams.",
+        "featuresContent": "Vandeniui atsparus BioThane · lengvas reguliuojamas prigludimas · 20 mm pločio juosta · nerūdijančio plieno sagtis · nuvalomas drėgna šluoste.",
         "includes": "Į rinkinį įeina",
-        "includesContent": "Antkaklis pasirinktos spalvos ir dydžio · Penki keičiami prisegami pakabukai — pirmi penki įskaičiuoti nemokamai, kiekvienas papildomas + €3.99 · Reguliuojama saugi sagtis · Lininis laikymo maišelis",
+        "includesContent": "Antkaklis pasirinktos spalvos ir dydžio · Penki keičiami užmaunami pakabukai — pirmi penki įskaičiuoti nemokamai, kiekvienas papildomas + €3.99 · Reguliuojama nerūdijančio plieno sagtis",
         "shipping": "Pristatymas ir grąžinimas",
         "shippingContent": "Nemokamas pristatymas užsakymams nuo 40 € · Pristatymas Lietuvoje per 1–3 darbo dienas, ES per 3–7 · Grąžinimas priimamas per 30 dienų, jei prekė originalios būklės"
       },
@@ -690,7 +698,7 @@
   },
   "seo": {
     "websiteSchema": {
-      "description": "Personalizuoti šunų antkakliai su vardu — vandeniui atsparūs, su per 5 sekundes keičiamais pakabukais. Pagaminta Vilniuje, Lietuvoje."
+      "description": "Personalizuoti šunų antkakliai su vardu — vandeniui atsparūs, su per kelias sekundes keičiamais pakabukais. Pagaminta Vilniuje, Lietuvoje."
     },
     "productListSchema": {
       "itemListName": "PawsCharm antkakliai, pavadėliai ir pakabukai"

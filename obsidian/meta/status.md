@@ -1,6 +1,6 @@
 ---
 tags: [meta, status]
-updated: 2026-11-01
+updated: 2026-12-25
 ---
 
 # Current status — dog-shopify
@@ -14,7 +14,7 @@ updated: 2026-11-01
 
 ## Current focus
 
-Branch `fix/home-faq-data`, waiting for review as a pull request (Rysard decides on the merge): home page FAQ data and the Lithuanian DEET note. Leash and charm pages have their own text and FAQ (PR 10, merged and live 2026-12-25). See [[changelog]].
+Branch `fix/slip-on-charm-wording`, waiting for review as a pull request (Rysard decides on the merge): charms are slip-on ("užmaunami"), not snap-on or magnetic, and the linen pouch is gone from the included items. It also carries ten product facts Rysard confirmed (charm sizes, buckle, strap width, no gift wrapping and more) and the name field fix for Lithuanian letters. The home page FAQ data matches the page and the Lithuanian leash answer has the DEET note (PR 11, merged and live 2026-12-25). Leash and charm pages have their own text and FAQ (PR 10, merged and live 2026-12-25). See [[changelog]].
 
 ## Done recently
 
@@ -27,10 +27,10 @@ Branch `fix/home-faq-data`, waiting for review as a pull request (Rysard decides
 
 ## Next up
 
+- `scripts/restructure-store.mjs`, `scripts/seed-pawlette.mjs` and `products_export_lt.csv` still say "magnetic"; correct them before running or importing any of them again
 - Self-host DM Sans and Caveat (`next/font/local`): a production build failed on 2026-12-25 because of a bad Google Fonts response
 - After publishing pages, submit them to IndexNow (OpenSEO `submit_indexnow_urls`)
 - Request indexing of `/guide/silicone-vs-nylon-dog-collars` in Search Console (Google has not crawled it yet)
-- `/faq`, home and product copy still say BioThane does not absorb odours or stains and keeps its colour for years; the manufacturer says DEET can stain it
 - The charm page HTML is about 590 KB because it carries every charm variant's full data; sending only the fields the picker uses would shrink it
 - Product pages are 62px too wide at exactly 768px (two-column grid with a fixed 440px panel)
 - Paste the updated facts from `docs/ai-chat-prompt.md` into the live chat widget
@@ -41,7 +41,7 @@ Branch `fix/home-faq-data`, waiting for review as a pull request (Rysard decides
 
 - Are the pink and yellow leashes really sold out? Shopify says so (2026-12-25)
 - Does the Shopify "5 free charms" discount apply only with a collar? Rysard confirmed collars only (2026-12-25); the Shopify rule is not checked
-- `LANDING_REVIEWS` (used on noindex `/landing-v4`) have no known source
+- `LANDING_REVIEWS` (used on noindex `/landing-v4`) have no known source; that page also still has the old "5 seconds" and no-smell claims
 
 ## Environment
 

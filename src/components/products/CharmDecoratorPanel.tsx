@@ -8,6 +8,7 @@ import { SortableContext, horizontalListSortingStrategy, useSortable } from '@dn
 import { CSS } from '@dnd-kit/utilities'
 import { Badge } from '@/components/ui/badge'
 import type { ShopifyCharm } from '@/lib/shopify'
+import { toCharmLetters } from '@/lib/charm-letters'
 import { X } from 'lucide-react'
 import { extractLetter } from '@/lib/collar3dSelection'
 import { MAX_CHARMS, FREE_CHARMS, BORDER_COLOR, TEXT_PRIMARY, TEXT_SECONDARY, TEXT_MUTED, translateColorLabel } from '@/components/products/pdpConstants'
@@ -303,7 +304,7 @@ export function CharmDecoratorPanel({ title }: { title: string }) {
               value={charmName}
               aria-label={t('typeLettersAriaLabel')}
               onChange={(e) => {
-                const next = e.target.value.replace(/[^a-zA-Z0-9]/g, '').slice(0, MAX_CHARMS)
+                const next = toCharmLetters(e.target.value).slice(0, MAX_CHARMS)
                 onCharmNameChange(next)
                 syncCharmCursor(e.target)
               }}

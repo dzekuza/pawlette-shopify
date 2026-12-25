@@ -13,6 +13,12 @@ export const LEASH_FAQ_LT = [
       'Taip. Pavadėlis pagamintas iš BioThane juostos, kurios danga nepraleidžia vandens. Po lietaus, balų ar purvinos žolės pakanka jį nuvalyti drėgna šluoste.',
   },
   {
+    id: 'carabiners',
+    title: 'Kam pavadėliui du karabinai?',
+    content:
+      'Po vieną kiekviename gale. Vieną prisegate prie antkaklio, o kitu galite padaryti kilpą, pavyzdžiui, aplink stulpą.',
+  },
+  {
     id: 'color-match',
     title: 'Ar galima derinti pavadėlį su antkakliu pagal spalvą?',
     content:

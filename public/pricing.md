@@ -10,7 +10,7 @@ BioThane dog collar. The first 5 charms are included; a collar holds up to 6.
 |---------|-------|--------|-----------------|
 | PawsCharm collar | €32.99 | Dark blue, blue, yellow, pink, purple | S, M, L |
 
-Material: BioThane webbing — waterproof, easy to clean, durable.
+Material: BioThane webbing — waterproof, easy to clean, durable. The strap is 20 mm wide in every size, with a stainless steel buckle.
 
 ## Leash — €32.99
 
@@ -20,16 +20,16 @@ BioThane dog leash, matches the collar colors.
 |---------|-------|--------|------|
 | PawsCharm leash | €32.99 | Dark blue, blue, yellow, pink, purple | One size: 1.5 m long, 20 mm wide |
 
-Two carabiner clips and a padded handle.
+Two carabiner clips, one at each end, and a padded handle.
 
 ## Charms — €3.99 each
 
-Magnetic silicone charms that snap onto the collar without tools.
+Silicone charms that slip onto the collar without tools.
 
 - Price: €3.99 per charm
-- Letters A–Z (spell your dog's name) plus 4 shapes: paw, heart, flower, star
+- Letters A–Z (spell your dog's name; no accented letters) plus 4 shapes: paw, heart, flower, star
 - Colors: blue, dark blue, purple, pink, yellow
-- Universal connector — fits all PawsCharm collar sizes (S, M, L)
+- Two sizes: Small (S) fits S collars, Large (M/L) fits M and L collars
 
 ## Shipping
 

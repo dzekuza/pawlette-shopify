@@ -9,6 +9,22 @@ Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`. Record *why*, not just
 *what*; the diff already covers *what*.
 
+## 2026-12-25 — Ten product facts confirmed by Rysard
+
+- Charm sizes: Small (S) fits S collars, Large (M/L) fits M and L. "Fits every collar" is gone.
+- Charms slide on from the free end of the strap with the buckle open; "5 seconds" is now "in seconds, no tools".
+- Four shapes only (paw, heart, flower, star). "12 designs" removed.
+- Letters are A–Z without accents. The name fields dropped Ž, Š and similar ("Žara" became "ARA"); `lib/charm-letters.ts` now keeps the base letter ("ZARA").
+- Collar strap is 20 mm wide in every size, stainless steel buckle. Leash has one carabiner at each end: one for the collar, one to make a loop.
+- No gift wrapping: the question is removed from `/faq`.
+- BioThane: no promises about smell, stains or fading; the text says it does not absorb water and wipes clean. Customer reviews are not edited.
+
+## 2026-12-25 — Charms are slip-on, linen pouch removed
+
+- Rysard: charms are "užmaunami" (slip-on), not "prisegami" (snap-on). Changed across LT and EN copy, search descriptions, `llms.txt`, `pricing.md` and the chat prompt.
+- Removed the linen storage pouch from the collar's included items, LT and EN.
+- Charms are not magnetic (confirmed by Rysard): the word is removed from the site, `llms.txt`, `pricing.md` and the chat prompt.
+
 ## 2026-12-25 — Home page FAQ data matches the page
 
 - The home page FAQPage schema now uses `PRODUCT_FAQ.collar`, the same 8 questions the page shows. The 5 old questions were not on the page; `seo.faqSchema` messages are removed.

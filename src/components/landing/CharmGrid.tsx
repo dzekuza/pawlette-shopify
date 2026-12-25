@@ -207,7 +207,7 @@ const [query, setQuery] = useState('');
             </h2>
 
             <p style={{ marginTop: 14, fontSize: 16, lineHeight: 1.7, color: 'var(--color-bark-muted)', maxWidth: 480 }}>
-              Kiekvienas pakabukas prisisega per kelias sekundes ir taip pat lengvai nusiima. Rink, derink ir keisk pagal nuotaiką, sezoną ar progą.
+              Kiekvienas pakabukas užmaunamas per kelias sekundes ir taip pat lengvai numaunamas. Rink, derink ir keisk pagal nuotaiką, sezoną ar progą.
             </p>
 
             {/* Charm selector */}

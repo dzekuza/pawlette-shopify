@@ -21,15 +21,15 @@
       "items": [
         {
           "title": "Waterproof and dirt-resistant",
-          "desc": "The BioThane surface stays clean and odor-free even after your most active walks."
+          "desc": "The BioThane coating does not absorb water. After a walk, a damp cloth is enough to clean it."
         },
         {
-          "title": "Swap charms in 5 seconds",
-          "desc": "Just clip a charm on or off to instantly change your collar's style."
+          "title": "Swap charms without tools",
+          "desc": "Just slip a charm on or off to instantly change your collar's style."
         },
         {
-          "title": "BioThane material, colour that never fades",
-          "desc": "A durable, easy-to-clean material that resists wear and tear and keeps its bright colour for years."
+          "title": "Durable BioThane webbing",
+          "desc": "A polyester core gives it strength, so the collar is ready for daily wear."
         },
         {
           "title": "Handmade in Lithuania",
@@ -77,7 +77,7 @@
       "dog1Alt": "Dog wearing a PawsCharm collar",
       "dog2Alt": "Dog with glasses wearing a PawsCharm collar",
       "dog3Alt": "Wet golden retriever puppy shaking off water in a PawsCharm collar",
-      "dog4Alt": "Border collie wearing a PawsCharm collar while a charm letter is clipped on",
+      "dog4Alt": "Border collie wearing a PawsCharm collar while a charm letter is slipped on",
       "timeline": [
         {
           "week": "Week 1",
@@ -92,7 +92,7 @@
         {
           "week": "Week 8",
           "title": "You'll have a long-lasting collar, leash, and charms",
-          "desc": "The material doesn't wear down or fade — the same collar stays like new long after purchase."
+          "desc": "BioThane webbing is made for daily wear: it does not absorb water and wipes clean with a damp cloth."
         }
       ]
     },
@@ -109,7 +109,7 @@
       },
       "letterCount": {
         "question": "How many letters can I add?",
-        "answer": "You can fill up to 6 slots. 5 charms are included in the collar price, and each additional one costs €3.99."
+        "answer": "You can fill up to 6 slots. 5 charms are included in the collar price, and each additional one costs €3.99. Letters run from A to Z without accents, so typing Ž puts a Z on the collar."
       },
       "color": {
         "question": "How do I choose a color?",
@@ -117,7 +117,7 @@
       },
       "size": {
         "question": "How do I choose the right size?",
-        "answer": "Next to the size selection, click the \"How to measure the right size\" button."
+        "answer": "Next to the size selection, click the \"How to measure the right size\" button. Collar length is 36 cm for S, 44 cm for M and 52 cm for L. The strap is 20 mm wide in every size."
       },
       "delivery": {
         "question": "How long does delivery take?",
@@ -129,14 +129,14 @@
       },
       "care": {
         "question": "How do I clean the collar?",
-        "answer": "Rinse it with water after muddy or beach walks and dry it with a soft cloth. BioThane doesn't absorb odors; air-dry it flat and keep it away from direct high heat."
+        "answer": "Rinse it with water after muddy or beach walks and dry it with a soft cloth. Air-dry it flat, and keep it away from high heat and DEET insect repellent, which can leave stains."
       }
     },
     "topBar": {
       "slides": [
         "{discountPercent}% off your first order with code {discountCode}",
         "{shippingCopy} · shipped from Vilnius 🇱🇹",
-        "Swap charms in 5 seconds, no tools needed",
+        "Swap charms in seconds, no tools needed",
         "BioThane material – resistant to water, mud, and wear",
         "Personalize with charms and create a unique collar design"
       ],
@@ -159,8 +159,8 @@
     },
     "footer": {
       "logoAriaLabel": "PawsCharm home",
-      "tagline": "Waterproof dog collars with snap-on charms. Handmade in Vilnius, Lithuania.",
-      "swapNote": "Charms swap in 5 seconds.",
+      "tagline": "Waterproof dog collars with slip-on charms. Handmade in Vilnius, Lithuania.",
+      "swapNote": "Charms swap in seconds.",
       "returnsBadge": "30-day returns",
       "columns": {
         "store": {
@@ -259,7 +259,7 @@
     "pageContent": {
       "eyebrow": "Dog collars",
       "title": "Handmade dog collars",
-      "description": "PawsCharm dog collars are sewn by hand in Vilnius from BioThane webbing. It does not absorb water or odors, and a damp cloth is enough to clean it after a walk. Sizes S, M and L, and charms clip onto the collar in 5 seconds with no tools.",
+      "description": "PawsCharm dog collars are sewn by hand in Vilnius from BioThane webbing. It does not absorb water, and a damp cloth is enough to clean it after a walk. Sizes S, M and L, and charms slip onto the collar in seconds with no tools.",
       "gridId": "products",
       "related": {
         "accessories": {
@@ -277,12 +277,12 @@
         "personalization": {
           "eyebrow": "How it works",
           "heading": "How personalizing your collar works",
-          "body": "Pick a collar color, add your dog's name, and arrange up to 6 silicone charms. Each charm clips onto the collar in 5 seconds — no tools, no hassle. Want a new look before a walk or a party? Just swap the charms and the collar looks brand new."
+          "body": "Pick a collar color, add your dog's name, and arrange up to 6 silicone charms. Each charm slips onto the collar in seconds — no tools, no hassle. Want a new look before a walk or a party? Just swap the charms and the collar looks brand new."
         },
         "material": {
           "eyebrow": "Material",
           "heading": "BioThane: a material built to take a beating",
-          "body": "Every collar is stitched from BioThane webbing — waterproof, odor-resistant, and easy to wipe clean with a damp cloth. Sizing adjusts precisely, from a small dog to a large breed. A polyester core gives the webbing its strength, so the handmade collar is ready for daily wear."
+          "body": "Every collar is stitched from BioThane webbing — waterproof and easy to wipe clean with a damp cloth. Sizing adjusts precisely, from a small dog to a large breed. A polyester core gives the webbing its strength, so the handmade collar is ready for daily wear."
         }
       },
       "faq": {
@@ -291,7 +291,7 @@
           {
             "id": "swap-charms",
             "question": "Can I change the charms later?",
-            "answer": "Yes. You can swap charms anytime — they clip onto the collar in 5 seconds and need no tools. Extra charms can be bought separately and mixed freely with any PawsCharm collar."
+            "answer": "Yes. You can swap charms anytime — they slip onto the collar in seconds and need no tools. Extra charms can be bought separately: Small (S) for an S collar, Large (M/L) for M and L collars."
           },
           {
             "id": "sizing",
@@ -318,15 +318,15 @@
         "collar": [
           "Waterproof and dirt-resistant",
           "Adjustable fit",
-          "Secure buckle"
+          "Stainless steel buckle"
         ],
         "leash": [
           "Waterproof",
           "1.5 m with padded handle"
         ],
         "charm": [
-          "Snaps on in 5 seconds",
-          "Fits every PawsCharm collar",
+          "Slips on in seconds",
+          "Two sizes: S and M/L",
           "Soft silicone"
         ]
       }
@@ -350,7 +350,7 @@
             "personalization": {
               "eyebrow": "Personalization",
               "heading": "Personalized with signature charms",
-              "description": "Magnetic silicone PawsCharm charms — personalize it your way"
+              "description": "Silicone PawsCharm charms — personalize it your way"
             },
             "pairing": {
               "eyebrow": "Pairing",
@@ -361,15 +361,15 @@
           "story": {
             "eyebrow": "Our story",
             "title": "A BioThane dog collar, handmade in Vilnius",
-            "body": "We sew every PawsCharm collar from BioThane webbing. It does not absorb water or odors, and a damp cloth is enough to clean it after a walk. Pick a size and color, then spell your dog's name in letter charms."
+            "body": "We sew every PawsCharm collar from BioThane webbing. It does not absorb water, and a damp cloth is enough to clean it after a walk. Pick a size and color, then spell your dog's name in letter charms."
           },
           "valueShowcase": {
             "eyebrow": "Why choose us",
             "title": "Every detail built for your dog",
             "values": [
               "Resistant to water and mud",
-              "Swap charms in 5 seconds",
-              "BioThane material, won't fade",
+              "Swap charms without tools",
+              "Durable BioThane webbing",
               "Handmade in Lithuania",
               "Adjustable size as your dog grows",
               "30-day money-back guarantee"
@@ -395,7 +395,7 @@
             "pairing": {
               "eyebrow": "Comfort",
               "heading": "A padded handle and two carabiner clips",
-              "description": "For everyday walks in the city and out of town"
+              "description": "One clip goes on the collar, the other can make a loop"
             }
           },
           "story": {
@@ -424,6 +424,10 @@
             "measurements": {
               "question": "What are the leash measurements?",
               "answer": "It is 1.5 m long and 20 mm wide. Every color comes in the same size, so color is the only thing to choose."
+            },
+            "carabiners": {
+              "question": "Why does the leash have two carabiner clips?",
+              "answer": "There is one at each end. One clips to the collar, and the other can make a loop, for example around a post."
             },
             "colors": {
               "question": "Which leash colors can I choose?",
@@ -457,20 +461,20 @@
             },
             "pairing": {
               "eyebrow": "Swapping",
-              "heading": "A new look in 5 seconds",
-              "description": "Charms hold with a magnet, no tools needed"
+              "heading": "A new look in seconds",
+              "description": "Charms slip onto the collar, no tools needed"
             }
           },
           "story": {
             "eyebrow": "How it works",
             "title": "Same collar, a new look every time",
-            "body": "Magnetic silicone charms attach straight to a PawsCharm collar. Spell the name today, then add a heart or a star for a special day. You do not need a new collar for that."
+            "body": "Silicone charms slip straight onto a PawsCharm collar. Spell the name today, then add a heart or a star for a special day. You do not need a new collar for that."
           },
           "valueShowcase": {
             "eyebrow": "Why choose them",
             "title": "Small charms, plenty of combinations",
             "values": [
-              "Swapped in 5 seconds",
+              "Swapped in seconds",
               "Letters and 4 shapes",
               "Five colors",
               "Soft silicone",
@@ -493,8 +497,12 @@
               "answer": "Letters for your dog's name and four shapes: paw, heart, flower and star. Colors are blue, dark blue, purple, pink and yellow."
             },
             "attach": {
-              "question": "How do I attach and remove a charm?",
-              "answer": "Each charm holds to the collar with a magnet. You can attach or swap one in about 5 seconds, with no tools."
+              "question": "How do I put on and take off a charm?",
+              "answer": "Open the buckle and slide the charm onto the strap from the free end. To change a letter in the middle of a name, slide off the ones before it first. No tools needed."
+            },
+            "letters": {
+              "question": "Do you have letters with accents, such as Č, Š or Ž?",
+              "answer": "No, letters run from A to Z only. Use C for Č, S for Š and Z for Ž. The name Žara, for example, becomes ZARA."
             },
             "separately": {
               "question": "Can I buy charms without a collar?",
@@ -514,9 +522,9 @@
         "brandLabel": "Pawcharms",
         "competitorLabel": "Others",
         "rows": [
-          { "pawcharms": "Swap charms in 5 seconds", "competitor": "Charms can't be swapped" },
+          { "pawcharms": "Swap charms in seconds", "competitor": "Charms can't be swapped" },
           { "pawcharms": "Personalized design", "competitor": "Same design for everyone" },
-          { "pawcharms": "Doesn't absorb odors or stains", "competitor": "Absorbs odors and stains" },
+          { "pawcharms": "Wipes clean with a damp cloth", "competitor": "Needs washing and drying" },
           { "pawcharms": "Waterproof BioThane", "competitor": "Not waterproof" }
         ]
       },
@@ -551,7 +559,7 @@
       },
       "accordion": {
         "descriptionTitle": "Description",
-        "descriptionContent": "Attachable silicone charms for every PawsCharm collar. Each charm clips on and off in about five seconds, no tools needed.",
+        "descriptionContent": "Silicone charms for PawsCharm collars: Small (S) fits size S, Large (M/L) fits M and L. Each one slips on and off without tools.",
         "shippingTitle": "Shipping & returns",
         "shippingContent": "Free shipping on orders over €40 · Delivery in 1–3 business days in Lithuania, 3–7 in the EU · Returns accepted within 30 days in original condition"
       },
@@ -655,11 +663,11 @@
       },
       "accordion": {
         "description": "Description",
-        "descriptionContent": "Waterproof BioThane collar with attachable charms. Lightweight, adjustable, and with a secure buckle.",
+        "descriptionContent": "Waterproof BioThane collar with slip-on charms. Lightweight, adjustable, and with a stainless steel buckle.",
         "features": "Features",
-        "featuresContent": "Waterproof BioThane · lightweight adjustable fit · secure buckle · resistant to dirt and odor.",
+        "featuresContent": "Waterproof BioThane · lightweight adjustable fit · 20 mm wide strap · stainless steel buckle · wipes clean with a damp cloth.",
         "includes": "What's in the set",
-        "includesContent": "Collar in your chosen color and size · Five swappable charms — the first five included free, each extra +€3.99 · Adjustable secure buckle · Linen storage pouch",
+        "includesContent": "Collar in your chosen color and size · Five swappable charms — the first five included free, each extra +€3.99 · Adjustable stainless steel buckle",
         "shipping": "Shipping & returns",
         "shippingContent": "Free shipping on orders over €40 · Delivery in 1–3 business days in Lithuania, 3–7 in the EU · Returns accepted within 30 days in original condition"
       },
@@ -690,7 +698,7 @@
   },
   "seo": {
     "websiteSchema": {
-      "description": "Personalized dog collars with your dog's name — waterproof, with snap-on charms you can change in 5 seconds. Handmade in Vilnius, Lithuania."
+      "description": "Personalized dog collars with your dog's name — waterproof, with slip-on charms you can change in seconds. Handmade in Vilnius, Lithuania."
     },
     "productListSchema": {
       "itemListName": "PawsCharm collars, leashes and charms"
