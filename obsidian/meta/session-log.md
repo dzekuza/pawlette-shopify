@@ -19,6 +19,11 @@ Entry format:
 - **Next:** the first thing to do next session
 ```
 
+## 2026-12-25 — skill telemetry off in both copies
+- **Changed:** `.claude/skills` scripts no longer report usage; PR 18 had only covered `.agents/skills`.
+- **Status:** all 14 scripts off; on `chore/disable-skill-telemetry`, not merged.
+- **Next:** merge it; PR 18 review comments on hooks and buttons are still unfixed.
+
 ## 2026-12-25 — PR 18 merged
 - **Changed:** landing polish, agent files and hook hardening went to `main`.
 - **Status:** deploys through Vercel. PR 17 stays open until the Shopify discount is fixed.

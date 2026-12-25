@@ -23,6 +23,7 @@ Branch `fix/landing-ui-polish` (PR 18, merged 2026-12-25): header button backgro
 
 ## In progress
 
+- `chore/disable-skill-telemetry`: turns off usage reporting in `.claude/skills`; needs a merge
 - `fix/m-collar-charm-size`: waits for the Shopify discount fix
 
 ## Next up
