@@ -5,6 +5,7 @@ import { Check } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { cn } from '@/lib/utils'
 import { Eyebrow, DisplayHeading } from '@/components/storefront/Typography'
+import type { ProductDetail } from '@/lib/catalog'
 
 const SHOWCASE_IMAGE = '/hero-figma/bento-collar-charm.png'
 
@@ -28,8 +29,8 @@ function ValueBadge({ label, className }: { label: string; className?: string })
   )
 }
 
-export function ProductValueShowcase({ name }: { name: string }) {
-  const t = useTranslations('products.pdp.valueShowcase')
+export function ProductValueShowcase({ name, productType }: { name: string; productType: ProductDetail['productType'] }) {
+  const t = useTranslations(`products.pdp.sections.${productType}.valueShowcase`)
 
   const labels = t.raw('values') as string[]
   const half = Math.ceil(labels.length / 2)

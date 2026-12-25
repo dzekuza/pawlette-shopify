@@ -25,7 +25,6 @@ interface ProductPageShellProps {
 
 /** Page chrome shared by every product layout: nav, the hero slot, then the sections below the fold and the lightbox. */
 export function ProductPageShell({ name, children }: ProductPageShellProps) {
-  const t = useTranslations('products.pdp')
   const router = useRouter()
   const cartCount = useCartCount()
   const {
@@ -34,7 +33,8 @@ export function ProductPageShell({ name, children }: ProductPageShellProps) {
     meta: { product },
   } = useProductPage()
   const displayName = name ?? product.name
-  const isCollar = product.productType === 'collar'
+  // Each product type has its own copy, so the leash and charm pages don't repeat the collar's text.
+  const t = useTranslations(`products.pdp.sections.${product.productType}`)
 
   return (
     <div className="bg-cream min-h-screen font-sans" style={{ background: 'var(--color-cream)' }}>
@@ -65,15 +65,16 @@ export function ProductPageShell({ name, children }: ProductPageShellProps) {
 
       <ProductStorySection
         eyebrow={t('story.eyebrow')}
-        title={t(isCollar ? 'collarStory.title' : 'story.title')}
-        body={t(isCollar ? 'collarStory.body' : 'story.body')}
+        title={t('story.title')}
+        body={t('story.body')}
       />
 
-      <ProductValueShowcase name={displayName} />
+      <ProductValueShowcase name={displayName} productType={product.productType} />
 
-      <ComparisonTable />
+      {/* The comparison is about collars with charms, so it has nothing to say on a leash page. */}
+      {product.productType !== 'leash' && <ComparisonTable />}
       <PhotoSlider product={product} />
-      <FAQ />
+      <FAQ productType={product.productType} />
 
       <LandingFooter />
 

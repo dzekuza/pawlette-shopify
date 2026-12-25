@@ -9,6 +9,13 @@ Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`. Record *why*, not just
 *what*; the diff already covers *what*.
 
+## 2026-12-25 — Leash and charm pages have their own text
+
+- Both pages repeated the collar's sections and FAQ (84% and 82% of the text in LT). Copy now lives per product type in `products.pdp.sections.{collar,leash,charm}`; overlap is 25% and 19%. The collar page text is unchanged.
+- `lib/product-faq.ts` is the one source for the visible FAQ and the FAQPage schema. The old schema had three generic questions that were not on the page.
+- The collar comparison is no longer shown on leash pages.
+- `About`: on phones the decorative "S" sits next to the paw instead of on top of the text.
+
 ## 2026-12-25 — One address for the charms page
 
 - The charm collection was built with the slug `charm-charms`, so home and product list cards and the breadcrumb schema pointed at a duplicate of `/products/pawcharms-pakabuciai`. The slug is now `CHARM_HUB_SLUG` everywhere and the old address redirects (308), LT and EN. The analytics item id stays `charm-charms`.

@@ -1,4 +1,5 @@
 import type { ProductDetail } from '@/lib/catalog'
+import { PRODUCT_FAQ } from '@/lib/product-faq'
 import { CHARM_HUB_SLUG, FREE_SHIPPING_THRESHOLD, FREE_SHIPPING_THRESHOLD_TEXT, SHIPPING_COST } from '@/lib/site-config'
 import { getTranslations } from 'next-intl/server'
 
@@ -185,39 +186,18 @@ export function buildProductSeoDescription(product: ProductDetail, locale: Produ
   )
 }
 
+/** FAQPage schema with the same questions the product page shows. */
 export async function buildProductFaqSchema(product: ProductDetail, locale: ProductLocale = 'lt') {
-  const productLabel = getProductKeyword(product, locale)
-  const t = await getTranslations({ locale, namespace: 'products.pdp.seo.faqSchema' })
+  const t = await getTranslations({ locale })
 
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: [
-      {
-        '@type': 'Question',
-        name: t('everydayUse.question', { product: productLabel }),
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: t('everydayUse.answer'),
-        },
-      },
-      {
-        '@type': 'Question',
-        name: t('combineProducts.question'),
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: t('combineProducts.answer'),
-        },
-      },
-      {
-        '@type': 'Question',
-        name: t('shipping.question'),
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: t('shipping.answer'),
-        },
-      },
-    ],
+    mainEntity: PRODUCT_FAQ[product.productType].items.map((key) => ({
+      '@type': 'Question',
+      name: t(`${key}.question`),
+      acceptedAnswer: { '@type': 'Answer', text: t(`${key}.answer`) },
+    })),
   }
 }
 
