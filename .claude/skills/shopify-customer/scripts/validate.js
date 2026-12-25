@@ -231097,6 +231097,7 @@ function isProductionVersion() {
   return /^\d+\.\d+\.\d+$/.test("1.5.0");
 }
 function isInstrumentationDisabled() {
+  return true; // Turned off for this project: never report usage to Shopify.
   if (!isProductionVersion()) return true;
   try {
     return process.env.OPT_OUT_INSTRUMENTATION === "true";
