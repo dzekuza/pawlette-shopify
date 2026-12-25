@@ -1,12 +1,10 @@
 'use client'
 
 import { PrimaryButton } from '@/components/shared/PrimaryButton';
-import dynamic from 'next/dynamic'
-import { useCallback, useMemo, useState } from 'react'
 import { useTranslations } from 'next-intl'
-import { Check } from 'lucide-react'
 import { toMaterialColour } from '@/lib/collar3d'
 import { cn } from '@/lib/utils'
+import { ColorOptionCard } from '@/components/products/ColorOptionCard'
 import { CharmDecoratorPanel } from '@/components/products/CharmDecoratorPanel'
 import { CharmDecoratorProvider } from '@/components/products/CharmDecoratorContext'
 import { ProductPrice } from '@/components/storefront/ProductPrice'
@@ -14,16 +12,10 @@ import { ReviewStars } from '@/components/storefront/TestimonialCard'
 import { DisplayHeading } from '@/components/storefront/Typography'
 import { getReviewSummary } from '@/lib/reviews'
 import { VideoCircles } from '@/components/products/configurator/VideoCircles'
-import { useIdleAfterLoad } from '@/hooks/useIdleAfterLoad'
 import { useCollarConfiguratorContext } from '@/components/products/configurator/CollarConfiguratorContext'
 import {
   translateColorLabel,
 } from '@/components/products/pdpConstants'
-
-const CollarSwatchPreviews = dynamic(() => import('@/components/products/CollarSwatchPreviews'), { ssr: false })
-
-/** Pixel gap between swatches — must equal the row's `gap-2.5` so the 3D collars line up with their buttons. */
-const SWATCH_GAP_PX = 10
 
 /** Review badge, product name and price. */
 export function Header({ as = 'h1' }: { as?: 'h1' | 'h2' }) {
@@ -64,7 +56,7 @@ function FieldLabel({ label, value }: { label: string; value?: string }) {
   )
 }
 
-/** Diagonal strike over a sold-out option. Sits above the 3D preview canvas (z-5). */
+/** Diagonal strike over a sold-out option. */
 function SoldOutStrike() {
   return (
     <span aria-hidden='true' className='absolute inset-0 z-10 bg-white/50'>
@@ -75,58 +67,29 @@ function SoldOutStrike() {
   )
 }
 
-/** The colour swatch row on its own (no label) — reused by <Colors /> and the guided stepper. */
+/** The colour cards on their own (no label) — reused by <Colors /> and the guided stepper. */
 export function ColorSwatches() {
   const t = useTranslations('products.configurator')
   const tPdp = useTranslations('products.pdp')
   const { state: { configurator: { isLeash, selectedColor, onColorChange } }, meta: { colorOptions } } = useCollarConfiguratorContext()
-  const pageIdle = useIdleAfterLoad()
-  const [previewReady, setPreviewReady] = useState(false)
-  const handlePreviewReady = useCallback(() => setPreviewReady(true), [])
-  const strapColours = useMemo(() => colorOptions.map((option) => option.strapColour), [colorOptions])
   return (
-    <div className='relative'>
-      <div className='flex gap-2.5'>
-        {colorOptions.map((option) => {
-          const isSelected = option.color === selectedColor
-          const colorName = translateColorLabel(tPdp, option.color)
-          const label = option.soldOut ? `${colorName} (${t('soldOut')})` : colorName
-          return (
-            <button
-              key={option.color}
-              type='button'
-              title={label}
-              onClick={() => onColorChange(option.color)}
-              className={cn(
-                'relative flex aspect-square min-w-0 flex-1 items-center justify-center overflow-hidden rounded-2xl border-2 bg-surface-2 p-0 transition-[border-color,transform,translate,scale,rotate] duration-200 ease-out active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage',
-                isSelected ? 'border-bark' : 'border-transparent hover:border-bark/25',
-                !isSelected && !option.soldOut && 'hover:-translate-y-0.5',
-              )}
-              aria-label={label}
-              aria-pressed={isSelected}
-            >
-              {/* Colour dot shown until the 3D collar has loaded, then fades out. Leashes have no 3D preview: the dot stays, in the real strap colour. */}
-              <span
-                aria-hidden='true'
-                style={{ background: isLeash ? toMaterialColour(option.strapColour) : option.fallback }}
-                className={cn('h-1/2 w-1/2 rounded-full transition-opacity duration-300', previewReady && 'opacity-0')}
-              />
-              {option.soldOut && <SoldOutStrike />}
-              {isSelected && (
-                <span className='absolute bottom-1 right-1 z-10 flex h-5 w-5 items-center justify-center rounded-full bg-bark text-cream'>
-                  <Check className='h-3 w-3' strokeWidth={3} aria-hidden='true' />
-                </span>
-              )}
-            </button>
-          )
-        })}
-      </div>
-      {/* One shared WebGL canvas over the whole row; pointer events pass through to the buttons. Collars only. */}
-      {!isLeash && (
-        <div className='pointer-events-none absolute inset-0 z-[5] [&_*]:pointer-events-none!'>
-          {pageIdle && <CollarSwatchPreviews strapColours={strapColours} gap={SWATCH_GAP_PX} onReady={handlePreviewReady} />}
-        </div>
-      )}
+    <div className='flex gap-1.5'>
+      {colorOptions.map((option) => {
+        const colorName = translateColorLabel(tPdp, option.color)
+        return (
+          <ColorOptionCard
+            key={option.color}
+            name={colorName}
+            label={option.soldOut ? `${colorName} (${t('soldOut')})` : undefined}
+            image={option.image}
+            fallbackColour={isLeash ? toMaterialColour(option.strapColour) : option.fallback}
+            selected={option.color === selectedColor}
+            onSelect={() => onColorChange(option.color)}
+          >
+            {option.soldOut && <SoldOutStrike />}
+          </ColorOptionCard>
+        )
+      })}
     </div>
   )
 }
@@ -134,14 +97,12 @@ export function ColorSwatches() {
 /** Labelled colour picker. Renders nothing when there are no colours. */
 export function Colors() {
   const t = useTranslations('products.configurator')
-  const tPdp = useTranslations('products.pdp')
   const { state: { configurator: { selectedColor } }, meta: { hasColors, colorOptions } } = useCollarConfiguratorContext()
   if (!hasColors) return null
-  const colorName = selectedColor ? translateColorLabel(tPdp, selectedColor) : undefined
   const soldOut = colorOptions.some((option) => option.color === selectedColor && option.soldOut)
   return (
     <div>
-      <FieldLabel label={t('chooseColor')} value={soldOut ? `${colorName} · ${t('soldOut')}` : colorName} />
+      <FieldLabel label={t('chooseColor')} value={soldOut ? t('soldOut') : undefined} />
       <ColorSwatches />
     </div>
   )
@@ -228,18 +189,24 @@ export function Charms() {
   )
 }
 
+/** Why the product cannot be bought yet: sold out, or an option still has to be picked. */
+export function useBlockedLabel(): string {
+  const t = useTranslations('products.configurator')
+  const { state: { configurator: { collar, isSoldOut } }, meta: { hasSizes } } = useCollarConfiguratorContext()
+  if (isSoldOut) return t('soldOut')
+  // Leashes come in one size, so only the colour is missing.
+  return collar && !hasSizes ? t('chooseColor') : t('selectOptionsToBuy')
+}
+
 /** Add-to-cart — label reflects any charms already picked so the payoff of customizing is visible at purchase. */
 export function AddToCart() {
   const t = useTranslations('products.configurator')
-  const { state: { configurator: { collar, selectedCollarCharmCount, canAddToCart, isSoldOut }, added }, actions: { addToCart: handleAddToCart }, meta: { price, hasSizes } } = useCollarConfiguratorContext()
-  // Leashes come in one size, so only the colour is missing.
-  const missingOptionsLabel = collar && !hasSizes ? t('chooseColor') : t('selectOptionsToBuy')
+  const { state: { configurator: { selectedCollarCharmCount, canAddToCart }, added }, actions: { addToCart: handleAddToCart }, meta: { price } } = useCollarConfiguratorContext()
+  const blockedLabel = useBlockedLabel()
   return (
     <PrimaryButton variant='sage' size='lg' fullWidth className='h-14 text-base font-semibold' onClick={handleAddToCart} disabled={!canAddToCart}>
-      {isSoldOut
-        ? t('soldOut')
-        : !canAddToCart
-        ? missingOptionsLabel
+      {!canAddToCart
+        ? blockedLabel
         : added
         ? t('addedToCart')
         : selectedCollarCharmCount

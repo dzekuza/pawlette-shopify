@@ -9,6 +9,16 @@ Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`. Record *why*, not just
 *what*; the diff already covers *what*.
 
+## 2026-12-26 — Phone layout for product pages, colour cards
+
+- Product pages on phones follow the Caseon reference: centred title and price first, a gallery where the next picture peeks in, then pickers, short facts, payment and delivery, a returns banner and a fixed buy bar. The desktop buy panel is unchanged.
+- Desktop gallery: rows of one wide and one narrow tile that swap sides, as in the same reference, in place of a large first picture with a square grid. Charm photos open full size on click, like collar photos.
+- All colour pickers (collar, leash, charms, landing buy card) show the colour name above a product photo, in place of the 3D swatches, so buyers can read the colour and see the real product. The cards share the beige background of the size row. The landing buy box is cream instead of white, like the product pages. On branch `feat/product-page-mobile`, not live.
+
+## 2026-12-26 — Charm tiles in the real colours
+
+- The letter and shape pictures in every charm picker are drawn from the 3D models in the five stock colours (`public/charms/tiles/`, `src/lib/charmTiles.ts`), in place of the greyish Shopify variant photos. Those stay as a fallback and still show in the cart and checkout. On branch `feat/product-page-mobile`, not live.
+
 ## 2026-12-26 — New collar in the 3D viewer and on scroll
 
 - The 3D viewer, the five colour buttons, AR and the landing collar show the real collar (metal pin buckle, snaps, coated ring) in the five stock colours. The old model had a different buckle, and the default tone mapping bleached the pastels. `public/models/collar.glb` is removed. Charms are now their real 29.6 mm next to the 20 mm strap.

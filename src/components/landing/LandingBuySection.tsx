@@ -17,7 +17,7 @@ export function LandingBuySection() {
   return (
     <section className="bg-surface-2 px-4 py-16 md:px-6 md:py-24" id="customize">
       <div className="relative mx-auto max-w-[1152px]">
-        <div className="grid grid-cols-1 gap-8 rounded-[32px] bg-white p-6 ring-1 ring-bark/[0.06] md:p-10 lg:grid-cols-12 lg:items-stretch lg:gap-12">
+        <div className="grid grid-cols-1 gap-8 rounded-[32px] bg-cream p-6 ring-1 ring-bark/[0.06] md:p-10 lg:grid-cols-12 lg:items-stretch lg:gap-12">
 
           {/* Left Column: Live 3D Preview */}
           <div className="lg:col-span-7 flex flex-col gap-4">
@@ -25,7 +25,6 @@ export function LandingBuySection() {
               <Collar3DGalleryTile
                 collar={collar}
                 selectedCharms={selectedCollarCharms}
-                variant="slide"
                 background="transparent"
               />
             </div>

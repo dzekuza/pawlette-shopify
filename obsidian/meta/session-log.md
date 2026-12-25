@@ -19,6 +19,21 @@ Entry format:
 - **Next:** the first thing to do next session
 ```
 
+## 2026-12-26 — staggered desktop gallery
+- **Changed:** new `MosaicGallery`; `CollarPhotoGrid` and `CharmPhotoGrid` use it; the 3D tiles always fill their parent (no more `variant`), `Collar3DGalleryTile` takes `fitMargin`; charm photos now open the lightbox.
+- **Status:** build and types pass; checked in Chromium at 1280, 1024, 768 and 375px. Not checked in Safari. On branch `feat/product-page-mobile`, not live.
+- **Next:** Rysard's opinion, mainly on the smaller 3D collar.
+
+## 2026-12-26 — phone layout for product pages, colour cards
+- **Changed:** new `PeekGallery`, `ProductIntro`, `ProductHighlights`, `PurchaseAssurance`, `MobileBuyBar`, `StickyAddToCart`, `ColorOptionCard`, `useScrolledPast`; both buy panels, both galleries, `ConfiguratorSections`, `CharmColorPicker`, `CharmSizePicker`, messages. `useSwipeGallery` removed (unused).
+- **Status:** types and build pass; ESLint has 2 older errors (`CharmDecoratorPanel`, `Collar3DModal`). Checked in Chromium at 375px and 1280px. Not checked in Safari or on a real phone. On branch `feat/product-page-mobile`, not live.
+- **Next:** Rysard's opinion. `CollarSwatchPreviews` is no longer used; delete it if the photo cards stay. The dev server on port 3011 kept serving old CSS (title at the bottom of the desktop panel); the production build is right.
+
+## 2026-12-26 — charm tiles in the real colours
+- **Changed:** new `charm_tiles.py` (gitignored), `public/charms/tiles/` (150 files, about 0.6 MB), `src/lib/charmTiles.ts`; `getCharms` in `src/lib/shopify.ts` uses the tile first; `CharmColorPicker` no longer enlarges the picture.
+- **Status:** build, types and lint pass; checked in Chromium on the collar and charm pages, desktop and phone width. On branch `feat/product-page-mobile`, not live.
+- **Next:** Rysard's opinion. The round colour dots next to the tiles are still the pale site colours; the cart shows the old Shopify photos; the star in `charms.glb` has torn faces inside its hole (the tile uses a clean one).
+
 ## 2026-12-26 — new 3D collar in the viewer and on scroll
 - **Changed:** new `web_collar.py` (gitignored) makes `collar-buckle.glb`, `collar-strap-flat.glb` and `src/lib/collar-opening.json`; `Collar3D*`, `CollarSwatchPreviews`, `ProductValueShowcase`; new `ScrollCollar`, `ScrollCollarScene`, `OpeningCollarModel`, `Collar3DLights`, `lib/collarOpening.ts`, `lib/charmBend.ts`, `lib/collar3dLighting.ts`.
 - **Status:** types pass; the full build passes in the main folder and on Vercel (a local build in the worktree stops at page data, it has no shop settings). Checked in Chromium on desktop, at phone width and with reduced motion. Not checked in Safari, on a real phone, or in AR on an iPhone.

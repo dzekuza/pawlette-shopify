@@ -10,6 +10,19 @@ consequences. Use [[templates/adr-note]] for new entries. Newest first.
 
 ---
 
+## ADR-0009 — Colour pickers use named photo cards
+
+- **Status:** Accepted, replaces ADR-0006
+- **Date:** 2026-12-26
+
+**Context.** Shopify now has one photo per collar and leash colour, which was missing when ADR-0006 chose live 3D swatches. Rysard asked for cards with the name above a photo.
+
+**Decision.** `ColorOptionCard` draws every colour option; collars and leashes use the variant photo, charms a shape tile.
+
+**Consequences.** No WebGL canvas in the pickers. A new colour needs its own variant photo, otherwise a plain dot shows. `CollarSwatchPreviews` is unused.
+
+---
+
 ## ADR-0008 — The opening collar is bent in the browser from curves made in Blender
 
 - **Status:** Accepted
@@ -33,7 +46,7 @@ consequences. Use [[templates/adr-note]] for new entries. Newest first.
 
 ## ADR-0006 — Colour swatch previews share one WebGL canvas
 
-- **Status:** Accepted
+- **Status:** Superseded by ADR-0009
 - **Date:** 2026-11-01
 
 **Context.** The PDP colour swatches showed the Shopify variant image, which is the same stacked-collars photo for every colour. The user wanted live 3D collars in the swatches, not pre-rendered images.

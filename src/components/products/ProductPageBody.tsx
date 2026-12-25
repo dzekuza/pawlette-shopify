@@ -34,16 +34,17 @@ interface ProductHeroProps {
 
 /**
  * Product hero. The phone and desktop layouts come from the same HTML and switch in CSS, so the
- * server already sends phones their own layout. The panel (and its h1) is rendered once.
+ * server already sends phones their own layout. The panel (and its h1) is rendered once: on phones its box
+ * dissolves (`contents`), so the name (order-1) sits above the gallery (order-2) and the pickers (order-3) below it.
  */
 function ProductHero({ mobileGallery, desktopGallery, panel, panelClassName }: ProductHeroProps) {
   return (
     <div className="mx-auto w-full max-w-[1200px] md:px-6 md:pb-12">
       <ProductBreadcrumb className="hidden md:flex" />
-      <div className="md:grid md:min-h-[80vh] md:grid-cols-[1fr_440px] md:gap-8">
+      <div className="flex flex-col pb-16 md:grid md:pb-0 md:min-h-[80vh] md:grid-cols-[1fr_440px] md:gap-8">
         {mobileGallery}
         {desktopGallery}
-        <div className={cn('px-5 pt-6 md:min-w-0 md:self-start md:pt-0', panelClassName)}>
+        <div className={cn('contents md:min-w-0 md:self-start', panelClassName)}>
           {panel}
         </div>
       </div>
@@ -54,9 +55,9 @@ function ProductHero({ mobileGallery, desktopGallery, panel, panelClassName }: P
 /** Charm pages show the picked charm's name in the value showcase, so the shell reads it from the charm context. */
 function CharmProductShell({ children }: { children: ReactNode }) {
   const { state: { configurator } } = useProductPage()
-  const { state: { displayName } } = useCharmProduct()
+  const { state: { displayName, gallery } } = useCharmProduct()
   return (
-    <ProductPageShell name={displayName}>
+    <ProductPageShell name={displayName} lightboxImages={gallery.mosaicImages}>
       {children}
       {/* CharmBuilderPanel → CharmDecoratorPanel exposes a "Reikia daugiau pakabukų?" button wired to
           the shared configurator — for the collar/leash flow this modal is mounted by <CollarConfigurator.Root />. */}
@@ -88,7 +89,7 @@ export function ProductPageBody({ desktopCollarGallery, desktopCharmGallery, pan
           mobileGallery={<CollarMobileGallery />}
           desktopGallery={desktopCollarGallery}
           panel={<CollarBuyPanel />}
-          panelClassName={cn('pb-[104px] md:px-2', panelClassName)}
+          panelClassName={cn('md:block md:px-2 md:pb-[104px]', panelClassName)}
         />
       </ProductPageShell>
     )
@@ -101,7 +102,7 @@ export function ProductPageBody({ desktopCollarGallery, desktopCharmGallery, pan
           mobileGallery={<CharmMobileGallery />}
           desktopGallery={desktopCharmGallery}
           panel={<CharmBuilderPanel />}
-          panelClassName={cn('flex flex-col gap-6 pb-20 md:px-0', panelClassName)}
+          panelClassName={cn('md:flex md:flex-col md:gap-6 md:px-0 md:pb-20', panelClassName)}
         />
       </CharmProductShell>
     </CharmProductProvider>

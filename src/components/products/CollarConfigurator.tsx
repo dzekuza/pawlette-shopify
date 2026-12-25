@@ -10,6 +10,7 @@ import { InfoAccordion, ReviewCarousel, Trust, TrustStrip } from '@/components/p
 import { ExtraCharmsModal } from '@/components/products/configurator/ExtraCharmsModal'
 import { FitGuideModal } from '@/components/products/configurator/FitGuideModal'
 import { PersonaliseModal } from '@/components/products/configurator/PersonaliseModal'
+import { cn } from '@/lib/utils'
 
 interface RootProps {
   /** Return value of useCollarConfigurator() — the single source of truth for all state/handlers. */
@@ -18,6 +19,8 @@ interface RootProps {
   name: string
   /** Display price — caller computes its own fallback (e.g. collar?.price ?? product.price). */
   price: string
+  /** Extra classes for the column that holds the parts. */
+  className?: string
   children: ReactNode
 }
 
@@ -56,10 +59,10 @@ function Preview3DModal() {
  * trust pills, reviews and info accordion below the CTA. Rendered by CollarBuyPanel (product detail
  * page) and LandingBuySection (homepage buy card).
  */
-function Root({ configurator, name, price, children }: RootProps) {
+function Root({ configurator, name, price, className, children }: RootProps) {
   return (
     <CollarConfiguratorProvider configurator={configurator} name={name} price={price}>
-      <div className='flex flex-col gap-6'>
+      <div className={cn('flex flex-col gap-6', className)}>
         {children}
         <FitGuideModal />
       </div>
