@@ -36,6 +36,12 @@ const COLOR_LABEL_KEYS: Record<string, string> = {
   purple: 'purple',
   'ligh blue': 'lightBlue',
   'light blue': 'lightBlue',
+  // Shopify stores collar and leash colours in Lithuanian; without these the English pages show them untranslated.
+  'mėlyna': 'blue',
+  'tamsiai mėlyna': 'darkBlue',
+  'rožinė': 'pink',
+  'geltona': 'yellow',
+  'violetinė': 'purple',
 }
 
 export function translateColorLabel (t: PdpTranslator, value: string) {

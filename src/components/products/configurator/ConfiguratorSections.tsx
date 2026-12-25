@@ -231,13 +231,15 @@ export function Charms() {
 /** Add-to-cart — label reflects any charms already picked so the payoff of customizing is visible at purchase. */
 export function AddToCart() {
   const t = useTranslations('products.configurator')
-  const { state: { configurator: { selectedCollarCharmCount, canAddToCart, isSoldOut }, added }, actions: { addToCart: handleAddToCart }, meta: { price } } = useCollarConfiguratorContext()
+  const { state: { configurator: { collar, selectedCollarCharmCount, canAddToCart, isSoldOut }, added }, actions: { addToCart: handleAddToCart }, meta: { price, hasSizes } } = useCollarConfiguratorContext()
+  // Leashes come in one size, so only the colour is missing.
+  const missingOptionsLabel = collar && !hasSizes ? t('chooseColor') : t('selectOptionsToBuy')
   return (
     <PrimaryButton variant='sage' size='lg' fullWidth className='h-14 text-base font-semibold' onClick={handleAddToCart} disabled={!canAddToCart}>
       {isSoldOut
         ? t('soldOut')
         : !canAddToCart
-        ? t('selectOptionsToBuy')
+        ? missingOptionsLabel
         : added
         ? t('addedToCart')
         : selectedCollarCharmCount

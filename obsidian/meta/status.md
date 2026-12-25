@@ -14,7 +14,7 @@ updated: 2026-12-25
 
 ## Current focus
 
-Branch `fix/leash-colour-buttons`, open as a pull request (Rysard decides on the merge): leash colour buttons show colour dots instead of 3D collars. DM Sans and Caveat are stored in the project, so builds no longer download them from Google (PR 13, live 2026-12-25). The product facts Rysard confirmed (slip-on charms, two charm sizes, 20 mm strap, stainless steel buckle, no gift wrapping, no smell or fading promises) and the name field fix for Lithuanian letters are live (PR 12, 2026-12-25). See [[changelog]].
+Branch `fix/colour-names-and-leash-button`, open as a pull request (Rysard decides on the merge): English colour names on `/en` product pages, and the leash button asks only for a colour. Leash colour buttons show colour dots instead of 3D collars (PR 14, live 2026-12-25). DM Sans and Caveat are stored in the project, so builds no longer download them from Google (PR 13, live 2026-12-25). The product facts Rysard confirmed (slip-on charms, two charm sizes, 20 mm strap, stainless steel buckle, no gift wrapping, no smell or fading promises) and the name field fix for Lithuanian letters are live (PR 12, 2026-12-25). See [[changelog]].
 
 ## Done recently
 
@@ -32,8 +32,7 @@ Branch `fix/leash-colour-buttons`, open as a pull request (Rysard decides on the
 - `/guide/silicone-vs-nylon-dog-collars`: Rysard requested indexing in Search Console on 2026-12-25; Google knows the page but had not crawled it yet. Check again in one to two weeks
 - The charm page HTML is about 590 KB because it carries every charm variant's full data; sending only the fields the picker uses would shrink it
 - Product pages are 62px too wide at exactly 768px (two-column grid with a fixed 440px panel)
-- Shopify: all five leash colours use the same blue photo, and the leash product title is "PawCharms pavadėlis" (should be "PawsCharm"), visible only in the cart
-- English product pages show colour names in Lithuanian ("Tamsiai mėlyna"), and the leash buy button asks for a colour and size although leashes have no size
+- Shopify: all five leash colours use the same blue photo, and the leash product title is "PawCharms pavadėlis" (should be "PawsCharm pavadėlis"), visible only in the cart
 - Whole-storefront polish pass (PDP, cart, checkout) not started
 
 ## Blockers & open questions

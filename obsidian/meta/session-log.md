@@ -19,6 +19,16 @@ Entry format:
 - **Next:** the first thing to do next session
 ```
 
+## 2026-12-25 (late night) — English colour names and leash button text
+- **Changed:** `pdpConstants.ts`, `ConfiguratorSections.tsx` (see [[changelog]]).
+- **Status:** build and lint pass; leash and collar pages checked in both languages on a local build. Not merged.
+- **Next:** merge, then check the live pages.
+
+## 2026-12-25 (late night) — PR 14 merged
+- **Changed:** nothing new in code; PR 14 (leash colour buttons) merged to main and deployed.
+- **Status:** live; see [[status]].
+- **Next:** English colour names on `/en` product pages and the "colour and size" text on the leash button.
+
 ## 2026-12-25 (late night) — Leash colour buttons
 - **Changed:** `ConfiguratorSections.tsx`, `useCollarConfigurator.ts` (see [[changelog]]).
 - **Status:** build and lint pass; leash and collar pages checked in a local browser. Not merged.
