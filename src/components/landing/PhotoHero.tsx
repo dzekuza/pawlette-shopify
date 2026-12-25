@@ -1,9 +1,10 @@
 'use client'
 
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { trackGaEvent } from '@/components/shared/GoogleAnalytics'
 import { PrimaryButton } from '@/components/shared/PrimaryButton'
 import { BodyCopy, DisplayHeading } from '@/components/storefront/Typography'
+import { localizeHref } from '@/lib/locale-path'
 
 /**
  * Card hero: an inset rounded 16:9 photo with the headline over its left (lg+) or below it (phones and tablets).
@@ -11,6 +12,7 @@ import { BodyCopy, DisplayHeading } from '@/components/storefront/Typography'
  */
 export function PhotoHero ({ startingPrice }: { startingPrice?: string }) {
   const t = useTranslations('landing.hero')
+  const locale = useLocale() === 'en' ? 'en' : 'lt'
   const alt = t('imageAlt')
 
   // The sticky nav above is 92px tall on phones and 94px from md up (measured); the negative margins must match it
@@ -48,14 +50,21 @@ export function PhotoHero ({ startingPrice }: { startingPrice?: string }) {
           ) : null}
           <div className='flex flex-wrap items-center gap-3'>
             <PrimaryButton
-              href='#customize'
+              href={localizeHref('/products/pawcharms-antkaklis', locale)}
               variant='sage'
               size='lg'
               onClick={() => trackGaEvent('cta_click', { cta_id: 'hero_buy_now', cta_location: 'hero' })}
             >
               {t('buyNow')}
             </PrimaryButton>
-            <PrimaryButton href='/products/pawcharms-pakabuciai' variant='ghost' size='lg'>{t('secondaryCta')}</PrimaryButton>
+            <PrimaryButton
+              href={localizeHref('/products/pawcharms-pavadelis', locale)}
+              variant='ghost'
+              size='lg'
+              onClick={() => trackGaEvent('cta_click', { cta_id: 'hero_choose_leash', cta_location: 'hero' })}
+            >
+              {t('secondaryCta')}
+            </PrimaryButton>
           </div>
         </div>
       </div>

@@ -9,6 +9,10 @@ Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`. Record *why*, not just
 *what*; the diff already covers *what*.
 
+## 2026-12-26 — Hero buttons lead to the product pages
+
+- "Pirkti dabar" in the landing hero opens the collar page instead of scrolling to the builder, and "Žiūrėti pakabukus" is replaced by "Rinktis pavadėlį", which opens the leash page. On branch `feat/product-page-mobile`, not live.
+
 ## 2026-12-26 — Working mute button on the floating video
 
 - The speaker icon in `StickyVideoWidget` was only a picture. It is now a button that turns the sound off and on. On branch `feat/product-page-mobile`, not live.
