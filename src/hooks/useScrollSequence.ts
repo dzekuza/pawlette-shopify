@@ -8,7 +8,7 @@ interface ScrollSequenceOptions {
   /** Tall section whose scroll distance plays the sequence; its content should be sticky. */
   sectionRef: RefObject<HTMLElement | null>
   canvasRef: RefObject<HTMLCanvasElement | null>
-  /** Folder in `public/` with `desktop/00.webp…` and `mobile/00.webp…`. */
+  /** Folder in `public/` with `desktop/00.avif…` and `mobile/00.avif…`. */
   path: string
   count: number
 }
@@ -66,7 +66,7 @@ export function useScrollSequence({ sectionRef, canvasRef, path, count }: Scroll
         const i = queue.shift()
         if (i === undefined || cancelled) return
         const image = new Image()
-        image.src = `${path}/${folder}/${String(i).padStart(2, '0')}.webp`
+        image.src = `${path}/${folder}/${String(i).padStart(2, '0')}.avif`
         // A frame that fails to load is skipped; its neighbour is drawn instead.
         const ready = await image.decode().then(() => true, () => false)
         if (cancelled) return

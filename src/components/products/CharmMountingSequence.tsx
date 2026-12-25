@@ -8,12 +8,13 @@ import { useScrollSequence } from '@/hooks/useScrollSequence'
 
 const SEQUENCE_PATH = '/sequences/charm-mounting'
 const FRAME_COUNT = 72
-const FIRST_FRAME = `${SEQUENCE_PATH}/desktop/00.webp`
-const LAST_FRAME = `${SEQUENCE_PATH}/desktop/${FRAME_COUNT - 1}.webp`
+const FIRST_FRAME = `${SEQUENCE_PATH}/desktop/00.avif`
+const LAST_FRAME = `${SEQUENCE_PATH}/desktop/${FRAME_COUNT - 1}.avif`
 
 /**
  * The charms slide onto the strap as the visitor scrolls. The pictures are rendered on the page's
- * cream, so the section must stay `bg-cream`. Reduced motion gets the finished collar as a still.
+ * cream, so the section must stay `bg-cream`. The stills are `unoptimized` because recompressing them
+ * shifts that cream and puts blocks in the soft shadows. Reduced motion gets the finished collar as a still.
  */
 export function CharmMountingSequence() {
   const t = useTranslations('products.pdp.charmMounting')
@@ -32,8 +33,8 @@ export function CharmMountingSequence() {
         </div>
         {/* Shifted down on wide screens so the moving charms never touch the heading */}
         <div className="relative aspect-video w-full shrink-0 motion-safe:md:translate-y-[10%]">
-          <Image src={FIRST_FRAME} alt={t('alt')} fill sizes="100vw" className="object-cover motion-reduce:hidden" />
-          <Image src={LAST_FRAME} alt={t('alt')} fill sizes="100vw" className="object-cover motion-safe:hidden" />
+          <Image src={FIRST_FRAME} alt={t('alt')} fill unoptimized className="object-cover motion-reduce:hidden" />
+          <Image src={LAST_FRAME} alt={t('alt')} fill unoptimized className="object-cover motion-safe:hidden" />
           <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 h-full w-full motion-reduce:hidden" />
         </div>
       </div>
