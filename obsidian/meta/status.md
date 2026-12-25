@@ -32,7 +32,8 @@ Branch `fix/colour-names-and-leash-button`, open as a pull request (Rysard decid
 - `/guide/silicone-vs-nylon-dog-collars`: Rysard requested indexing in Search Console on 2026-12-25; Google knows the page but had not crawled it yet. Check again in one to two weeks
 - The charm page HTML is about 590 KB because it carries every charm variant's full data; sending only the fields the picker uses would shrink it
 - Product pages are 62px too wide at exactly 768px (two-column grid with a fixed 440px panel)
-- Shopify: all five leash colours use the same blue photo, and the leash product title is "PawCharms pavadėlis" (should be "PawsCharm pavadėlis"), visible only in the cart
+- Shopify: all five leash colours use the same blue photo (the "PawCharms" title is corrected, seen in the cart 2026-12-25)
+- English cart: the drawer shows product and colour names in Lithuanian, and "View full cart" opens the Lithuanian `/cart` (`/en/cart` is a 404)
 - Whole-storefront polish pass (PDP, cart, checkout) not started
 
 ## Blockers & open questions
