@@ -39,6 +39,11 @@ Entry format:
 - **Status:** build, types and lint pass; checked in Chromium on the collar and charm pages, desktop and phone width. On branch `feat/product-page-mobile`, not live.
 - **Next:** Rysard's opinion. The round colour dots next to the tiles are still the pale site colours; the cart shows the old Shopify photos; the star in `charms.glb` has torn faces inside its hole (the tile uses a clean one).
 
+## 2026-12-26 — exact Blender collar in ten landing dog photos
+- **Changed:** `HowItWorks.tsx` and `GalleryMosaic.tsx`, `howItWorks` alts in `lt.json`/`en.json`, ten pictures in `public/gallery/`. In the gitignored model folder: `worn_collar.py`, `worn_blend.py`, `worn_setup.json`, `export_dogs.cjs`, smoother S and T in `sheet_letters.py`, strap width fixed in `dog_refs.py`.
+- **Status:** checked in Chromium on desktop and at 375px, not in Safari. On branch `feat/exact-collar-dog-photos`, pull request open, not live.
+- **Next:** Rysard reviews the pull request.
+
 ## 2026-12-26 — new 3D collar in the viewer and on scroll
 - **Changed:** new `web_collar.py` (gitignored) makes `collar-buckle.glb`, `collar-strap-flat.glb` and `src/lib/collar-opening.json`; `Collar3D*`, `CollarSwatchPreviews`, `ProductValueShowcase`; new `ScrollCollar`, `ScrollCollarScene`, `OpeningCollarModel`, `Collar3DLights`, `lib/collarOpening.ts`, `lib/charmBend.ts`, `lib/collar3dLighting.ts`.
 - **Status:** types pass; the full build passes in the main folder and on Vercel (a local build in the worktree stops at page data, it has no shop settings). Checked in Chromium on desktop, at phone width and with reduced motion. Not checked in Safari, on a real phone, or in AR on an iPhone.

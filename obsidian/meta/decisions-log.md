@@ -10,6 +10,19 @@ consequences. Use [[templates/adr-note]] for new entries. Newest first.
 
 ---
 
+## ADR-0010 — The collar in photos comes from Blender, not from the image generator
+
+- **Status:** Accepted
+- **Date:** 2026-12-26
+
+**Context.** Rysard rejected generated dog photos because the charm size and mounting did not match the Blender model. No prompt or reference made them exact.
+
+**Decision.** The image generator makes only the dog, the people and the place. The collar is rendered in Blender at the dog's angle and placed on top.
+
+**Consequences.** Each photo needs a copy without a collar and an entry in `worn_setup.json`. Steps in [[product-images]].
+
+---
+
 ## ADR-0009 — Colour pickers use named photo cards
 
 - **Status:** Accepted, replaces ADR-0006
