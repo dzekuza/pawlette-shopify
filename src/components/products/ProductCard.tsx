@@ -39,9 +39,11 @@ interface ProductCardProps {
   listName?: string
   /** Position of the card within that list. */
   index?: number
+  /** Rendered width of the picture, for lists narrower than the default one-to-three-column grid. */
+  imageSizes?: string
 }
 
-export function ProductCard ({ product, href: hrefProp, listName, index = 0 }: ProductCardProps) {
+export function ProductCard ({ product, href: hrefProp, listName, index = 0, imageSizes = '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px' }: ProductCardProps) {
   const pathname = usePathname()
   const locale = pathname?.split('/').filter(Boolean)[0] === 'en' ? 'en' : 'lt'
   const t = PRODUCT_CARD_STRINGS[locale]
@@ -53,11 +55,11 @@ export function ProductCard ({ product, href: hrefProp, listName, index = 0 }: P
   // the bare (Lithuanian) product path.
   const href = localizeHref(hrefProp ?? `/products/${product.slug}`, locale)
   const background = isDetail ? product.tintColor : product.bg
-  // The charm card stands for both sizes, so its name leaves the size out.
-  const title = stripCharmSize(product.name)
   const price = product.price
   const originalPrice = product.originalPrice
   const productType = isDetail ? product.productType : 'collar'
+  // The charm card stands for both sizes, so its name leaves the size out.
+  const title = productType === 'charm' ? stripCharmSize(product.name) : product.name
   const soldOut = isDetail && !product.availableForSale
   // Free charms come with collars only, never with a leash or a charm.
   const charmsIncluded = productType === 'collar' ? t.charmsIncluded.replace('{count}', String(FREE_CHARMS)) : null
@@ -74,7 +76,7 @@ export function ProductCard ({ product, href: hrefProp, listName, index = 0 }: P
           background={background}
           image={product.image}
           images={isDetail ? product.images : undefined}
-          sizes='(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px'
+          sizes={imageSizes}
           className='rounded-[12px]'
         >
           {soldOut && (

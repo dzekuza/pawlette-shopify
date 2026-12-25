@@ -39,13 +39,13 @@ export function ProductGrid({ products = [] }: { products?: ProductDetail[] }) {
             <div className="hide-scrollbar -mx-4 flex scroll-px-4 snap-x snap-mandatory gap-3 overflow-x-auto px-4 md:hidden">
               {filteredProducts.map((p, i) => (
                 <div key={p.id} className="shrink-0 basis-[calc((100%-12px)/1.4)] snap-start">
-                  <ProductCard product={p} listName='landing_featured' index={i} />
+                  <ProductCard product={p} listName='landing_featured' index={i} imageSizes='65vw' />
                 </div>
               ))}
             </div>
             <div className="hidden grid-cols-3 gap-5 md:grid">
               {filteredProducts.map((p, i) => (
-                <ProductCard key={p.id} product={p} listName='landing_featured' index={i} />
+                <ProductCard key={p.id} product={p} listName='landing_featured' index={i} imageSizes='(max-width: 1200px) 33vw, 400px' />
               ))}
             </div>
           </>
