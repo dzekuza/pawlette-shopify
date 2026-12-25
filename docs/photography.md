@@ -1,5 +1,7 @@
 # Product Photography Prompts
 
+> **For new product pictures use `obsidian/workflows/product-images.md`.** It has the current product, real colours and tested prompts. The "Hero Flat Lay" prompt below describes an outdated collar (TPU strap, plastic clip, D-ring, sage green). The real one has a BioThane strap, a steel prong buckle and five colours without green.
+
 ## AI Image Generation — Hero Flat Lay
 
 Use this prompt to generate reference product photography for the hero shot: five collars in a diagonal staircase fan layout.

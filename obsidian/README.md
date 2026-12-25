@@ -44,6 +44,7 @@ and AI agents (Claude Code, Cursor).
 ### 04 — Workflows
 - [[new-feature]] — playbook for implementing a feature
 - [[new-page]] — playbook for implementing a page/section
+- [[product-images]] — exact product description, real colours, 3D models, reusable pictures and image prompts
 - [[ai-agent-guide]] — rules of engagement for AI agents working in this repo
 
 ### Templates

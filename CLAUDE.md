@@ -9,7 +9,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `docs/suppliers.md` — BioThane webbing, silicone charms, hardware, packaging, COGS breakdown
 - `docs/3d-printing.md` — Custom charm printing: materials, local LT suppliers, EU services, workflow
 - `docs/competitors.md` — Competitive landscape: Distinguish Me, Springland Pets, market gap analysis
-- `docs/photography.md` — AI image generation prompts for product photography, including charm mounting detail
+- `obsidian/workflows/product-images.md` — **Read before making any product picture, video or 3D scene:** exact product description, real colours, Blender models, reusable pictures, prompts to copy
+- `docs/photography.md` — older campaign prompts (hero cover, timeline cards); its first prompt describes an outdated collar
 
 @AGENTS.md
 

@@ -19,6 +19,16 @@ Entry format:
 - **Next:** the first thing to do next session
 ```
 
+## 2026-12-25 — scroll section and product image guide
+- **Changed:** `CharmMountingSequence`, `useScrollSequence`, LT/EN texts and `public/sequences/charm-mounting/` on branch `feat/charm-scroll-sequence`; new [[product-images]] guide, linked from `CLAUDE.md`, the vault and agent memory.
+- **Status:** build, types and lint pass; checked on six screen types in Chrome, not in Safari or on a real phone. Pull request opened, nothing live.
+- **Next:** Rysard reviews the pull request.
+
+## 2026-12-25 — 3D collar, charms and website pictures
+- **Changed:** new Blender files, GLBs and renders in `collar-customiser/blender/reference-model/` (gitignored); no app code.
+- **Status:** models and GLBs done. 11 web pictures (WebP) in `renders/website/`: ten made in Growly from the 3D drafts and checked, one straight from Blender. Rysard said the colours were wrong, so all 11 were recoloured to the supplier strap photos; two AI lifestyle tests (dog, hands) were added after that, then a 7 s loop video of the charms sliding onto the strap, made from the real 3D models (second version: strap kept straight and shorter, as Rysard asked) (navy `#1A3A55`, blue `#8DDBE3`, lilac `#B6A7D7`, pink `#EFCDC6`, yellow `#F4C93D`). The full Blender render was stopped because the Mac ran out of memory. Nothing uploaded to Shopify or added to the site. `collar-customiser/blender/recovered-session-2026-12-25.blend` is a safety copy of the Blender scene that was open before.
+- **Next:** Rysard picks which pictures go on the collar page.
+
 ## 2026-12-25 — product page sections redesign
 - **Changed:** collar, leash and charm product pages below the builder.
 - **Status:** build passes; PR 21 from `feat/product-page-story`; review fixes applied.
