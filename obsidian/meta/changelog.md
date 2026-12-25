@@ -9,6 +9,12 @@ Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`. Record *why*, not just
 *what*; the diff already covers *what*.
 
+## 2026-12-25 — Fonts stored in the project
+
+- DM Sans and Caveat load through `next/font/local` from `src/app/fonts/`, not `next/font/google`. Vercel builds failed when Google Fonts sent a bad response.
+- Same files Google serves, latin and latin-ext (Lithuanian letters); Caveat's Cyrillic parts are left out. Both fonts are under the Open Font License, texts included.
+- Each font is declared under its real name ('DM Sans', 'Caveat') because `globals.css` uses those names.
+
 ## 2026-12-25 — Ten product facts confirmed by Rysard
 
 - Charm sizes: Small (S) fits S collars, Large (M/L) fits M and L. "Fits every collar" is gone.

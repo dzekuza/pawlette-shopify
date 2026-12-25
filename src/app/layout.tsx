@@ -2,7 +2,6 @@ import { serializeJsonLd } from "@/lib/json-ld";
 import type { Metadata } from "next";
 import Script from "next/script";
 import { getLocale, getTranslations } from "next-intl/server";
-import { DM_Sans, Caveat } from 'next/font/google';
 import { MetaPixel } from "@/components/shared/MetaPixel";
 import { ShopifyAnalytics } from "@/components/shared/ShopifyAnalytics";
 import { GoogleAnalytics, GaPageViewTracker, GaClickTracker } from "@/components/shared/GoogleAnalytics";
@@ -10,21 +9,8 @@ import { CookieConsentBanner } from "@/components/shared/CookieConsentBanner";
 import { ScratchGiftWidget } from "@/components/shared/ScratchGiftWidget";
 import { CartDrawer } from "@/components/shared/CartDrawer";
 import { GA_ALLOWED_HOSTNAMES, GA_DEFAULT_CHECKOUT_DOMAIN } from "@/lib/ga-config";
+import "./fonts";
 import "./globals.css";
-
-const dmSans = DM_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  variable: '--font-dm-sans',
-  display: 'swap',
-});
-
-const caveat = Caveat({
-  subsets: ['latin'],
-  weight: ['400'],
-  variable: '--font-caveat',
-  display: 'swap',
-});
 
 export const metadata: Metadata = {
   title: {
@@ -134,7 +120,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const websiteSchema = buildWebsiteSchema(locale, t('description'));
 
   return (
-    <html lang={locale} className={`${dmSans.variable} ${caveat.variable}`} suppressHydrationWarning data-scroll-behavior="smooth">
+    <html lang={locale} suppressHydrationWarning data-scroll-behavior="smooth">
       <head>
         <link rel="preload" href="/LuckiestGuy-Regular.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <script
