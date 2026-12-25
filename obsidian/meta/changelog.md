@@ -9,6 +9,10 @@ Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`. Record *why*, not just
 *what*; the diff already covers *what*.
 
+## 2026-12-25 — Agent hooks and skills hardened
+
+- Security review: the vault hooks ran a temp file value as Python, and the Shopify skills sent usage data. Both fixed; reinstalling the skills brings the reporting back.
+
 ## 2026-12-25 — Header buttons get a background
 
 - Language, gift and cart buttons in `LandingNav` sit on a light `bg-bark/[0.05]` circle or pill, so they read as buttons.

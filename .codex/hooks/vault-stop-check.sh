@@ -13,9 +13,12 @@ if [ -z "$session_id" ] || [ -z "$transcript" ] || [ ! -f "$transcript" ]; then
   exit 0
 fi
 
+# Both values come from outside this script: keep them out of paths and code.
+session_id="${session_id//[^A-Za-z0-9_-]/}"
 marker="${TMPDIR:-/tmp}/claude-vault-stop-${session_id}"
 last_checked=0
 [ -f "$marker" ] && last_checked="$(cat "$marker" 2>/dev/null || echo 0)"
+[[ "$last_checked" =~ ^[0-9]+(\.[0-9]+)?$ ]] || last_checked=0
 
 last_edit="$(python3 - "$transcript" <<'PY'
 import json, sys, datetime
@@ -58,7 +61,7 @@ PY
 )"
 
 now="$(date +%s)"
-should_block="$(python3 -c "print('1' if float('$last_edit') > float('$last_checked') else '0')")"
+should_block="$(python3 -c 'import sys; print("1" if float(sys.argv[1]) > float(sys.argv[2]) else "0")' "$last_edit" "$last_checked")"
 echo "$now" > "$marker"
 
 if [ "$should_block" = "1" ]; then

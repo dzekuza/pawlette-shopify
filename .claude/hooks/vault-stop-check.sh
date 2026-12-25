@@ -20,9 +20,12 @@ if [ "$active" = "true" ] || [ -z "$session_id" ] || [ -z "$transcript" ] || [ !
   exit 0
 fi
 
+# Both values come from outside this script: keep them out of paths and code.
+session_id="${session_id//[^A-Za-z0-9_-]/}"
 marker="${TMPDIR:-/tmp}/claude-vault-stop-${session_id}"
 last_checked=0
 [ -f "$marker" ] && last_checked="$(cat "$marker" 2>/dev/null || echo 0)"
+[[ "$last_checked" =~ ^[0-9]+(\.[0-9]+)?$ ]] || last_checked=0
 
 # Prints "<last_code_edit_ts> <last_vault_edit_ts>" (epoch seconds, 0 if none).
 read -r last_code last_vault <<EOF
@@ -75,7 +78,7 @@ PY
 EOF
 
 now="$(date +%s)"
-should_block="$(python3 -c "print('1' if float('$last_code') > float('$last_checked') and float('$last_code') > float('$last_vault') else '0')")"
+should_block="$(python3 -c 'import sys; code, checked, vault = map(float, sys.argv[1:4]); print("1" if code > checked and code > vault else "0")' "$last_code" "$last_checked" "$last_vault")"
 echo "$now" > "$marker"
 
 if [ "$should_block" = "1" ]; then
