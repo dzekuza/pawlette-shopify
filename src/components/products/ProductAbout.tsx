@@ -59,7 +59,7 @@ export function ProductAbout({ productType }: { productType: ProductDetail['prod
               <dd className="m-0 flex flex-col items-start gap-3 md:col-span-5">
                 <span className="max-w-[46ch] font-sans text-base leading-relaxed text-bark-light">{t(`aboutCards.${fact}.description`)}</span>
                 {fact === 'pairing' && productType === 'collar' && (
-                  <Link href={localizeHref('/pavadeliai', locale)} className="group inline-flex min-h-11 items-center gap-2 font-sans text-sm font-semibold text-interactive-text no-underline">
+                  <Link href={localizeHref('/products/pawcharms-pavadelis', locale)} className="group inline-flex min-h-11 items-center gap-2 font-sans text-sm font-semibold text-interactive-text no-underline">
                     {tStory('leashLink')}
                     <ArrowRight aria-hidden="true" className="size-4 transition-[translate] group-hover:translate-x-1" />
                   </Link>

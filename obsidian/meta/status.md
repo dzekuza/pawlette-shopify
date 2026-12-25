@@ -23,7 +23,7 @@ Branch `fix/landing-ui-polish` (PR 18, merged 2026-12-25): header button backgro
 
 ## In progress
 
-- `feat/product-page-story`: redesigned product page sections, uncommitted, waits for Rysard to look
+- `feat/product-page-story`: redesigned product page sections, PR 21
 - `fix/m-collar-charm-size`: waits for the Shopify discount fix
 
 ## Next up

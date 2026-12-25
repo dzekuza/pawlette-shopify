@@ -21,8 +21,8 @@ Entry format:
 
 ## 2026-12-25 — product page sections redesign
 - **Changed:** collar, leash and charm product pages below the builder.
-- **Status:** build passes; uncommitted on `feat/product-page-story`, waiting for Rysard to look.
-- **Next:** adjust from feedback, then commit and open a pull request.
+- **Status:** build passes; PR 21 from `feat/product-page-story`; review fixes applied.
+- **Next:** Shopify large-charm discount, then PR 17.
 
 ## 2026-12-25 — charm page fixes merged
 - **Changed:** title spacing, charm-shaped colour picker and size-free charm title went to `main`.

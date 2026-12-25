@@ -25,7 +25,7 @@ export function useScrollReveal<T extends HTMLElement>() {
         const all = (name: string) => Array.from(root.querySelectorAll<HTMLElement>(`[data-${name}]`))
 
         all('reveal').forEach((el) => {
-          gsap.from(el, { y: 32, autoAlpha: 0, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%' } })
+          gsap.from(el, { y: 32, opacity: 0, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%' } })
         })
         all('parallax').forEach((el) => {
           gsap.fromTo(el, { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: el.parentElement, scrub: true } })
@@ -34,7 +34,7 @@ export function useScrollReveal<T extends HTMLElement>() {
           gsap.fromTo(el, { rotate: -10 }, { rotate: 10, ease: 'none', scrollTrigger: { trigger: root, scrub: true } })
         })
         all('light').forEach((el) => {
-          gsap.fromTo(el, { opacity: 0.3 }, { opacity: 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top 85%', end: 'top 55%', scrub: true } })
+          gsap.fromTo(el, { opacity: 0.6 }, { opacity: 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top 85%', end: 'top 55%', scrub: true } })
         })
       })
       revert = () => media.revert()

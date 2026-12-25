@@ -26,7 +26,7 @@ interface ProductPageShellProps {
 /** Closing call to action: back up to the builder at the top of the page. */
 function BackToBuilder({ label }: { label: string }) {
   return (
-    <PrimaryButton variant="dark" size="lg" onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })}>
+    <PrimaryButton variant="dark" size="lg" onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })}>
       {label}
     </PrimaryButton>
   )
@@ -58,7 +58,7 @@ export function ProductPageShell({ name, children }: ProductPageShellProps) {
       {/* The comparison is about collars with charms, so it has nothing to say on a leash page. */}
       {product.productType !== 'leash' && <ComparisonTable />}
       <PhotoSlider product={product} />
-      <FAQ productType={product.productType} cta={<BackToBuilder label={tPdp(`about.backToTop.${product.productType}`)} />} />
+      <FAQ productType={product.productType} footer={<BackToBuilder label={tPdp(`about.backToTop.${product.productType}`)} />} />
 
       <LandingFooter />
 

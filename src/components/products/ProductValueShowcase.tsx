@@ -24,7 +24,7 @@ export function ProductValueShowcase({ name, productType }: { name: string; prod
           <div className="relative mx-auto aspect-square w-full max-w-[340px] md:max-w-[440px]">
             <div aria-hidden="true" className="absolute inset-[8%] rounded-full bg-cream" />
             <div data-turn className="relative h-full w-full">
-              <Image src={SHOWCASE_IMAGE} alt={name} fill sizes="440px" className="object-contain p-4" />
+              <Image src={SHOWCASE_IMAGE} alt={name} fill sizes="(min-width: 768px) 440px, 340px" className="object-contain p-4" />
             </div>
           </div>
         </div>

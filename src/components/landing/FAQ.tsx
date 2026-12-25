@@ -24,11 +24,13 @@ export function FAQShopCta() {
 interface FAQProps {
   /** Optional slot rendered below the accordion (e.g. `<FAQShopCta />`). */
   cta?: ReactNode;
+  /** Optional slot rendered after the last question. */
+  footer?: ReactNode;
   /** Whose questions to show; the landing page uses the collar's. */
   productType?: FaqProductType;
 }
 
-export function FAQ({ cta, productType = 'collar' }: FAQProps = {}) {
+export function FAQ({ cta, footer, productType = 'collar' }: FAQProps = {}) {
   const t = useTranslations();
   const { heading, items } = PRODUCT_FAQ[productType];
 
@@ -49,7 +51,10 @@ export function FAQ({ cta, productType = 'collar' }: FAQProps = {}) {
           {cta}
         </div>
 
-        <Accordion items={faqs} />
+        <div className="flex flex-col gap-8">
+          <Accordion items={faqs} />
+          {footer && <div className="flex justify-center">{footer}</div>}
+        </div>
       </div>
     </section>
   );
