@@ -278,6 +278,7 @@ export function useCollarConfigurator (options: UseCollarConfiguratorOptions = {
 
   return {
     // data
+    isLeash,
     allCollars,
     charms,
     sizeMatchedCharms,
