@@ -21,7 +21,7 @@ Entry format:
 
 ## 2026-12-26 — new 3D collar in the viewer and on scroll
 - **Changed:** new `web_collar.py` (gitignored) makes `collar-buckle.glb`, `collar-strap-flat.glb` and `src/lib/collar-opening.json`; `Collar3D*`, `CollarSwatchPreviews`, `ProductValueShowcase`; new `ScrollCollar`, `ScrollCollarScene`, `OpeningCollarModel`, `Collar3DLights`, `lib/collarOpening.ts`, `lib/charmBend.ts`, `lib/collar3dLighting.ts`.
-- **Status:** build and types pass; checked in Chromium on desktop, at phone width and with reduced motion. Not checked in Safari, on a real phone, or in AR on an iPhone.
+- **Status:** types pass; the full build passes in the main folder and on Vercel (a local build in the worktree stops at page data, it has no shop settings). Checked in Chromium on desktop, at phone width and with reduced motion. Not checked in Safari, on a real phone, or in AR on an iPhone.
 - **Next:** Rysard reviews the pull request (branch `feat/new-3d-collar`). The small letter and shape tiles in the picker still have the old colours.
 
 ## 2026-12-25 — scroll section and product image guide

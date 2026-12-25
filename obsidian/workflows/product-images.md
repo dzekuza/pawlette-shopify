@@ -181,7 +181,7 @@ Blender is at `/Applications/Blender.app`.
 | `glb/collar_closed.glb`, `glb/collar_flat.glb`, `glb/charms.glb` | Models for the web, real size |
 | `charm_shapes.py` | The outline of each charm |
 | `build_collar.py`, `make_all.py` | Rebuild the first .blend and the GLBs |
-| `web_collar.py` | The collar on the website: writes `public/models/collar-buckle.glb` (viewer, colour buttons, AR), `collar-strap-flat.glb` and `src/lib/collar-opening.json` (the opening animation) |
+| `web_collar.py` | The collar on the website: writes `public/models/collar-buckle.glb` (viewer, colour buttons, AR), `public/models/collar-strap-flat.glb` and `src/lib/collar-opening.json` (the opening animation) |
 | `website_scenes.py` | Names, colours and cameras of the picture scenes |
 
 - Modelled charms: **A, H, K, M, N, W, paw, flower, heart**. Other letters and the star do not exist here. To add one, write its outline in `charm_shapes.py`, following the ones there.

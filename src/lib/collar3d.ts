@@ -180,6 +180,7 @@ const STOCK_COLOURS: Record<string, string> = {
   "#1A3A55": DEFAULT_STRAP_COLOUR,
   "#B8D8F4": "#8DDBE3", // blue
   "#D4B8F4": "#B6A7D7", // violet
+  "#C3A8D5": "#B6A7D7", // violet, as the shop data names it
   "#F4B5C0": "#EFCDC6", // pink
   "#F9E4A0": "#F4C93D", // yellow
 };
