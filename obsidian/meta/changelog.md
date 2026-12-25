@@ -9,6 +9,11 @@ Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`. Record *why*, not just
 *what*; the diff already covers *what*.
 
+## 2026-12-25 — English colour names and leash button text
+
+- `translateColorLabel` now knows the Lithuanian colour names Shopify stores, so `/en` product pages show "Dark blue" instead of "Tamsiai mėlyna".
+- Before a colour is picked, the buy button on products without sizes says "Pasirinkite spalvą" / "Choose a color" instead of asking for a size too.
+
 ## 2026-12-25 — Leash colour buttons show colours, not collars
 
 - The colour buttons drew the 3D collar preview on every product. `useCollarConfigurator` now returns `isLeash`, and `ColorSwatches` skips the 3D preview for leashes.
