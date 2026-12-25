@@ -9,6 +9,12 @@ Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`. Record *why*, not just
 *what*; the diff already covers *what*.
 
+## 2026-12-25 — Charms are slip-on, linen pouch removed
+
+- Rysard: charms are "užmaunami" (slip-on), not "prisegami" (snap-on). Changed across LT and EN copy, search descriptions, `llms.txt`, `pricing.md` and the chat prompt.
+- Removed the linen storage pouch from the collar's included items, LT and EN.
+- Leash and charm page text no longer says charms hold with a magnet.
+
 ## 2026-12-25 — Home page FAQ data matches the page
 
 - The home page FAQPage schema now uses `PRODUCT_FAQ.collar`, the same 8 questions the page shows. The 5 old questions were not on the page; `seo.faqSchema` messages are removed.

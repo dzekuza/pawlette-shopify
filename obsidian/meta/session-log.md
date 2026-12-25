@@ -19,10 +19,15 @@ Entry format:
 - **Next:** the first thing to do next session
 ```
 
+## 2026-12-25 (late night) — Slip-on charm wording, linen pouch removed
+- **Changed:** `messages/*.json`, `productTranslations.ts`, `seo.ts`, `catalog.ts`, `/faq`, guides, `llms.txt`, `pricing.md`, chat prompt (see [[changelog]]).
+- **Status:** build passes, changed files lint clean, 22 pages of the local production build have no old wording. On branch `fix/slip-on-charm-wording`, not merged.
+- **Next:** merge; Rysard decides on the "magnetic" wording and pastes the updated chat prompt into the widget.
+
 ## 2026-12-25 (late night) — Home page FAQ data and Lithuanian DEET note
 - **Changed:** `app/[locale]/page.tsx`, `seo.ts`, both product routes, `messages/*.json` (see [[changelog]]).
-- **Status:** build and lint pass; on 21 pages of the local production build all FAQ data is visible on the page. On branch `fix/home-faq-data`, not merged.
-- **Next:** merge, then submit `/`, `/en` and the Lithuanian leash page to IndexNow.
+- **Status:** merged as PR 11 and live. On 21 live pages all FAQ data is visible on the page; `/`, `/en` and the Lithuanian leash page submitted to IndexNow.
+- **Next:** see "Next up" in [[status]].
 
 ## 2026-12-25 (late night) — Own text for leash and charm pages
 - **Changed:** `lib/product-faq.ts` (new), `FAQ`, `ProductPageShell`, `ProductValueShowcase`, `About`, `seo.ts`, `messages/*.json` (see [[changelog]]).

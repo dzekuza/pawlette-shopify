@@ -84,7 +84,7 @@ export async function getLandingCollars(): Promise<LandingCollar[]> {
         collarColor: c.color,
         bg: c.bgTint,
         image: c.image,
-        desc: 'Vandeniui atsparus BioThane antkaklis su prisegamais pakabukais.',
+        desc: 'Vandeniui atsparus BioThane antkaklis su užmaunamais pakabukais.',
         charms: [
           { bg: '#A8D5A2', e: '🌿' },
           { bg: '#B8D8F4', e: '⭐' },

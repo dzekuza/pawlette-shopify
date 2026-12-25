@@ -27,7 +27,7 @@ export const CHECKLIST = [
 export const COMPARISON_HEADERS = ['Variantas', 'Kaip pateikiamas vardas', 'Vanduo ir purvas', 'Priežiūra'] as const
 
 export const COMPARISON_ROWS = [
-  ['BioThane antkaklis su raidžių pakabukais (PawsCharm)', 'Sudėliojamas iš prisegamų raidžių, telpa iki 6', 'Nesugeria vandens, nuplaunamas', 'Pakanka nuplauti'],
+  ['BioThane antkaklis su raidžių pakabukais (PawsCharm)', 'Sudėliojamas iš užmaunamų raidžių, telpa iki 6', 'Nesugeria vandens, nuplaunamas', 'Pakanka nuplauti'],
   ['Nailoninis antkaklis su siuvinėtu vardu', 'Išsiuvinėtas ant audinio', 'Sugeria vandenį ir kvapus', 'Reikia skalbti; siuvinėjimas gali išblukti'],
   ['Odinis antkaklis su metaline plokštele', 'Metalinė plokštelė ar graviruota oda', 'Nemėgsta vandens', 'Reikia odos priežiūros'],
   ['Metalinis pakabukas ant bet kurio antkaklio', 'Atskiras pakabukas su vardu', 'Priklauso nuo antkaklio', 'Gali skambėti ir nukristi'],

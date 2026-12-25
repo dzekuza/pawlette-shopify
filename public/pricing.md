@@ -24,7 +24,7 @@ Two carabiner clips and a padded handle.
 
 ## Charms — €3.99 each
 
-Magnetic silicone charms that snap onto the collar without tools.
+Magnetic silicone charms that slip onto the collar without tools.
 
 - Price: €3.99 per charm
 - Letters A–Z (spell your dog's name) plus 4 shapes: paw, heart, flower, star

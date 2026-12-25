@@ -27,7 +27,7 @@ export const MATERIAL_OPTIONS = [
 export const NAME_METHODS = [
   'Graviravimas: vardas ar numeris užrašomas ant paties antkaklio, todėl nieko nereikia kabinti ir niekas neskamba.',
   'Siuvinėjimas: dažniausias nailoniniams antkakliams; audinys laikui bėgant dėvisi.',
-  'Raidžių pakabukai: vardas sudedamas iš prisegamų raidžių, kurios keičiamos be įrankių. Taip vardas dedamas ant PawsCharm antkaklių.',
+  'Raidžių pakabukai: vardas sudedamas iš užmaunamų raidžių, kurios keičiamos be įrankių. Taip vardas dedamas ant PawsCharm antkaklių.',
   'Metalinis pakabukas: universalus, tačiau gali skambėti ir nukristi.',
 ] as const
 

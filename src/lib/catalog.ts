@@ -233,7 +233,7 @@ function buildCharmCollectionProduct (charms: ShopifyCharm[], locale: string = '
     originalPrice: first.originalPrice,
     availableForSale: charms.some((c) => c.availableForSale),
     shortDescription: normalizeMarketingCopy(first.productDescription),
-    longDescription: normalizeMarketingCopy(first.description ?? first.productDescription) || 'Kiekvienas pakabukas užsisega ir nusiima maždaug per penkias sekundes.',
+    longDescription: normalizeMarketingCopy(first.description ?? first.productDescription) || 'Kiekvienas pakabukas užmaunamas ir numaunamas maždaug per penkias sekundes.',
     image: cardImage,
     images,
     accentColor: first.bg,
@@ -251,7 +251,7 @@ function buildCharmCollectionProduct (charms: ShopifyCharm[], locale: string = '
 
 function buildCharmProduct (charm: ShopifyCharm, locale: string = 'lt'): ProductDetail {
   const images = getCharmGallery(charm)
-  const shortDescription = normalizeMarketingCopy(extractPlainText(charm.productDescription)) || 'Prisegamas pakabukas visiems PawsCharm antkakliams.'
+  const shortDescription = normalizeMarketingCopy(extractPlainText(charm.productDescription)) || 'Užmaunamas pakabukas visiems PawsCharm antkakliams.'
 
   return applyLocaleOverlay({
     slug: slugFromCharmId(charm.id),
@@ -282,8 +282,8 @@ function buildCharmProduct (charm: ShopifyCharm, locale: string = 'lt'): Product
 
 export function buildCollarProduct (collar: ShopifyCollar, opts?: { useParentMedia?: boolean, slugOverride?: string }, locale: string = 'lt'): ProductDetail {
   const shortDescription = opts?.useParentMedia
-    ? (normalizeMarketingCopy(collar.parentDescription) || normalizeMarketingCopy(extractPlainText(collar.description)) || `${collar.parentTitle} — vandeniui atsparus BioThane antkaklis su prisegamais pakabukais.`)
-    : (normalizeMarketingCopy(extractPlainText(collar.description)) || `${collar.title} — vandeniui atsparus BioThane antkaklis su prisegamais pakabukais.`)
+    ? (normalizeMarketingCopy(collar.parentDescription) || normalizeMarketingCopy(extractPlainText(collar.description)) || `${collar.parentTitle} — vandeniui atsparus BioThane antkaklis su užmaunamais pakabukais.`)
+    : (normalizeMarketingCopy(extractPlainText(collar.description)) || `${collar.title} — vandeniui atsparus BioThane antkaklis su užmaunamais pakabukais.`)
   const image = opts?.useParentMedia ? (collar.parentImage || collar.image) : collar.image
   const name = opts?.useParentMedia ? (collar.parentTitle || collar.title) : collar.title
 
@@ -300,7 +300,7 @@ export function buildCollarProduct (collar: ShopifyCollar, opts?: { useParentMed
     originalPrice: collar.originalPrice,
     availableForSale: collar.availableForSale,
     shortDescription,
-    longDescription: normalizeMarketingCopy(opts?.useParentMedia ? collar.parentDescription : collar.description) || `${collar.title} yra vandeniui atsparus BioThane antkaklio rinkinys su penkiais prisegamais pakabukais. Sukurtas kasdieniam nešiojimui ir lengvam valymui po lietaus, dienų paplūdimyje ar purvinų pasivaikščiojimų.`,
+    longDescription: normalizeMarketingCopy(opts?.useParentMedia ? collar.parentDescription : collar.description) || `${collar.title} yra vandeniui atsparus BioThane antkaklio rinkinys su penkiais užmaunamais pakabukais. Sukurtas kasdieniam nešiojimui ir lengvam valymui po lietaus, dienų paplūdimyje ar purvinų pasivaikščiojimų.`,
     image,
     images: uniqueStrings([image, ...collar.images]),
     accentColor: collar.color,

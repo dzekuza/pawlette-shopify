@@ -92,7 +92,7 @@ const COMPARISON = [
   },
   {
     criterion: 'Personalizavimas',
-    biothane: '✓ Prisegami pakabukai, spalvų pasirinkimas, vardas iš raidžių.',
+    biothane: '✓ Užmaunami pakabukai, spalvų pasirinkimas, vardas iš raidžių.',
     nylon: '△ Dažniausiai tik raštai. Personalizavimas ribotas.',
     winner: 'biothane',
   },
@@ -189,7 +189,7 @@ export default function ComparisonPage() {
           <div className="grid grid-cols-2 gap-4 mb-10">
             <div className="bg-sage/15 rounded-[14px] py-5 px-[22px]">
               <p className="text-sm font-semibold text-interactive-text mb-3 mt-0">Privalumai</p>
-              {['Nesugeria vandens', 'Nuvalomas drėgna šluoste', 'Nereikia ilgai džiovinti po maudynių', 'Be latekso', 'Tinka prisegamiems pakabukams'].map(p => (
+              {['Nesugeria vandens', 'Nuvalomas drėgna šluoste', 'Nereikia ilgai džiovinti po maudynių', 'Be latekso', 'Tinka užmaunamiems pakabukams'].map(p => (
                 <p key={p} className="text-sm text-interactive-text mb-1.5 leading-[1.5]">✓ {p}</p>
               ))}
             </div>

@@ -21,7 +21,7 @@ const PRODUCT_FAQS: AccordionItem[] = [
     id: 'charms',
     title: 'Kaip veikia keičiami pakabukai?',
     content:
-      'Kiekvienas pakabukas turi prisegamą jungtį, kuri užsisega ir nusiima maždaug per 5 sekundes. Jokų įrankių ir jokio vargo. Galite laisvai derinti visus 12 dizainų prie bet kurio PawsCharm antkaklio.',
+      'Kiekvienas pakabukas užmaunamas ant antkaklio ir numaunamas maždaug per 5 sekundes. Jokių įrankių ir jokio vargo. Galite laisvai derinti visus 12 dizainų prie bet kurio PawsCharm antkaklio.',
   },
   {
     id: 'size',
@@ -33,7 +33,7 @@ const PRODUCT_FAQS: AccordionItem[] = [
     id: 'name-on-collar',
     title: 'Kaip ant antkaklio atsiranda šuns vardas?',
     content:
-      'Vardą sudėliojate iš prisegamų raidžių pakabukų: telpa iki 6. Pirmi 5 pakabukai įskaičiuoti į antkaklio kainą, šeštas kainuoja 3,99 €. Graviravimo nesiūlome.',
+      'Vardą sudėliojate iš užmaunamų raidžių pakabukų: telpa iki 6. Pirmi 5 pakabukai įskaičiuoti į antkaklio kainą, šeštas kainuoja 3,99 €. Graviravimo nesiūlome.',
   },
   {
     id: 'origin',
@@ -51,7 +51,7 @@ const PRODUCT_FAQS: AccordionItem[] = [
     id: 'charm-compatibility',
     title: 'Ar pakabukai tinka visiems antkaklių dydžiams?',
     content:
-      'Taip — visi PawsCharm pakabukai turi universalią prisegamą jungtį, todėl tinka visiems antkaklių dydžiams nuo S iki L.',
+      'Taip — visi PawsCharm pakabukai užmaunami ant antkaklio juostos, todėl tinka visiems antkaklių dydžiams nuo S iki L.',
   },
 ];
 

@@ -159,7 +159,7 @@
     },
     "footer": {
       "logoAriaLabel": "PawsCharm home",
-      "tagline": "Waterproof dog collars with snap-on charms. Handmade in Vilnius, Lithuania.",
+      "tagline": "Waterproof dog collars with slip-on charms. Handmade in Vilnius, Lithuania.",
       "swapNote": "Charms swap in 5 seconds.",
       "returnsBadge": "30-day returns",
       "columns": {
@@ -325,7 +325,7 @@
           "1.5 m with padded handle"
         ],
         "charm": [
-          "Snaps on in 5 seconds",
+          "Slips on in 5 seconds",
           "Fits every PawsCharm collar",
           "Soft silicone"
         ]
@@ -458,13 +458,13 @@
             "pairing": {
               "eyebrow": "Swapping",
               "heading": "A new look in 5 seconds",
-              "description": "Charms hold with a magnet, no tools needed"
+              "description": "Charms slip onto the collar, no tools needed"
             }
           },
           "story": {
             "eyebrow": "How it works",
             "title": "Same collar, a new look every time",
-            "body": "Magnetic silicone charms attach straight to a PawsCharm collar. Spell the name today, then add a heart or a star for a special day. You do not need a new collar for that."
+            "body": "Silicone charms slip straight onto a PawsCharm collar. Spell the name today, then add a heart or a star for a special day. You do not need a new collar for that."
           },
           "valueShowcase": {
             "eyebrow": "Why choose them",
@@ -493,8 +493,8 @@
               "answer": "Letters for your dog's name and four shapes: paw, heart, flower and star. Colors are blue, dark blue, purple, pink and yellow."
             },
             "attach": {
-              "question": "How do I attach and remove a charm?",
-              "answer": "Each charm holds to the collar with a magnet. You can attach or swap one in about 5 seconds, with no tools."
+              "question": "How do I put on and take off a charm?",
+              "answer": "Each charm slips straight onto the collar. You can add or swap one in about 5 seconds, with no tools."
             },
             "separately": {
               "question": "Can I buy charms without a collar?",
@@ -659,7 +659,7 @@
         "features": "Features",
         "featuresContent": "Waterproof BioThane · lightweight adjustable fit · secure buckle · resistant to dirt and odor.",
         "includes": "What's in the set",
-        "includesContent": "Collar in your chosen color and size · Five swappable charms — the first five included free, each extra +€3.99 · Adjustable secure buckle · Linen storage pouch",
+        "includesContent": "Collar in your chosen color and size · Five swappable charms — the first five included free, each extra +€3.99 · Adjustable secure buckle",
         "shipping": "Shipping & returns",
         "shippingContent": "Free shipping on orders over €40 · Delivery in 1–3 business days in Lithuania, 3–7 in the EU · Returns accepted within 30 days in original condition"
       },
@@ -690,7 +690,7 @@
   },
   "seo": {
     "websiteSchema": {
-      "description": "Personalized dog collars with your dog's name — waterproof, with snap-on charms you can change in 5 seconds. Handmade in Vilnius, Lithuania."
+      "description": "Personalized dog collars with your dog's name — waterproof, with slip-on charms you can change in 5 seconds. Handmade in Vilnius, Lithuania."
     },
     "productListSchema": {
       "itemListName": "PawsCharm collars, leashes and charms"
