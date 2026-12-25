@@ -9,6 +9,11 @@ Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`. Record *why*, not just
 *what*; the diff already covers *what*.
 
+## 2026-12-26 — Exact collar in all landing dog photos, owner photos
+
+- `HowItWorks` ("Kas nutiks, kai įsigysi PawsCharm antkaklį?") shows four new photos of dogs with their owners outdoors (lake, beach, forest, meadow), with new LT and EN descriptions.
+- In these four and the six `GalleryMosaic` photos the collar drawn by the generator was replaced by the real Blender collar: 20 mm strap, 29.6 mm charms, strap through the slot. Files are now `public/gallery/<name>.jpg`. On branch `feat/exact-collar-dog-photos`, not live. The old photos stay in `public/hero-figma/`, because other sections use them.
+
 ## 2026-12-26 — New collar in the 3D viewer and on scroll
 
 - The 3D viewer, the five colour buttons, AR and the landing collar show the real collar (metal pin buckle, snaps, coated ring) in the five stock colours. The old model had a different buckle, and the default tone mapping bleached the pastels. `public/models/collar.glb` is removed. Charms are now their real 29.6 mm next to the 20 mm strap.

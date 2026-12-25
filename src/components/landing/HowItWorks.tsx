@@ -8,10 +8,10 @@ import { DisplayHeading } from '@/components/storefront/Typography';
 
 // Fanned photo stack: later entries sit on top. Straightens slightly on hover.
 const PHOTO_CARDS = [
-  { src: '/hero-figma/timeline-dog-1.jpg', altKey: 'dog1Alt', className: 'left-0 top-0 -rotate-6 rounded-3xl' },
-  { src: '/hero-figma/timeline-dog-3.jpg', altKey: 'dog3Alt', className: 'right-0 top-6 rotate-4 rounded-3xl ring-4 ring-white' },
-  { src: '/hero-figma/timeline-dog-4.jpg', altKey: 'dog4Alt', className: 'bottom-0 left-[4%] -rotate-3 rounded-3xl ring-4 ring-white' },
-  { src: '/hero-figma/timeline-dog-2.png', altKey: 'dog2Alt', className: 'bottom-4 right-[2%] rotate-6 rounded-3xl ring-4 ring-white' },
+  { src: '/gallery/milo.jpg', altKey: 'dog1Alt', className: 'left-0 top-0 -rotate-6 rounded-3xl' },
+  { src: '/gallery/luna.jpg', altKey: 'dog3Alt', className: 'right-0 top-6 rotate-4 rounded-3xl ring-4 ring-white' },
+  { src: '/gallery/bruno.jpg', altKey: 'dog4Alt', className: 'bottom-0 left-[4%] -rotate-3 rounded-3xl ring-4 ring-white' },
+  { src: '/gallery/nala.jpg', altKey: 'dog2Alt', className: 'bottom-4 right-[2%] rotate-6 rounded-3xl ring-4 ring-white' },
 ] as const;
 
 interface TimelineStep {
