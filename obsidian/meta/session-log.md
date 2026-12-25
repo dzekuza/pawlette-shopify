@@ -19,14 +19,19 @@ Entry format:
 - **Next:** the first thing to do next session
 ```
 
+## 2026-12-25 (late night) — Fonts stored in the project
+- **Changed:** `src/app/fonts/` (new), `src/app/layout.tsx` (see [[changelog]]).
+- **Status:** build passes; text widths in every weight and element sizes on `/faq` are the same as live; the same two files are preloaded. Not merged.
+- **Next:** merge, then check the live fonts.
+
 ## 2026-12-25 (late night) — Ten confirmed product facts, Lithuanian letters in the name field
 - **Changed:** `messages/*.json`, `/faq`, guides, `catalog.ts`, `seo.ts`, `productTranslations.ts`, `llms.txt`, `pricing.md`, chat prompt; new `lib/charm-letters.ts` used by the three name fields (see [[changelog]]).
-- **Status:** build passes; FAQ data matches the page on 21 local pages; "Žara" gives ZARA on the collar and charms pages. Same branch, not merged.
-- **Next:** Rysard edits the charm description in Shopify and decides on the merge.
+- **Status:** build passes; FAQ data matches the page on 21 local pages; "Žara" gives ZARA on the collar and charms pages. Merged as PR 12 and live: 22 live pages have no old claims, 21 pages show all their FAQ data, 14 pages sent to IndexNow. Rysard corrected the charm description in Shopify.
+- **Next:** paste the updated chat prompt into the widget.
 
 ## 2026-12-25 (late night) — Slip-on charm wording, linen pouch removed
 - **Changed:** `messages/*.json`, `productTranslations.ts`, `seo.ts`, `catalog.ts`, `/faq`, guides, `llms.txt`, `pricing.md`, chat prompt (see [[changelog]]).
-- **Status:** build passes, changed files lint clean, 22 pages of the local production build have no old wording. On branch `fix/slip-on-charm-wording`, not merged.
+- **Status:** build passes, changed files lint clean, 22 pages of the local production build have no old wording. Merged as PR 12.
 - **Decided:** Rysard confirmed the charms are not magnetic; the word is removed from all site copy, `llms.txt`, `pricing.md` and the chat prompt.
 - **Next:** merge; Rysard pastes the updated chat prompt into the widget.
 

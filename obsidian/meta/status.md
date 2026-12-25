@@ -14,7 +14,7 @@ updated: 2026-12-25
 
 ## Current focus
 
-Branch `fix/slip-on-charm-wording`, waiting for review as a pull request (Rysard decides on the merge): charms are slip-on ("užmaunami"), not snap-on or magnetic, and the linen pouch is gone from the included items. It also carries ten product facts Rysard confirmed (charm sizes, buckle, strap width, no gift wrapping and more) and the name field fix for Lithuanian letters. The home page FAQ data matches the page and the Lithuanian leash answer has the DEET note (PR 11, merged and live 2026-12-25). Leash and charm pages have their own text and FAQ (PR 10, merged and live 2026-12-25). See [[changelog]].
+Branch `fix/self-host-fonts`, open as a pull request (Rysard decides on the merge): DM Sans and Caveat are stored in the project, so builds no longer download them from Google. The product facts Rysard confirmed (slip-on charms, two charm sizes, 20 mm strap, stainless steel buckle, no gift wrapping, no smell or fading promises) and the name field fix for Lithuanian letters are live (PR 12, 2026-12-25). See [[changelog]].
 
 ## Done recently
 
@@ -28,7 +28,6 @@ Branch `fix/slip-on-charm-wording`, waiting for review as a pull request (Rysard
 ## Next up
 
 - `scripts/restructure-store.mjs`, `scripts/seed-pawlette.mjs` and `products_export_lt.csv` still say "magnetic"; correct them before running or importing any of them again
-- Self-host DM Sans and Caveat (`next/font/local`): a production build failed on 2026-12-25 because of a bad Google Fonts response
 - After publishing pages, submit them to IndexNow (OpenSEO `submit_indexnow_urls`)
 - Request indexing of `/guide/silicone-vs-nylon-dog-collars` in Search Console (Google has not crawled it yet)
 - The charm page HTML is about 590 KB because it carries every charm variant's full data; sending only the fields the picker uses would shrink it
