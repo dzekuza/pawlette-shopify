@@ -38,7 +38,7 @@ export function Header({ as = 'h1' }: { as?: 'h1' | 'h2' }) {
           <span className='text-[13px] font-semibold leading-none'>{tPdp('reviewCountLabel', { rating: reviewSummary.rating.toFixed(1), count: reviewSummary.count })}</span>
         </div>
       ) : null}
-      <DisplayHeading as={as} size="compact" className="m-0 leading-[1.1] text-bark">{name}</DisplayHeading>
+      <DisplayHeading as={as} size="compact" className="m-0 text-bark">{name}</DisplayHeading>
       <ProductPrice
         currentPrice={price}
         originalPrice={collar?.originalPrice}

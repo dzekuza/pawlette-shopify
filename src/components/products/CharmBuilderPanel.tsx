@@ -43,7 +43,7 @@ export function CharmBuilderPanel() {
             <span style={{ fontSize: 13, fontWeight: 600 }}>{t('reviewCountLabel', { rating: reviewSummary.rating.toFixed(1), count: reviewSummary.count })}</span>
           </div>
         ) : null}
-        <DisplayHeading as="h1" size="compact" className="m-0 mb-[10px]" style={{ lineHeight: 1.1, color: TEXT_PRIMARY }}>{displayName}</DisplayHeading>
+        <DisplayHeading as="h1" size="compact" className="m-0 mb-[10px]" style={{ color: TEXT_PRIMARY }}>{displayName}</DisplayHeading>
         <ProductPrice
           currentPrice={displayPrice}
           originalPrice={originalPrice}
@@ -54,7 +54,7 @@ export function CharmBuilderPanel() {
       {hasCharmVariants && (
         <>
           <CharmSizePicker value={sizeGroup} options={sizeGroups} onChange={setSizeGroup} />
-          <CharmColorPicker color={charmColor} onColorChange={setCharmColor} options={colorOptions} />
+          <CharmColorPicker color={charmColor} onColorChange={setCharmColor} options={colorOptions} charms={charms} />
           <CharmDecoratorProvider
             value={{
               state: { selectedCharms, selectedCharmCount, charmName, allCharms: charms, mounted, freeCharmsIncluded: false },

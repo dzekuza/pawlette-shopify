@@ -19,6 +19,26 @@ Entry format:
 - **Next:** the first thing to do next session
 ```
 
+## 2026-12-25 — charm page fixes merged
+- **Changed:** title spacing, charm-shaped colour picker and size-free charm title went to `main`.
+- **Status:** build passed; deploys through Vercel.
+- **Next:** Shopify large-charm discount, then PR 17.
+
+## 2026-12-25 — charm page title
+- **Changed:** size suffix stripped from the charm page name on the site.
+- **Status:** uncommitted, same branch as the swatch and spacing fixes.
+- **Next:** commit and open a pull request when Rysard says.
+
+## 2026-12-25 — charm colour picker shows charms
+- **Changed:** `CharmColorPicker` shows charm photos instead of colour dots.
+- **Status:** uncommitted, same branch as the title fix.
+- **Next:** commit and open a pull request when Rysard says.
+
+## 2026-12-25 — product title line height
+- **Changed:** collar, charm and leash product titles: line height 1.2.
+- **Status:** uncommitted on `fix/product-title-line-height`; PR 19 merged.
+- **Next:** commit and open a pull request when Rysard says.
+
 ## 2026-12-25 — skill telemetry off in both copies
 - **Changed:** `.claude/skills` scripts no longer report usage; PR 18 had only covered `.agents/skills`.
 - **Status:** all 14 scripts off; merged from `chore/disable-skill-telemetry`.

@@ -33,6 +33,11 @@ export const shopifyCatalogClient = createStorefrontApiClient({
     : {}),
 });
 
+/** For pages that sell both charm sizes: "… — Dideli (M/L)" → "…". The size selector shows the size. */
+export function stripCharmSize(name: string): string {
+  return name.replace(/\s*[—–-]\s*(?:Dideli|Maži|Large|Small)\s*\([^)]*\)\s*$/, '');
+}
+
 /** Shopify titles sometimes carry the typo "PawCharms" (missing "s"); always display the brand as "PawsCharm". */
 export function fixBrandName(value: string): string {
   return value.replace(/PawCharms?/g, 'PawsCharm');
