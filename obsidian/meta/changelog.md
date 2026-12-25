@@ -9,6 +9,18 @@ Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`. Record *why*, not just
 *what*; the diff already covers *what*.
 
+## 2026-12-25 — Charm page title without a size
+
+- The page sells both sizes, so its heading, breadcrumb and product schema no longer say "Dideli (M/L)". Shopify is unchanged.
+
+## 2026-12-25 — Charm colours are picked by charm
+
+- The charm page shows a charm in each colour (a different shape per colour) instead of round swatches; photos follow the chosen size.
+
+## 2026-12-25 — Product titles get more line height
+
+- Collar, charm and leash titles that wrap were touching; all use a 1.2 line height now.
+
 ## 2026-12-25 — Skill telemetry off in both copies
 
 - The Shopify skills exist in `.agents/skills` and `.claude/skills`; reporting is now off in both.

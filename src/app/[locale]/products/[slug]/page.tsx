@@ -1,3 +1,4 @@
+import { stripCharmSize } from '@/lib/shopify'
 import { serializeJsonLd } from '@/lib/json-ld'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
@@ -102,9 +103,14 @@ export async function generateMetadata ({ params }: ProductPageProps): Promise<M
 export default async function ProductPage ({ params }: ProductPageProps) {
   const { slug } = await params
   const locale = await getLocale()
-  const product = await getProductBySlugAsync(slug, locale)
+  const fetched = await getProductBySlugAsync(slug, locale)
 
-  if (!product) notFound()
+  if (!fetched) notFound()
+
+  const sellsBothSizes = new Set(fetched.charmVariants?.map((c) => c.sizeGroup)).size > 1
+  const product = fetched.productType === 'charm' && sellsBothSizes
+    ? { ...fetched, name: stripCharmSize(fetched.name) }
+    : fetched
 
   const localeCode = locale === 'en' ? 'en' : 'lt'
   const productSchema = buildProductJsonLd(product, localeCode)
