@@ -19,6 +19,11 @@ Entry format:
 - **Next:** the first thing to do next session
 ```
 
+## 2026-12-25 (late night) — PR 16 merged, charm size for M collars
+- **Changed:** PR 16 (English cart) merged, live and checked in both languages. New branch: charm size rule and charm swap on size change (see [[changelog]]).
+- **Status:** build and lint pass; S, M and L collars checked with real Shopify carts. Not merged: the Shopify discount for large charms has to be corrected first.
+- **Next:** Rysard corrects the discount, then test mixed carts again and merge.
+
 ## 2026-12-25 (late night) — English cart
 - **Changed:** cart page, cart drawer, upsell colour labels, language routing (see [[changelog]]).
 - **Status:** build passes; cart checked in both languages on a local build with real Shopify carts. Not merged.

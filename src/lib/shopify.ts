@@ -79,12 +79,12 @@ export interface ShopifyCollar {
   socialVideos?: string[];
 }
 
-/** Which charm-size product a charm belongs to: 'S' = "Maži (S)" (paired with S/M collars), 'L' = "Dideli (M/L)" (paired with L collars). */
+/** Which charm-size product a charm belongs to: 'S' = "Maži (S)" (paired with S collars), 'L' = "Dideli (M/L)" (paired with M and L collars). */
 export type CharmSizeGroup = 'S' | 'L';
 
-/** Maps a collar's selected size string (e.g. "S — 36 cm", "L — 52 cm") to the matching charm size group. */
+/** Maps a collar's selected size string (e.g. "S — 36 cm", "L — 52 cm") to the matching charm size group. Large while no size is chosen yet, because it fits two of the three sizes. */
 export function charmSizeGroupForCollarSize(size: string): CharmSizeGroup {
-  return size.trim().charAt(0).toUpperCase() === 'L' ? 'L' : 'S';
+  return size.trim().charAt(0).toUpperCase() === 'S' ? 'S' : 'L';
 }
 
 export interface ShopifyCharm {
@@ -545,7 +545,7 @@ function titleToHandle(title: string): string {
 }
 
 // Charms live as variants split across two products by size — "PawsCharm pakabučiai — Dideli
-// (M/L)" (large charms, for L collars) and "... — Maži (S)" (small charms, for S/M collars).
+// (M/L)" (large charms, for M and L collars) and "... — Maži (S)" (small charms, for S collars).
 // Both are fetched here and merged/tagged with sizeGroup in getCharms().
 const CHARMS_QUERY = `
   query GetCharms {

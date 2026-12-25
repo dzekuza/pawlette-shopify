@@ -5,7 +5,7 @@ import { PointerSensor, useSensor, useSensors, type DragEndEvent } from '@dnd-ki
 import { arrayMove } from '@dnd-kit/sortable'
 import { getCollars, getCharms, getLeashes, charmSizeGroupForCollarSize, type ShopifyCollar, type ShopifyCharm } from '@/lib/shopify'
 import { toCharmLetters } from '@/lib/charm-letters'
-import { collar3DLetters, compactSlots, extractLetter } from '@/lib/collar3dSelection'
+import { charmInSize, collar3DLetters, compactSlots, extractLetter } from '@/lib/collar3dSelection'
 import { addLinesToCart } from '@/lib/cart'
 import { CART_DRAWER_OPEN_EVENT } from '@/components/shared/CartDrawer'
 import type { CartToastItem } from '@/components/shared/CartToast'
@@ -87,10 +87,10 @@ export function useCollarConfigurator (options: UseCollarConfiguratorOptions = {
     }
   }
 
-  // S/M collars pair with the small ("Maži") charm product, L collars with the large
+  // S collars pair with the small ("Maži") charm product, M and L collars with the large
   // ("Dideli/M-L") one — the free-charms discount is scoped per product, so the two must
-  // never mix. Whenever the active group flips (color or size change), drop any already-picked
-  // charms that no longer belong to it rather than silently charging for a mismatched charm.
+  // never mix. Whenever the active group flips (color or size change), swap already-picked
+  // charms for the same ones in the new size, and drop only those the new size doesn't have.
   const activeCharmSizeGroup = useMemo(() => charmSizeGroupForCollarSize(selectedSize), [selectedSize])
   // All charms matching the active size group, with no color exclusion — for surfaces (inline
   // decorator panel, 3D preview modal) that offer the full color range, unlike the personalise
@@ -100,9 +100,9 @@ export function useCollarConfigurator (options: UseCollarConfiguratorOptions = {
   useEffect(() => {
     if (prevCharmSizeGroupRef.current !== activeCharmSizeGroup) {
       prevCharmSizeGroupRef.current = activeCharmSizeGroup
-      setSelectedCollarCharms(prev => prev.map(c => (c && c.sizeGroup !== activeCharmSizeGroup) ? null : c))
+      setSelectedCollarCharms(prev => compactSlots(prev.map(c => c && charmInSize(c, activeCharmSizeGroup, charms))))
     }
-  }, [activeCharmSizeGroup])
+  }, [activeCharmSizeGroup, charms])
 
   const toggleCollarCharm = (charm: ShopifyCharm) => {
     setSelectedCollarCharms(prev => {
@@ -178,8 +178,8 @@ export function useCollarConfigurator (options: UseCollarConfiguratorOptions = {
   }
 
   // Filtered charms for the personalise dialog (collar product page) — green excluded, and
-  // scoped to the charm size that matches the currently selected collar size (S/M → small
-  // charms, L → large charms) so the free-charms discount always applies.
+  // scoped to the charm size that matches the currently selected collar size (S → small
+  // charms, M and L → large charms) so the free-charms discount always applies.
   const filteredCollarCharms = useMemo(() => {
     let list = charms.filter((c) => c.bg !== '#A8D5A2' && c.sizeGroup === activeCharmSizeGroup)
     if (collarCharmColor) list = list.filter((c) => c.bg === COLOR_BG_MAP[collarCharmColor])

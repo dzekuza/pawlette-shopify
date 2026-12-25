@@ -6,7 +6,7 @@ import { PointerSensor, useSensor, useSensors, type DragEndEvent, type SensorDes
 import { arrayMove } from '@dnd-kit/sortable'
 import type { CharmSizeGroup, ShopifyCharm } from '@/lib/shopify'
 import { toCharmLetters } from '@/lib/charm-letters'
-import { collar3DCharms, collar3DLetters, compactSlots, extractLetter } from '@/lib/collar3dSelection'
+import { charmInSize, collar3DCharms, collar3DLetters, compactSlots, extractLetter } from '@/lib/collar3dSelection'
 import { addLinesToCart } from '@/lib/cart'
 import { parsePrice } from '@/lib/ga-ecommerce'
 import { CART_DRAWER_OPEN_EVENT } from '@/components/shared/CartDrawer'
@@ -121,18 +121,7 @@ export function CharmProductProvider({ children }: { children: ReactNode }) {
 
   const setSizeGroup = (group: CharmSizeGroup) => {
     if (group === sizeGroup) return
-    setSelectedCharms((prev) => {
-      const swapped = prev.map((charm) => {
-        if (!charm) return null
-        const match = allSizeCharms.find((c) => c.sizeGroup === group && c.bg === charm.bg && (
-          charm.category === 'letter'
-            ? c.category === 'letter' && extractLetter(c.baseTitle) === extractLetter(charm.baseTitle)
-            : c.category === 'icon' && c.shape === charm.shape
-        ))
-        return match ?? null
-      })
-      return compactSlots(swapped)
-    })
+    setSelectedCharms((prev) => compactSlots(prev.map((charm) => charm && charmInSize(charm, group, allSizeCharms))))
     // The hero photo belongs to a charm of the old size; fall back to the product gallery.
     setPreviewCharmImage(null)
     setSizeGroupState(group)
