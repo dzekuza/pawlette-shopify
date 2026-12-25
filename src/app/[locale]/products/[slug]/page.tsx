@@ -109,7 +109,7 @@ export default async function ProductPage ({ params }: ProductPageProps) {
   const localeCode = locale === 'en' ? 'en' : 'lt'
   const productSchema = buildProductJsonLd(product, localeCode)
   const breadcrumbSchema = await buildProductBreadcrumbJsonLd(product, localeCode)
-  const faqSchema = await buildProductFaqSchema(product, localeCode)
+  const faqSchema = await buildProductFaqSchema(product.productType, localeCode)
   const initialCollars = await getConfiguratorItems(product)
 
   const schemas = (

@@ -1,10 +1,10 @@
 import { serializeJsonLd } from '@/lib/json-ld';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getTranslations } from 'next-intl/server';
 import { LandingPage } from '@/components/LandingPage';
 import { routing } from '@/i18n/routing';
 import { getLandingProducts } from '@/lib/db';
+import { buildProductFaqSchema } from '@/lib/seo';
 import { FREE_SHIPPING_THRESHOLD_TEXT } from '@/lib/site-config';
 
 // Backstop only: the Shopify webhook (/api/shopify/revalidate) refreshes the catalog on demand.
@@ -68,40 +68,8 @@ export default async function Page({
 }) {
   const { locale } = await params;
   if (!(routing.locales as readonly string[]).includes(locale)) notFound();
-  const t = await getTranslations('seo.faqSchema');
   const initialProducts = await getLandingProducts(locale).catch(() => []);
-
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: [
-      {
-        '@type': 'Question',
-        name: t('waterproof.question'),
-        acceptedAnswer: { '@type': 'Answer', text: t('waterproof.answer') },
-      },
-      {
-        '@type': 'Question',
-        name: t('charms.question'),
-        acceptedAnswer: { '@type': 'Answer', text: t('charms.answer') },
-      },
-      {
-        '@type': 'Question',
-        name: t('sizing.question'),
-        acceptedAnswer: { '@type': 'Answer', text: t('sizing.answer') },
-      },
-      {
-        '@type': 'Question',
-        name: t('nameOnCollar.question'),
-        acceptedAnswer: { '@type': 'Answer', text: t('nameOnCollar.answer') },
-      },
-      {
-        '@type': 'Question',
-        name: t('manufacturing.question'),
-        acceptedAnswer: { '@type': 'Answer', text: t('manufacturing.answer') },
-      },
-    ],
-  };
+  const faqSchema = await buildProductFaqSchema('collar', locale === 'en' ? 'en' : 'lt');
 
   return (
     <>

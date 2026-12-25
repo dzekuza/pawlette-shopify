@@ -9,6 +9,12 @@ Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`. Record *why*, not just
 *what*; the diff already covers *what*.
 
+## 2026-12-25 — Home page FAQ data matches the page
+
+- The home page FAQPage schema now uses `PRODUCT_FAQ.collar`, the same 8 questions the page shows. The 5 old questions were not on the page; `seo.faqSchema` messages are removed.
+- `buildProductFaqSchema` takes a product type instead of a product.
+- The Lithuanian leash cleaning answer now has the DEET warning the English one had.
+
 ## 2026-12-25 — Leash and charm pages have their own text
 
 - Both pages repeated the collar's sections and FAQ (84% and 82% of the text in LT). Copy now lives per product type in `products.pdp.sections.{collar,leash,charm}`; overlap is 25% and 19%. The collar page text is unchanged.

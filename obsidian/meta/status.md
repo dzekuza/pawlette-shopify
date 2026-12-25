@@ -14,7 +14,7 @@ updated: 2026-11-01
 
 ## Current focus
 
-Branch `fix/product-page-duplicate-text`, waiting for review as a pull request (Rysard merges): leash and charm pages get their own text and FAQ instead of the collar's. PR 7, 8 and 9 are merged and live. See [[changelog]].
+Branch `fix/home-faq-data`, waiting for review as a pull request (Rysard decides on the merge): home page FAQ data and the Lithuanian DEET note. Leash and charm pages have their own text and FAQ (PR 10, merged and live 2026-12-25). See [[changelog]].
 
 ## Done recently
 
@@ -27,7 +27,6 @@ Branch `fix/product-page-duplicate-text`, waiting for review as a pull request (
 
 ## Next up
 
-- Home page FAQPage schema has 5 questions that are not visible on the page (`src/app/[locale]/page.tsx`, `seo.faqSchema`)
 - Self-host DM Sans and Caveat (`next/font/local`): a production build failed on 2026-12-25 because of a bad Google Fonts response
 - After publishing pages, submit them to IndexNow (OpenSEO `submit_indexnow_urls`)
 - Request indexing of `/guide/silicone-vs-nylon-dog-collars` in Search Console (Google has not crawled it yet)
