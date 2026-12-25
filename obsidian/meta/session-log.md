@@ -19,6 +19,16 @@ Entry format:
 - **Next:** the first thing to do next session
 ```
 
+## 2026-12-26 — calmer product cards
+- **Changed:** `ProductCard.tsx`, `sizes` prop in `CatalogCard.tsx`, full-width phone row in `ProductGrid.tsx`.
+- **Status:** checked in Chromium from 360 to 1280px, not in Safari. On branch `feat/sharper-sequence-product-cards`, not live.
+- **Next:** open a pull request.
+
+## 2026-12-26 — sharper pictures in the charm scroll section
+- **Changed:** `public/sequences/charm-mounting/` (WebP replaced by larger AVIF), `CharmMountingSequence.tsx`, `useScrollSequence.ts`, `sequence.py` in the gitignored model folder. Reason in ADR-0011.
+- **Status:** checked in Chromium at desktop and phone width, not in Safari or on a real phone. On branch `feat/sharper-sequence-product-cards`, not live.
+- **Next:** open a pull request.
+
 ## 2026-12-26 — mute button on the floating video
 - **Changed:** `StickyVideoWidget.tsx`, two labels in `lt.json`/`en.json`.
 - **Status:** on branch `feat/product-page-mobile`, not live. Checked in Chromium, not in Safari.

@@ -100,7 +100,7 @@ Also:
 
 - `R/refs/charm-shapes-sheet.jpg`: Rysard's sheet of **every real charm shape**, A–Z and the four shapes. The reference for letter shapes. D and N are mirrored on it.
 - `R/refs/IMG_2071`–`IMG_2080`: real phone photos with a ruler. True for shape and size, **not for colour** (warm light).
-- `public/sequences/charm-mounting/`: 72 pictures for the scroll section, in git. Used by `CharmMountingSequence`.
+- `public/sequences/charm-mounting/`: 72 pictures for the scroll section (AVIF, 2880 px desktop, 1280 px phone), in git. Used by `CharmMountingSequence`.
 - The five leash pictures and `detail-hook.webp` are on the Shopify leash product since 2026-12-25 (`pawscharm-leash-<colour>.webp`, one per colour variant). Since 2026-12-26 they show the padded handle, with `pawscharm-leash-handle.webp` added. The five collar pictures (`pawscharm-collar-<colour>.webp`, on every size of that colour) and `pawscharm-collar-all-colours.webp` (the collar's main photo) are on the collar product. The other pictures in `R` are not on Shopify. Uploading more needs Rysard's yes.
 - **The collar product now has 10 pictures, the most the site reads** (`images(first: 10)` in `src/lib/shopify.ts`). An 11th would not show unless that number is raised.
 - To swap a picture without losing its link to a colour, use `fileUpdate` with `originalSource` on the existing file.
@@ -248,11 +248,13 @@ cd /Users/rysardgvozdovic/Desktop/projects/dog-shopify/collar-customiser/blender
 # loop video frames, 217 pictures (square: w=1200&h=1200, wide: w=1600&h=800)
 node animation/render.mjs /tmp/frames "w=1600&h=800&n=48&frames=all"
 # scroll sequence: one-way move on the site's cream (#FAF7F2)
-node animation/render.mjs /tmp/seq "w=1920&h=1080&n=64&seq=72&floor=0.99428,0.97582,0.93401&frames=all"
+node animation/render.mjs /tmp/seq "w=2880&h=1620&n=64&seq=72&floor=0.99428,0.97582,0.93401&frames=all"
 python3 animation/sequence.py /tmp/seq ../../../public/sequences/charm-mounting
 ```
 
 - `floor` is the table colour that comes out as `#FAF7F2` once lit. If you change the lights, measure it again, or the pictures will show a visible edge on the page.
+- `sequence.py` exports AVIF with `avifenc` (`brew install libavif`). Do not go back to WebP or Pillow's AVIF: WebP leaves grey blocks in the soft shadows even at quality 92, and both shift the cream. Allow a few minutes for all 72.
+- The stills in the component are `unoptimized`, because Next.js would compress them again.
 - The number of pictures must match `FRAME_COUNT` in `src/components/products/CharmMountingSequence.tsx`.
 - The ffmpeg command for the MP4 is in `R/README.md`.
 - Rysard's feedback: keep the strap **straight and level**, keep it **short**, and show its end.

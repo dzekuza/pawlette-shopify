@@ -14,6 +14,10 @@ updated: 2026-12-26
 
 ## Current focus
 
+Calmer product cards on the landing page, `/products` and `/pavadeliai` (2026-12-26, branch `feat/sharper-sequence-product-cards`, not live). Not checked in Safari. Before that:
+
+Sharper charm scroll section on the collar page (2026-12-26, branch `feat/sharper-sequence-product-cards`, not live): the 72 pictures are now larger AVIF files. Not checked in Safari or on a real phone. Before that:
+
 Phone layout of the product pages and new colour cards (2026-12-26, branch `feat/product-page-mobile`, not live): on phones the title and price come first, then a swipe gallery, pickers, facts, delivery and returns, and a fixed buy bar. Every colour picker, desktop and landing page included, shows named photo cards. The desktop gallery is a staggered mosaic of wide and narrow tiles (`MosaicGallery`). Not checked in Safari or on a real phone. Before that:
 
 New dog photos on the landing page (2026-12-26, branch `feat/exact-collar-dog-photos`, pull request open, not live): six in the gallery and four dogs with owners in "Kas nutiks, kai įsigysi PawsCharm antkaklį?". The people, dogs and places are AI-made; the collar in every photo is the exact Blender model. Not checked in Safari. Before that:
