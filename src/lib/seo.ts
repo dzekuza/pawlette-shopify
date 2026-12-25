@@ -143,11 +143,11 @@ export function buildProductSeoDescription(product: ProductDetail, locale: Produ
     }
     if (product.slug === CHARM_HUB_SLUG) {
       return clampDescription(
-        'Interchangeable PawsCharm charms for dog collars — letters, hearts, stars, and more designs that slip on in 5 seconds, no tools required. Pick a shape.'
+        'Interchangeable PawsCharm charms for dog collars — letters A–Z plus paw, heart, flower and star shapes. They slip on in seconds, no tools required.'
       )
     }
     return clampDescription(
-      `${product.name} — a slip-on PawsCharm charm for your dog's collar. ${baseDescription || 'Easy to slip on, colorful, and compatible with every PawsCharm collar.'}`
+      `${product.name} — a slip-on PawsCharm charm for your dog's collar. ${baseDescription || 'Easy to slip on, colorful, in Small (S) and Large (M/L).'}`
     )
   }
 
@@ -177,12 +177,12 @@ export function buildProductSeoDescription(product: ProductDetail, locale: Produ
 
   if (product.slug === CHARM_HUB_SLUG) {
     return clampDescription(
-      `Keičiami PawsCharm pakabukai šunų antkakliams - raidės, širdelės, žvaigždės ir kiti dizainai, kuriuos užmausite per 5 sekundes be įrankių. Rinkitės formą.`
+      `Keičiami PawsCharm pakabukai šunų antkakliams - raidės, letenėlės, širdelės, gėlytės ir žvaigždutės, kurias užmausite per kelias sekundes be įrankių.`
     )
   }
 
   return clampDescription(
-    `${product.name} - keičiamas pakabukas PawsCharm šuns antkakliui. ${baseDescription || 'Lengvai užmaunamas, spalvingas ir suderinamas su visais PawsCharm antkakliais.'}`
+    `${product.name} - keičiamas pakabukas PawsCharm šuns antkakliui. ${baseDescription || 'Lengvai užmaunamas, spalvingas, dviejų dydžių: S ir M/L.'}`
   )
 }
 

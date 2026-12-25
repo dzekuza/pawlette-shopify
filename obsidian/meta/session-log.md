@@ -19,6 +19,11 @@ Entry format:
 - **Next:** the first thing to do next session
 ```
 
+## 2026-12-25 (late night) — Ten confirmed product facts, Lithuanian letters in the name field
+- **Changed:** `messages/*.json`, `/faq`, guides, `catalog.ts`, `seo.ts`, `productTranslations.ts`, `llms.txt`, `pricing.md`, chat prompt; new `lib/charm-letters.ts` used by the three name fields (see [[changelog]]).
+- **Status:** build passes; FAQ data matches the page on 21 local pages; "Žara" gives ZARA on the collar and charms pages. Same branch, not merged.
+- **Next:** Rysard edits the charm description in Shopify and decides on the merge.
+
 ## 2026-12-25 (late night) — Slip-on charm wording, linen pouch removed
 - **Changed:** `messages/*.json`, `productTranslations.ts`, `seo.ts`, `catalog.ts`, `/faq`, guides, `llms.txt`, `pricing.md`, chat prompt (see [[changelog]]).
 - **Status:** build passes, changed files lint clean, 22 pages of the local production build have no old wording. On branch `fix/slip-on-charm-wording`, not merged.

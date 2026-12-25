@@ -13,13 +13,13 @@ export const GUIDE_INTRO =
 
 export const QUICK_SUMMARY = [
   'Dydis: išmatuokite plačiausią kaklo vietą ir pridėkite 2–3 cm.',
-  'Medžiaga: rinkitės tokią, kuri nesugeria vandens ir kvapų.',
+  'Medžiaga: rinkitės tokią, kuri nesugeria vandens ir lengvai nuvaloma.',
   'Užrašas: svarbiausia telefono numeris, vardas — antroje vietoje.',
   'Sagtis: tvirta, su D žiedu pavadėliui ir reguliuojama.',
 ] as const
 
 export const MATERIAL_OPTIONS = [
-  'BioThane (padengta, vandeniui atspari juosta): nesugeria vandens ir kvapų, po pasivaikščiojimo nuplaunama. Tinka šunims, kurie mėgsta maudytis ir bristi per purvą.',
+  'BioThane (padengta, vandeniui atspari juosta): nesugeria vandens, po pasivaikščiojimo nuplaunama. Tinka šunims, kurie mėgsta maudytis ir bristi per purvą.',
   'Nailonas: lengvas ir nebrangus, bet sugeria vandenį ir kvapus, o siuvinėtas vardas ilgainiui gali išblukti.',
   'Oda: gražiai atrodo, tačiau nemėgsta vandens ir reikalauja priežiūros.',
 ] as const
@@ -45,7 +45,7 @@ export const FAQ_ITEMS: readonly GuideFaqItem[] = [
   {
     question: 'Kokia medžiaga geriausia šuniui, kuris mėgsta vandenį?',
     answer:
-      'Vandeniui atspari medžiaga, kuri nesugeria vandens ir kvapų, pavyzdžiui, BioThane. Ją pakanka nuplauti po pasivaikščiojimo, o nailonas ar oda su vandeniu elgiasi prasčiau.',
+      'Vandeniui atspari medžiaga, kuri nesugeria vandens, pavyzdžiui, BioThane. Ją pakanka nuplauti po pasivaikščiojimo, o nailonas ar oda su vandeniu elgiasi prasčiau.',
   },
   {
     question: 'Kuo antkaklis su vardu skiriasi nuo pakabuko?',

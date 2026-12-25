@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { PointerSensor, useSensor, useSensors, type DragEndEvent } from '@dnd-kit/core'
 import { arrayMove } from '@dnd-kit/sortable'
 import { getCollars, getCharms, getLeashes, charmSizeGroupForCollarSize, type ShopifyCollar, type ShopifyCharm } from '@/lib/shopify'
+import { toCharmLetters } from '@/lib/charm-letters'
 import { collar3DLetters, compactSlots, extractLetter } from '@/lib/collar3dSelection'
 import { addLinesToCart } from '@/lib/cart'
 import { CART_DRAWER_OPEN_EVENT } from '@/components/shared/CartDrawer'
@@ -243,7 +244,7 @@ export function useCollarConfigurator (options: UseCollarConfiguratorOptions = {
   // keeping any already-selected icon charms after the typed letters.
   const collarCharmName = collar3DLetters(selectedCollarCharms).name
   const applyCollarLetters = (rawName: string) => {
-    const clean = rawName.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, MAX_CHARMS)
+    const clean = toCharmLetters(rawName).slice(0, MAX_CHARMS)
     const colourHex = COLOR_BG_MAP[collarCharmColor]
     const { iconCharms } = collar3DLetters(selectedCollarCharms)
     const newLetterCharms = [...clean]

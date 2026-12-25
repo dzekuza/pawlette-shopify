@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl'
 import { PointerSensor, useSensor, useSensors, type DragEndEvent, type SensorDescriptor, type SensorOptions } from '@dnd-kit/core'
 import { arrayMove } from '@dnd-kit/sortable'
 import type { CharmSizeGroup, ShopifyCharm } from '@/lib/shopify'
+import { toCharmLetters } from '@/lib/charm-letters'
 import { collar3DCharms, collar3DLetters, compactSlots, extractLetter } from '@/lib/collar3dSelection'
 import { addLinesToCart } from '@/lib/cart'
 import { parsePrice } from '@/lib/ga-ecommerce'
@@ -195,7 +196,7 @@ export function CharmProductProvider({ children }: { children: ReactNode }) {
   // Same letter-engraving helpers as the collar page, operating on the charm page's own selectedCharms state.
   const charmName = collar3DLetters(selectedCharms).name
   const setCharmName = (rawName: string) => {
-    const clean = rawName.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, MAX_CHARMS)
+    const clean = toCharmLetters(rawName).slice(0, MAX_CHARMS)
     const colourHex = charmColor
     const { iconCharms } = collar3DLetters(selectedCharms)
     const newLetterCharms = [...clean]

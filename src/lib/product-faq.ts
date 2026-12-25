@@ -21,10 +21,10 @@ export const PRODUCT_FAQ: Record<FaqProductType, FaqSource> = {
   },
   leash: {
     heading: `${LEASH}.heading`,
-    items: [...['included', 'measurements', 'colors', 'cleaning'].map((id) => `${LEASH}.${id}`), `${LANDING}.delivery`, `${LEASH}.returns`],
+    items: [...['included', 'measurements', 'carabiners', 'colors', 'cleaning'].map((id) => `${LEASH}.${id}`), `${LANDING}.delivery`, `${LEASH}.returns`],
   },
   charm: {
     heading: `${CHARM}.heading`,
-    items: [...['size', 'count', 'designs', 'attach', 'separately'].map((id) => `${CHARM}.${id}`), `${LANDING}.delivery`, `${CHARM}.returns`],
+    items: [...['size', 'count', 'designs', 'letters', 'attach', 'separately'].map((id) => `${CHARM}.${id}`), `${LANDING}.delivery`, `${CHARM}.returns`],
   },
 }

@@ -53,7 +53,7 @@ export function HeroCream({ heroSize }: { heroSize: number }) {
             <span style={{ color: 'var(--color-sage)' }}>Jūsų.</span>
           </h1>
           <p style={{ fontFamily: "'DM Sans',sans-serif", fontSize: 18, color: 'var(--color-bark-light)', lineHeight: 1.7, maxWidth: 400, marginBottom: 40 }}>
-            Užsekite pakabuką ir pakeiskite savo šuns įvaizdį. Penkios sekundės, ir viskas.
+            Užmaukite pakabuką ir pakeiskite savo šuns įvaizdį. Kelios sekundės, ir viskas.
           </p>
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
             <Link href="/products" style={{ textDecoration: 'none' }}><Pill size="lg">Pirkti antkaklius</Pill></Link>
@@ -119,7 +119,7 @@ export function HeroBold({ heroSize }: { heroSize: number }) {
             Užsekite.<br />Parodykite.
           </h1>
           <p style={{ fontFamily: "'DM Sans',sans-serif", fontSize: 18, color: 'rgba(250,247,242,0.65)', lineHeight: 1.7, maxWidth: 400, marginBottom: 40 }}>
-            Vandeniui atsparūs šunų antkakliai su užmaunamais pakabukais. Pakeiskite savo šuns įvaizdį per penkias sekundes.
+            Vandeniui atsparūs šunų antkakliai su užmaunamais pakabukais. Pakeiskite savo šuns įvaizdį per kelias sekundes.
           </p>
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginBottom: 40 }}>
             <Link href="/products" style={{ textDecoration: 'none' }}><Pill size="lg">Pirkti antkaklius</Pill></Link>

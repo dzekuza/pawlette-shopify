@@ -13,8 +13,8 @@ interface ProductStorySectionProps {
 
 export function ProductStorySection({
   eyebrow = 'Mūsų istorija',
-  title = 'Gaminama rankomis, kad tarnautų metų metus',
-  body = 'Kiekvienas PawsCharm antkaklis siuvamas rankomis Lietuvoje iš BioThane medžiagos — atsparios vandeniui, purvui ir nubluko spalvai. Pasirinkite dydį, spalvą ir pakabukus, kurie atspindi jūsų šuns charakterį, ir gaukite daiktą, kuris atlaikys kiekvieną nuotykį.',
+  title = 'Gaminama rankomis Vilniuje',
+  body = 'Kiekvienas PawsCharm antkaklis siuvamas rankomis Lietuvoje iš BioThane medžiagos — ji nesugeria vandens ir lengvai nuvaloma. Pasirinkite dydį, spalvą ir pakabukus, kurie atspindi jūsų šuns charakterį.',
   imageAlt = 'Rankų darbo PawsCharm antkaklis',
   secondImageAlt = 'Juodai baltas šuo su rožiniu PawsCharm antkakliu ir violetiniais pakabukais-raidėmis „META“',
 }: ProductStorySectionProps) {

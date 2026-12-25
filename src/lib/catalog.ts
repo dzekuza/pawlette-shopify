@@ -233,14 +233,14 @@ function buildCharmCollectionProduct (charms: ShopifyCharm[], locale: string = '
     originalPrice: first.originalPrice,
     availableForSale: charms.some((c) => c.availableForSale),
     shortDescription: normalizeMarketingCopy(first.productDescription),
-    longDescription: normalizeMarketingCopy(first.description ?? first.productDescription) || 'Kiekvienas pakabukas užmaunamas ir numaunamas maždaug per penkias sekundes.',
+    longDescription: normalizeMarketingCopy(first.description ?? first.productDescription) || 'Kiekvienas pakabukas užmaunamas ir numaunamas per kelias sekundes.',
     image: cardImage,
     images,
     accentColor: first.bg,
     tintColor: `${first.bg}33`,
     ctaHref: '/products',
     ctaLabel: 'Pridėti konfigūratoriuje',
-    compatibilityNote: 'Suderinama su kiekvienu PawsCharm antkaklio rinkiniu.',
+    compatibilityNote: 'Maži (S) tinka S antkakliui, dideli (M/L) – M ir L antkakliams.',
     tags: ['Pakabukas'],
     charmVariants: charms,
     care: first.care,
@@ -251,7 +251,7 @@ function buildCharmCollectionProduct (charms: ShopifyCharm[], locale: string = '
 
 function buildCharmProduct (charm: ShopifyCharm, locale: string = 'lt'): ProductDetail {
   const images = getCharmGallery(charm)
-  const shortDescription = normalizeMarketingCopy(extractPlainText(charm.productDescription)) || 'Užmaunamas pakabukas visiems PawsCharm antkakliams.'
+  const shortDescription = normalizeMarketingCopy(extractPlainText(charm.productDescription)) || 'Užmaunamas silikoninis pakabukas PawsCharm antkakliui.'
 
   return applyLocaleOverlay({
     slug: slugFromCharmId(charm.id),
@@ -264,14 +264,14 @@ function buildCharmProduct (charm: ShopifyCharm, locale: string = 'lt'): Product
     originalPrice: charm.originalPrice,
     availableForSale: charm.availableForSale,
     shortDescription,
-    longDescription: normalizeMarketingCopy(charm.description) || `${charm.title} užmaunamas ir numaunamas maždaug per penkias sekundes. Rinkite mėgstamiausius ir keiskite stilių kasdien be jokių įrankių.`,
+    longDescription: normalizeMarketingCopy(charm.description) || `${charm.title} užmaunamas ir numaunamas per kelias sekundes. Rinkite mėgstamiausius ir keiskite stilių kasdien be jokių įrankių.`,
     image: images[0] ?? '',
     images,
     accentColor: charm.bg,
     tintColor: `${charm.bg}33`,
     ctaHref: '/products',
     ctaLabel: 'Pridėti konfigūratoriuje',
-    compatibilityNote: 'Suderinama su kiekvienu PawsCharm antkaklio rinkiniu.',
+    compatibilityNote: 'Maži (S) tinka S antkakliui, dideli (M/L) – M ir L antkakliams.',
     tags: ['Pakabukas'],
     features: charm.features,
     care: charm.care,
@@ -344,7 +344,7 @@ export function buildLeashProduct (leash: ShopifyCollar, opts?: { useParentMedia
     tintColor: hexToRgba(leash.color, 0.15),
     ctaHref: '/pavadeliai',
     ctaLabel: 'Žiūrėti pavadėlius',
-    compatibilityNote: 'Suderinamas su visais PawsCharm antkakliais.',
+    compatibilityNote: 'Maži (S) tinka S antkakliui, dideli (M/L) – M ir L antkakliams.',
     tags: leash.tags,
     features: leash.features,
     care: leash.care,
