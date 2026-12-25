@@ -10,9 +10,11 @@ updated: 2026-12-25
 > it (don't append) whenever the state changes. History belongs in [[session-log]]
 > and [[changelog]], not here.
 
-**Last updated:** 2026-12-25
+**Last updated:** 2026-12-26
 
 ## Current focus
+
+New 3D collar (2026-12-26, branch `feat/new-3d-collar`, pull request open, not live): the 3D viewer, colour buttons, AR and landing collar use the real buckle model, and the "Kiekviena detalė" section shows an open collar that gets its letters and buckles up on scroll. Not checked in Safari, on a real phone or in AR on an iPhone. Known mismatch: the small letter and shape tiles in the picker are still old greyish pictures. Before that:
 
 3D collar and charm models with product-page pictures (2026-12-25, no app code changed). Before that:
 

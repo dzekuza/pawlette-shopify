@@ -1,6 +1,6 @@
 ---
 tags: [meta, session-log]
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 # Session log
@@ -18,6 +18,11 @@ Entry format:
 - **Status:** what works now, what is half-done
 - **Next:** the first thing to do next session
 ```
+
+## 2026-12-26 — new 3D collar in the viewer and on scroll
+- **Changed:** new `web_collar.py` (gitignored) makes `collar-buckle.glb`, `collar-strap-flat.glb` and `src/lib/collar-opening.json`; `Collar3D*`, `CollarSwatchPreviews`, `ProductValueShowcase`; new `ScrollCollar`, `ScrollCollarScene`, `OpeningCollarModel`, `Collar3DLights`, `lib/collarOpening.ts`, `lib/charmBend.ts`, `lib/collar3dLighting.ts`.
+- **Status:** build and types pass; checked in Chromium on desktop, at phone width and with reduced motion. Not checked in Safari, on a real phone, or in AR on an iPhone.
+- **Next:** Rysard reviews the pull request (branch `feat/new-3d-collar`). The small letter and shape tiles in the picker still have the old colours.
 
 ## 2026-12-25 — scroll section and product image guide
 - **Changed:** `CharmMountingSequence`, `useScrollSequence`, LT/EN texts and `public/sequences/charm-mounting/` on branch `feat/charm-scroll-sequence`; new [[product-images]] guide, linked from `CLAUDE.md`, the vault and agent memory.

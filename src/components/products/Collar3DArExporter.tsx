@@ -4,9 +4,8 @@ import { useEffect, type RefObject } from 'react'
 import * as THREE from 'three'
 
 /**
- * Real-world size of one model unit, in metres. collar-customiser's Blender scene is authored at
- * 1 unit = 4 cm (scene unit scale 0.04), so the strap is 0.5 units = 2 cm wide and the ring has a
- * ~34 cm inner circumference, i.e. the S collar. Keep in sync with public/models/collar.glb.
+ * Real-world size of one model unit, in metres. The strap is 0.5 units = 2 cm wide and the collar
+ * is buckled at about 38 cm, i.e. an M. Keep in sync with public/models/collar-buckle.glb.
  */
 const AR_SCALE = 0.04
 

@@ -1,9 +1,9 @@
 /**
  * Geometry constants and layout maths for the 3D collar preview.
  *
- * Ported from collar-customiser/app/src/lib/collar.ts. Values are derived from
- * the Blender source (collar-customiser/blender/collar_source.blend) and must
- * stay in sync with public/models/collar.glb + charms.glb.
+ * The collar (public/models/collar-buckle.glb) is built by
+ * collar-customiser/blender/reference-model/web_collar.py, which prints the radii,
+ * hinge and free arc below: keep them in sync. 1 unit = 40 mm.
  *
  * Charm convention in the exported GLB (Three.js axes):
  *   local +X = reading direction
@@ -11,42 +11,56 @@
  *   local +Z = outward (readable face); origin sits on the charm's BACK face,
  *              vertically centred on the cap box.
  *
- * The strap is a circle in the XZ plane, centred on the origin.
+ * The strap is a circle in the XZ plane, centred on the origin, with a flat run
+ * under the rigid buckle.
  */
 
-/** Strap outer surface. Arc length for letter spacing is measured here. */
-export const TEXT_RADIUS = 1.597;
+export const COLLAR_URL = '/models/collar-buckle.glb';
+/** The same strap laid flat, for the scene that opens the collar (see collarOpening.ts). */
+export const FLAT_STRAP_URL = '/models/collar-strap-flat.glb';
+export const CHARMS_URL = '/models/charms.glb';
+export const DRACO_PATH = '/draco/';
 
-/** Where a charm's back face sits: 0.17 embedded into the strap, matching the original design. */
-export const BACK_RADIUS = 1.427;
+/** Strap outer surface. Arc length for letter spacing is measured here. */
+export const TEXT_RADIUS = 1.4533;
+
+/** Where a charm's back face sits: inside the strap, so the strap runs through the charm's slot (0.14 from its back). */
+export const BACK_RADIUS = 1.2695;
 
 /** Tracking between charms, in world units. */
 export const GAP = 0.09;
 
 /**
- * Charms render bigger than their native mesh scale (see Collar3DCharm.tsx),
- * so layoutCharms must reserve proportionally more arc length per charm or
- * neighbours overlap. Single source of truth — do not duplicate this value.
+ * Scale of the charm meshes; layoutCharms reserves arc length to match. At 1 a
+ * charm is its real 29.6 mm next to the 20 mm strap. Single source of truth — do
+ * not duplicate this value.
  */
-export const CHARM_SCALE = 1.2;
+export const CHARM_SCALE = 1;
+
+/**
+ * The charm mesh's own origin sits a little below its visual centre (the mounting-tunnel
+ * cut isn't perfectly centred), so a charm mounted at Y=0 reads as hanging low off the
+ * strap. This lifts the seated position without touching the Blender source.
+ */
+export const CHARM_Y_OFFSET = 0.04;
 
 /** Front of the collar, in degrees. The original "ROCKY" was centred here. */
 export const CENTRE_DEG = 140;
 
 /**
- * Buckle, rivets, keeper and D-ring occupy roughly 296deg..13deg.
+ * The buckle, snaps, D-ring and strap tip occupy roughly 269deg..12deg.
  * Charms must stay inside this arc.
  */
-export const FREE_ARC_DEG: [number, number] = [20, 290];
+export const FREE_ARC_DEG: [number, number] = [14, 267];
 
 /**
- * The buckle prong's hinge, measured from Buckle_Bar in collar.glb: the bar is a
+ * The buckle prong's hinge, measured from the prong bar of Buckle_Frame: the bar is a
  * rod running along +Y through this point, and the prong hangs off it pointing
  * along the strap. So the prong swings about world +Y here, and because the
  * strap is a ring in the XZ plane, that swing carries the prong's tip radially
  * away from the leather — i.e. it unbuckles.
  */
-export const PRONG_HINGE: [number, number, number] = [1.109, 0, 0.975];
+export const PRONG_HINGE: [number, number, number] = [0.4558, 0, 1.2142];
 
 /** How far the prong lifts when the collar is unbuckled, in radians (~40deg). Positive lifts away from the strap. */
 export const PRONG_OPEN = 0.7;
@@ -136,7 +150,7 @@ export function layoutName(name: string, centreDeg = CENTRE_DEG): PlacedCharm[] 
  * True if the laid-out name stays clear of the buckle and D-ring.
  *
  * Checks the name's actual angular SPAN, not just its arc length: the name is
- * centred on 140deg while the free arc (20..290deg) is centred on 155deg, so a
+ * centred on 140deg while the free arc is centred slightly off that, so a
  * name can be short enough to "fit" numerically yet still overrun the low end
  * and collide with the hardware.
  */
@@ -155,11 +169,20 @@ export function fitsOnCollar(name: string, centreDeg = CENTRE_DEG): boolean {
   return startDeg >= FREE_ARC_DEG[0] && endDeg <= FREE_ARC_DEG[1];
 }
 
-const DARK_BLUE_SWATCH = "#6B9FD4";
-const YELLOW_SWATCH = "#F9E4A0";
-/** Mustard sampled from the yellow product photo; the pale swatch token renders near-white in 3D. */
-const YELLOW_STRAP_COLOUR = "#D9A94A";
-export const DEFAULT_STRAP_COLOUR = "#27394D"; // Navy
+export const DEFAULT_STRAP_COLOUR = "#1A3A55"; // Navy
+
+/**
+ * UI swatch token -> the real stock colour, measured on the supplier's strap photos
+ * (obsidian/workflows/product-images.md). The product pictures use the same five.
+ */
+const STOCK_COLOURS: Record<string, string> = {
+  "#6B9FD4": DEFAULT_STRAP_COLOUR, // dark blue
+  "#1A3A55": DEFAULT_STRAP_COLOUR,
+  "#B8D8F4": "#8DDBE3", // blue
+  "#D4B8F4": "#B6A7D7", // violet
+  "#F4B5C0": "#EFCDC6", // pink
+  "#F9E4A0": "#F4C93D", // yellow
+};
 /** Deliberately not the default strap colour, or the charms vanish into the strap. */
 export const DEFAULT_CHARM_COLOUR = "#F2C149"; // Yellow
 
@@ -180,22 +203,18 @@ export const HARDWARE_COLOUR = "#EFF0F2";
 export const MATERIAL_DEFAULTS = {
   strap: { roughness: 0.45, metalness: 0.0, envMapIntensity: 0.35 },
   hardware: { roughness: 0.3, metalness: 0.75, envMapIntensity: 1.4 },
-  charm: { roughness: 0.55, metalness: 0.0, envMapIntensity: 0.6 },
+  charm: { roughness: 0.55, metalness: 0.0, envMapIntensity: 0.35 },
 } as const;
 
 /**
- * The strap/charm swatch hexes (`#F4B5C0`, `#F9E4A0`, `#B8D8F4`, `#D4B8F4`) are shared
- * brand tokens used all over the site's UI chrome (swatch dots, badges, landing sections).
- * Sampling the real product photos (e.g. `public/collar-pink.png`) shows the actual printed
- * silicone reads noticeably darker and less saturated than those tokens -- the pink strap
- * there is ~#D58D8E, not #F4B5C0. Rather than change the shared tokens (which would also
- * repaint every swatch dot and badge site-wide), this darkens/desaturates only the color fed
- * into the 3D materials, so the render matches the product photography.
+ * The strap/charm swatch hexes are shared brand tokens used all over the site's UI chrome
+ * (swatch dots, badges, landing sections), not the colours of the real product. The five
+ * stock colours are looked up; any other hex is darkened and desaturated, which is how the
+ * tokens differ from the photographed material.
  */
 export function toMaterialColour(hex: string): string {
-  // "Dark blue" swatch token (#6B9FD4) is a mid-blue for UI chrome; the real strap is navy.
-  if (hex.toUpperCase() === DARK_BLUE_SWATCH) return DEFAULT_STRAP_COLOUR;
-  if (hex.toUpperCase() === YELLOW_SWATCH) return YELLOW_STRAP_COLOUR;
+  const stock = STOCK_COLOURS[hex.toUpperCase()];
+  if (stock) return stock;
   const clean = hex.replace("#", "");
   const r = parseInt(clean.slice(0, 2), 16) / 255;
   const g = parseInt(clean.slice(2, 4), 16) / 255;

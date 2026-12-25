@@ -181,6 +181,7 @@ Blender is at `/Applications/Blender.app`.
 | `glb/collar_closed.glb`, `glb/collar_flat.glb`, `glb/charms.glb` | Models for the web, real size |
 | `charm_shapes.py` | The outline of each charm |
 | `build_collar.py`, `make_all.py` | Rebuild the first .blend and the GLBs |
+| `web_collar.py` | The collar on the website: writes `public/models/collar-buckle.glb` (viewer, colour buttons, AR), `collar-strap-flat.glb` and `src/lib/collar-opening.json` (the opening animation) |
 | `website_scenes.py` | Names, colours and cameras of the picture scenes |
 
 - Modelled charms: **A, H, K, M, N, W, paw, flower, heart**. Other letters and the star do not exist here. To add one, write its outline in `charm_shapes.py`, following the ones there.
@@ -199,6 +200,8 @@ $BL --background --factory-startup --python website_scenes.py -- build
 # render OUT_DIR SAMPLES SCALE_PERCENT scene
 $BL --background pawcharms_website.blend --python website_scenes.py -- render /tmp/draft 32 50 collar-navy
 ```
+
+The website's 3D collar takes a few seconds: `$BL --background --factory-startup --python web_collar.py`. It prints the radii, hinge and free arc that `src/lib/collar3d.ts` must repeat. The viewer turns the site's swatch colours into the real ones with `STOCK_COLOURS` in that file. Its letters come from the older `public/models/charms.glb`.
 
 If Blender is open with its MCP add-on, look at the open file first and do not overwrite unsaved work.
 

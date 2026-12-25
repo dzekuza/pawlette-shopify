@@ -4,19 +4,12 @@ import { Canvas, useThree } from '@react-three/fiber'
 import { Center, Environment, OrbitControls } from '@react-three/drei'
 import { Suspense, useLayoutEffect, useRef, useEffect, useState, type ReactNode } from 'react'
 import * as THREE from 'three'
+import { Collar3DLights } from '@/components/products/Collar3DLights'
 import { Collar3DMesh } from '@/components/products/Collar3DMesh'
 import { Collar3DArExporter } from '@/components/products/Collar3DArExporter'
 import type { CharmSpec } from '@/lib/collar3d'
+import { COLLAR_ENV_INTENSITY, COLLAR_GL } from '@/lib/collar3dLighting'
 
-/**
- * Swatch hexes are sampled from product PHOTOS, which already bake in studio
- * light. Re-lighting them with a full-strength HDRI double-counts it and washes
- * the pastels to near-white, so the environment is dialled back to match the
- * photography. The hardware compensates with a high per-material
- * envMapIntensity (see MATERIAL_DEFAULTS) so it still reads as metal.
- */
-const ENV_INTENSITY = 0.5
-const TONE_EXPOSURE = 0.7
 
 /** Extra breathing room around the model's bounding sphere so it never touches the frame edge. */
 const FIT_MARGIN = 1.3
@@ -141,16 +134,13 @@ export default function Collar3DScene({
         frameloop={loop}
         shadows="percentage"
         camera={{ position: [-5.0, 2.0, -4.2], fov: 40 }}
-        gl={{ toneMappingExposure: TONE_EXPOSURE }}
+        gl={COLLAR_GL}
         style={{
           touchAction: interactive && !isMobile ? 'none' : 'pan-y',
           pointerEvents: interactive ? 'auto' : 'none',
         }}
       >
-        <ambientLight intensity={0.45} />
-        <directionalLight position={[-4, 6, -3]} intensity={2.4} castShadow />
-        <directionalLight position={[3, 4, 4]} intensity={1.4} />
-        <directionalLight position={[0, -3, -5]} intensity={0.5} />
+        <Collar3DLights castShadow />
         <Suspense fallback={null}>
           <FitCameraToView margin={fitMargin}>
             <group ref={modelRef} rotation={modelRotation} scale={modelScale} position={modelPosition}>
@@ -172,7 +162,7 @@ export default function Collar3DScene({
               onReady={onArModelReady}
             />
           )}
-          <Environment preset="studio" environmentIntensity={ENV_INTENSITY} />
+          <Environment preset="studio" environmentIntensity={COLLAR_ENV_INTENSITY} />
           {onReady && <SceneReadySignal onReady={onReady} />}
         </Suspense>
         <OrbitControls
