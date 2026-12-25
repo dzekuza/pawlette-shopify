@@ -19,10 +19,15 @@ Entry format:
 - **Next:** the first thing to do next session
 ```
 
+## 2026-12-25 (late night) — Own text for leash and charm pages
+- **Changed:** `lib/product-faq.ts` (new), `FAQ`, `ProductPageShell`, `ProductValueShowcase`, `About`, `seo.ts`, `messages/*.json` (see [[changelog]]).
+- **Status:** build and lint pass; 14 pages checked on the local production build. On branch `fix/product-page-duplicate-text`, not merged.
+- **Next:** merge, then submit the leash and charm pages to IndexNow.
+
 ## 2026-12-25 (late night) — Audit notice "Canonicalized to another URL"
 - **Changed:** `site-config.ts` (`CHARM_HUB_SLUG`), `catalog.ts`, `seo.ts`, `db.ts`, `productTranslations.ts`, `CharmGrid`, `sitemap.ts`, `proxy.ts` (see [[changelog]]).
-- **Status:** build passes; redirects, 11 pages and the sitemap compared with the live site. On branch `fix/charms-duplicate-url`, not merged.
-- **Next:** merge. The audit will keep listing the five leash colour pages; that is intended.
+- **Status:** build passes; redirects, 11 pages and the sitemap compared with the live site. PR 9 merged and live.
+- **Next:** nothing here. The audit will keep listing the five leash colour pages; that is intended.
 
 ## 2026-12-25 (late night) — PR 7 live, IndexNow key
 - **Changed:** `public/efcb85d02a4d45f78ac2df66910e48d4.txt` (IndexNow key for Bing, DuckDuckGo and Yahoo; public by design).

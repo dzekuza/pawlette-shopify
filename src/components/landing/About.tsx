@@ -145,7 +145,7 @@ export function About({
         <div aria-hidden="true" className="absolute right-[6%] top-3 w-[30%] max-w-[130px] rotate-[34deg] transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:rotate-[28deg] aspect-square">
           <Image src="/hero-figma/bento-paw-print.png" alt="" fill sizes="130px" className="object-contain" />
         </div>
-        <div aria-hidden="true" className="absolute right-[2%] top-[60%] w-[26%] max-w-[110px] rotate-[46deg] transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:rotate-[40deg] aspect-square">
+        <div aria-hidden="true" className="absolute right-[38%] top-6 w-[26%] md:right-[2%] md:top-[60%] max-w-[110px] rotate-[46deg] transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:rotate-[40deg] aspect-square">
           <Image src="/hero-figma/bento-letter-s.png" alt="" fill sizes="110px" className="object-contain" />
         </div>
       </BentoCard>

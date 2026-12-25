@@ -335,47 +335,177 @@
       "notFoundTitle": "Product not found",
       "breadcrumbShop": "Shop",
       "colorLabel": "Color",
-      "story": {
-        "eyebrow": "Our story",
-        "title": "Handmade to last for years",
-        "body": "Every PawsCharm collar is hand-sewn in Lithuania from BioThane — resistant to water, mud, and fading. Pick a size, color, and charms that match your dog's personality, and get a collar built to handle every adventure."
-      },
-      "collarStory": {
-        "title": "A BioThane dog collar, handmade in Vilnius",
-        "body": "We sew every PawsCharm collar from BioThane webbing. It does not absorb water or odors, and a damp cloth is enough to clean it after a walk. Pick a size and color, then spell your dog's name in letter charms."
-      },
-      "aboutHeading": {
-        "eyebrow": "About us",
-        "title": "Personalized dog collars with name.<br></br>Custom-fitted for your dog"
-      },
-      "aboutCards": {
-        "craftsmanship": {
-          "eyebrow": "Handmade",
-          "heading": "Every collar is handmade",
-          "description": "Premium-quality BioThane dog collar"
+      "sections": {
+        "collar": {
+          "aboutHeading": {
+            "eyebrow": "About us",
+            "title": "Personalized dog collars with name.<br></br>Custom-fitted for your dog"
+          },
+          "aboutCards": {
+            "craftsmanship": {
+              "eyebrow": "Handmade",
+              "heading": "Every collar is handmade",
+              "description": "Premium-quality BioThane dog collar"
+            },
+            "personalization": {
+              "eyebrow": "Personalization",
+              "heading": "Personalized with signature charms",
+              "description": "Magnetic silicone PawsCharm charms — personalize it your way"
+            },
+            "pairing": {
+              "eyebrow": "Pairing",
+              "heading": "Build a collar that matches your dog",
+              "description": "Choose a leash that pairs perfectly with your dog's collar"
+            }
+          },
+          "story": {
+            "eyebrow": "Our story",
+            "title": "A BioThane dog collar, handmade in Vilnius",
+            "body": "We sew every PawsCharm collar from BioThane webbing. It does not absorb water or odors, and a damp cloth is enough to clean it after a walk. Pick a size and color, then spell your dog's name in letter charms."
+          },
+          "valueShowcase": {
+            "eyebrow": "Why choose us",
+            "title": "Every detail built for your dog",
+            "values": [
+              "Resistant to water and mud",
+              "Swap charms in 5 seconds",
+              "BioThane material, won't fade",
+              "Handmade in Lithuania",
+              "Adjustable size as your dog grows",
+              "30-day money-back guarantee"
+            ]
+          }
         },
-        "personalization": {
-          "eyebrow": "Personalization",
-          "heading": "Personalized with signature charms",
-          "description": "Magnetic silicone PawsCharm charms — personalize it your way"
+        "leash": {
+          "aboutHeading": {
+            "eyebrow": "About the leash",
+            "title": "A BioThane dog leash.<br></br>In the same colors as the collar"
+          },
+          "aboutCards": {
+            "craftsmanship": {
+              "eyebrow": "Handmade",
+              "heading": "Every leash is handmade in Vilnius",
+              "description": "BioThane webbing, 1.5 m long and 20 mm wide"
+            },
+            "personalization": {
+              "eyebrow": "The set",
+              "heading": "Pair it with a collar and charms",
+              "description": "Collar, leash and charms come in the same five colors"
+            },
+            "pairing": {
+              "eyebrow": "Comfort",
+              "heading": "A padded handle and two carabiner clips",
+              "description": "For everyday walks in the city and out of town"
+            }
+          },
+          "story": {
+            "eyebrow": "Material",
+            "title": "After the rain, just wipe it clean",
+            "body": "We make the leash from the same BioThane webbing as our collars. A polyester core gives it strength, and the coating keeps water out. After a wet or muddy walk, wipe the leash with a damp cloth and hang it up."
+          },
+          "valueShowcase": {
+            "eyebrow": "Why choose it",
+            "title": "A simple leash for every day",
+            "values": [
+              "Waterproof webbing",
+              "1.5 m long",
+              "Padded handle",
+              "Two carabiner clips",
+              "Handmade in Lithuania",
+              "30-day returns"
+            ]
+          },
+          "faq": {
+            "heading": "Leash questions, answered",
+            "included": {
+              "question": "What do I get when I order a leash?",
+              "answer": "One BioThane leash in the color you pick, with a padded handle and two carabiner clips. The collar and charms are sold separately."
+            },
+            "measurements": {
+              "question": "What are the leash measurements?",
+              "answer": "It is 1.5 m long and 20 mm wide. Every color comes in the same size, so color is the only thing to choose."
+            },
+            "colors": {
+              "question": "Which leash colors can I choose?",
+              "answer": "Dark blue, blue, yellow, pink or purple. PawsCharm collars come in the same colors. If a color is sold out, its swatch is crossed out."
+            },
+            "cleaning": {
+              "question": "How do I clean a muddy leash?",
+              "answer": "A damp cloth is usually enough. For dried-on mud, wash it with warm water and a little soap. Keep DEET insect repellent away from it, because it can leave stains."
+            },
+            "returns": {
+              "question": "Can I return the leash?",
+              "answer": "Yes. You can return an unused leash in its original packaging within 30 days, and returns are free."
+            }
+          }
         },
-        "pairing": {
-          "eyebrow": "Pairing",
-          "heading": "Build a collar that matches your dog",
-          "description": "Choose a leash that pairs perfectly with your dog's collar"
+        "charm": {
+          "aboutHeading": {
+            "eyebrow": "About the charms",
+            "title": "Letters and shapes.<br></br>Spell your dog's name"
+          },
+          "aboutCards": {
+            "craftsmanship": {
+              "eyebrow": "Name",
+              "heading": "Your dog's name on the collar",
+              "description": "One collar holds up to 6 charms"
+            },
+            "personalization": {
+              "eyebrow": "Choice",
+              "heading": "Letters and four shapes",
+              "description": "Five colors you can mix and match"
+            },
+            "pairing": {
+              "eyebrow": "Swapping",
+              "heading": "A new look in 5 seconds",
+              "description": "Charms hold with a magnet, no tools needed"
+            }
+          },
+          "story": {
+            "eyebrow": "How it works",
+            "title": "Same collar, a new look every time",
+            "body": "Magnetic silicone charms attach straight to a PawsCharm collar. Spell the name today, then add a heart or a star for a special day. You do not need a new collar for that."
+          },
+          "valueShowcase": {
+            "eyebrow": "Why choose them",
+            "title": "Small charms, plenty of combinations",
+            "values": [
+              "Swapped in 5 seconds",
+              "Letters and 4 shapes",
+              "Five colors",
+              "Soft silicone",
+              "No tools needed",
+              "30-day returns"
+            ]
+          },
+          "faq": {
+            "heading": "Charm questions, answered",
+            "size": {
+              "question": "Which charm size should I choose?",
+              "answer": "Match the charm to the collar: Small (S) for an S collar, Large (M/L) for M and L collars."
+            },
+            "count": {
+              "question": "How many charms fit on a collar?",
+              "answer": "Up to 6. When you buy a collar, 5 charms are included in the price and the sixth costs €3.99."
+            },
+            "designs": {
+              "question": "Which charms are available?",
+              "answer": "Letters for your dog's name and four shapes: paw, heart, flower and star. Colors are blue, dark blue, purple, pink and yellow."
+            },
+            "attach": {
+              "question": "How do I attach and remove a charm?",
+              "answer": "Each charm holds to the collar with a magnet. You can attach or swap one in about 5 seconds, with no tools."
+            },
+            "separately": {
+              "question": "Can I buy charms without a collar?",
+              "answer": "Yes. One charm costs €3.99. They are made for PawsCharm collars, so they are an easy way to add to one you already have."
+            },
+            "returns": {
+              "question": "Can I return charms?",
+              "answer": "Yes. You can return unused charms in their original packaging within 30 days, and returns are free."
+            }
+          }
         }
-      },
-      "valueShowcase": {
-        "eyebrow": "Why choose us",
-        "title": "Every detail built for your dog",
-        "values": [
-          "Resistant to water and mud",
-          "Swap charms in 5 seconds",
-          "BioThane material, won't fade",
-          "Handmade in Lithuania",
-          "Adjustable size as your dog grows",
-          "30-day money-back guarantee"
-        ]
       },
       "comparison": {
         "eyebrow": "Comparison",
@@ -450,21 +580,7 @@
       "decorateCharmTitle": "Decorate your charm",
       "seo": {
         "breadcrumbHome": "Home",
-        "breadcrumbProducts": "Products",
-        "faqSchema": {
-          "everydayUse": {
-            "question": "Is the {product} suitable for everyday use?",
-            "answer": "Yes. PawsCharm products are built for everyday walks, clean easily, and stay looking sharp even after rain or muddy adventures."
-          },
-          "combineProducts": {
-            "question": "Can it be combined with other PawsCharm products?",
-            "answer": "Yes. Charms fit every PawsCharm collar, and leashes are visually matched to our color collection and everyday sets."
-          },
-          "shipping": {
-            "question": "How long does shipping take?",
-            "answer": "Orders ship within 1–2 business days. Delivery within Lithuania typically takes 1-3 business days, and 3-7 business days to other EU countries."
-          }
-        }
+        "breadcrumbProducts": "Products"
       }
     },
     "charmDecorator": {
