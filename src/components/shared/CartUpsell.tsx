@@ -7,6 +7,7 @@ import { ChevronRight } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { addLinesToCart, type ShopifyCartLine } from '@/lib/cart';
+import { optionLabel } from '@/lib/cart-line-text';
 import { localizeHref } from '@/lib/locale-path';
 import ltMessages from '@/messages/lt.json';
 import enMessages from '@/messages/en.json';
@@ -14,7 +15,7 @@ import enMessages from '@/messages/en.json';
 // CartUpsell is rendered inside CartDrawer, which is mounted globally in the
 // root layout (src/app/layout.tsx), outside the `[locale]` route segment —
 // it has no NextIntlClientProvider ancestor on migrated routes (/, /en,
-// /products) OR on non-migrated ones (/faq, /cart, /checkout, /account).
+// /products) OR on non-migrated ones (/faq, /checkout, /account).
 // Calling next-intl's useTranslations() here would throw ("No intl context
 // found") on every single page load. So instead of the hook, resolve copy
 // from a plain object keyed by the URL's locale prefix, mirroring the same
@@ -151,8 +152,8 @@ export function CartUpsell({ lines, onNavigate }: CartUpsellProps) {
             <button
               key={color}
               onClick={() => setSelectedColor(color)}
-              title={color}
-              aria-label={color}
+              title={optionLabel(color, locale)}
+              aria-label={optionLabel(color, locale)}
               className={cn(
                 'h-4 w-4 cursor-pointer rounded-full border-none p-0 outline-offset-2 transition-transform',
                 color === selectedColor ? 'scale-110 outline outline-2 outline-bark' : 'outline outline-1 outline-bark/20',

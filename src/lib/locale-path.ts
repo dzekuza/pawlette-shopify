@@ -1,14 +1,14 @@
 // Shared helpers for components that must resolve/apply locale WITHOUT
 // next-intl's context-dependent hooks (useLocale/useTranslations/createNavigation's
 // Link), because they're rendered on routes outside the `[locale]` segment
-// too (/faq, /cart, /checkout, /account, /pavadeliai) where there is no
+// too (/faq, /checkout, /account, /pavadeliai) where there is no
 // NextIntlClientProvider ancestor. See LanguageSwitcher.tsx, LandingNav.tsx,
 // LandingFooter.tsx, ProductCard.tsx, CartDrawer.tsx, CartUpsell.tsx.
 
 // Routes that have been migrated under the `[locale]` segment and therefore
-// have a working `/en/...` counterpart. Every other route (/faq, /cart,
+// have a working `/en/...` counterpart. Every other route (/faq,
 // /checkout, /account, /pavadeliai, /guide/*, etc.) has no English version.
-export const PHASE_1_LOCALIZED_PREFIXES = ['/', '/products', '/ar'] as const;
+export const PHASE_1_LOCALIZED_PREFIXES = ['/', '/products', '/ar', '/cart'] as const;
 
 /** Does `pathname` (bare or `/en`-prefixed) fall under a migrated Phase-1 route? */
 export function isLocalizedPath(pathname: string): boolean {

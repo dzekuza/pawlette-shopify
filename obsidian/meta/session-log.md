@@ -19,6 +19,16 @@ Entry format:
 - **Next:** the first thing to do next session
 ```
 
+## 2026-12-25 (late night) — English cart
+- **Changed:** cart page, cart drawer, upsell colour labels, language routing (see [[changelog]]).
+- **Status:** build passes; cart checked in both languages on a local build with real Shopify carts. Not merged.
+- **Next:** merge; decide on the charm size for M collars (see "Next up" in [[status]]).
+
+## 2026-12-25 (late night) — PR 15 merged
+- **Changed:** nothing new in code; PR 15 (colour names, leash button text) merged to main and deployed.
+- **Status:** live; see [[status]].
+- **Next:** English cart: names in the drawer and the "View full cart" link.
+
 ## 2026-12-25 (late night) — English colour names and leash button text
 - **Changed:** `pdpConstants.ts`, `ConfiguratorSections.tsx` (see [[changelog]]).
 - **Status:** build and lint pass; leash and collar pages checked in both languages on a local build. Not merged.

@@ -12,6 +12,8 @@ import { PrimaryButton } from '@/components/shared/PrimaryButton';
 import { CartUpsell } from '@/components/shared/CartUpsell';
 import { EmptyState } from '@/components/storefront/EmptyState';
 import { PaymentBadges } from '@/components/storefront/PaymentBadges';
+import { cartLineOptions, cartLineTitle } from '@/lib/cart-line-text';
+import { localizeHref } from '@/lib/locale-path';
 import { FREE_SHIPPING_THRESHOLD, SHIPPING_COST } from '@/lib/site-config';
 import ltMessages from '@/messages/lt.json';
 import enMessages from '@/messages/en.json';
@@ -20,8 +22,8 @@ export const CART_DRAWER_OPEN_EVENT = 'cart-drawer:open';
 
 // CartDrawer is mounted globally in the root layout (src/app/layout.tsx),
 // outside the `[locale]` route segment — it has no NextIntlClientProvider
-// ancestor, on migrated routes (/, /en, /products) OR on non-migrated ones
-// (/faq, /cart, /checkout, /account). Calling next-intl's useTranslations()
+// ancestor, on migrated routes (/, /en, /products, /cart) OR on non-migrated ones
+// (/faq, /checkout, /account). Calling next-intl's useTranslations()
 // here would throw ("No intl context found") on every single page load,
 // since the drawer's own render tree never sits inside the provider even
 // when the *page* underneath it does. So instead of the hook, resolve copy
@@ -142,7 +144,7 @@ export function CartDrawer() {
                   icon={PawPrint}
                   title={t.emptyTitle}
                   description={t.emptyDescription}
-                  actionHref="/products"
+                  actionHref={localizeHref('/products', locale)}
                   actionLabel={t.emptyActionLabel}
                 />
               </div>
@@ -172,6 +174,7 @@ export function CartDrawer() {
                   <div className="flex flex-col gap-2.5">
                     {lines.map(line => {
                       const lineTotal = parseFloat(line.cost.totalAmount.amount);
+                      const options = cartLineOptions(line, locale);
                       const thumb = line.merchandise.image?.url ?? line.merchandise.product.featuredImage?.url;
                       return (
                         <div
@@ -186,11 +189,11 @@ export function CartDrawer() {
                           </div>
                           <div className="flex-1 min-w-0">
                             <p className="text-[14px] font-semibold mb-0.5 truncate text-bark">
-                              {line.merchandise.product.title}
+                              {cartLineTitle(line, locale)}
                             </p>
                             <p className="text-[12px] opacity-60 text-bark">
                               {t.quantity.replace('{count}', String(line.quantity))}
-                              {line.merchandise.title && line.merchandise.title !== 'Default Title' && ` · ${line.merchandise.title}`}
+                              {options && ` · ${options}`}
                             </p>
                           </div>
                           <div className="flex flex-col items-end gap-1.5 shrink-0">
@@ -237,7 +240,7 @@ export function CartDrawer() {
                   </PrimaryButton>
 
                   <Link
-                    href="/cart"
+                    href={localizeHref('/cart', locale)}
                     onClick={() => setOpen(false)}
                     className="block text-center text-[13px] font-semibold mt-3 no-underline opacity-75 text-bark"
                   >

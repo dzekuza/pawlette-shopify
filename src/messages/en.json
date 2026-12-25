@@ -710,6 +710,27 @@
       "addAriaLabel": "Add {name} to cart",
       "viewAriaLabel": "View {name}"
     },
+    "cartPage": {
+      "metaTitle": "Cart",
+      "metaDescription": "Review your PawsCharm items before checkout.",
+      "itemCount": "{count, plural, one {# item} other {# items}}",
+      "freeShippingRemaining": "You're <strong>€{amount}</strong> away from free shipping",
+      "freeShippingRemainingShort": "€{amount} left until free shipping",
+      "freeShippingTitle": "Free shipping!",
+      "freeShippingBody": "Your order qualifies for free shipping.",
+      "continueShopping": "Continue shopping",
+      "summary": "Order summary",
+      "total": "Total",
+      "totalNote": "The final price is calculated at checkout",
+      "checkout": "Continue to checkout",
+      "trustNote": "Secure checkout · Ships from Vilnius",
+      "returnsNote": "30-day return guarantee",
+      "links": {
+        "charms": "Charms",
+        "leashes": "Leashes",
+        "sizing": "How to choose a size"
+      }
+    },
     "cartDrawer": {
       "dialogAriaLabel": "Cart",
       "title": "Your cart",
