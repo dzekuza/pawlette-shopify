@@ -5,6 +5,7 @@ import dynamic from 'next/dynamic'
 import { useCallback, useMemo, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { Check } from 'lucide-react'
+import { toMaterialColour } from '@/lib/collar3d'
 import { cn } from '@/lib/utils'
 import { CharmDecoratorPanel } from '@/components/products/CharmDecoratorPanel'
 import { CharmDecoratorProvider } from '@/components/products/CharmDecoratorContext'
@@ -78,7 +79,7 @@ function SoldOutStrike() {
 export function ColorSwatches() {
   const t = useTranslations('products.configurator')
   const tPdp = useTranslations('products.pdp')
-  const { state: { configurator: { selectedColor, onColorChange } }, meta: { colorOptions } } = useCollarConfiguratorContext()
+  const { state: { configurator: { isLeash, selectedColor, onColorChange } }, meta: { colorOptions } } = useCollarConfiguratorContext()
   const pageIdle = useIdleAfterLoad()
   const [previewReady, setPreviewReady] = useState(false)
   const handlePreviewReady = useCallback(() => setPreviewReady(true), [])
@@ -104,10 +105,10 @@ export function ColorSwatches() {
               aria-label={label}
               aria-pressed={isSelected}
             >
-              {/* Colour dot shown until the 3D collar has loaded, then fades out. */}
+              {/* Colour dot shown until the 3D collar has loaded, then fades out. Leashes have no 3D preview: the dot stays, in the real strap colour. */}
               <span
                 aria-hidden='true'
-                style={{ background: option.fallback }}
+                style={{ background: isLeash ? toMaterialColour(option.strapColour) : option.fallback }}
                 className={cn('h-1/2 w-1/2 rounded-full transition-opacity duration-300', previewReady && 'opacity-0')}
               />
               {option.soldOut && <SoldOutStrike />}
@@ -120,10 +121,12 @@ export function ColorSwatches() {
           )
         })}
       </div>
-      {/* One shared WebGL canvas over the whole row; pointer events pass through to the buttons. */}
-      <div className='pointer-events-none absolute inset-0 z-[5] [&_*]:pointer-events-none!'>
-        {pageIdle && <CollarSwatchPreviews strapColours={strapColours} gap={SWATCH_GAP_PX} onReady={handlePreviewReady} />}
-      </div>
+      {/* One shared WebGL canvas over the whole row; pointer events pass through to the buttons. Collars only. */}
+      {!isLeash && (
+        <div className='pointer-events-none absolute inset-0 z-[5] [&_*]:pointer-events-none!'>
+          {pageIdle && <CollarSwatchPreviews strapColours={strapColours} gap={SWATCH_GAP_PX} onReady={handlePreviewReady} />}
+        </div>
+      )}
     </div>
   )
 }

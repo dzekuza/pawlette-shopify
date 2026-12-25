@@ -9,6 +9,11 @@ Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`. Record *why*, not just
 *what*; the diff already covers *what*.
 
+## 2026-12-25 — Leash colour buttons show colours, not collars
+
+- The colour buttons drew the 3D collar preview on every product. `useCollarConfigurator` now returns `isLeash`, and `ColorSwatches` skips the 3D preview for leashes.
+- Leash dots use `toMaterialColour`, the same strap colours as the 3D collars (dark blue is navy). Collar buttons are unchanged.
+
 ## 2026-12-25 — Fonts stored in the project
 
 - DM Sans and Caveat load through `next/font/local` from `src/app/fonts/`, not `next/font/google`. Vercel builds failed when Google Fonts sent a bad response.

@@ -19,10 +19,15 @@ Entry format:
 - **Next:** the first thing to do next session
 ```
 
+## 2026-12-25 (late night) — Leash colour buttons
+- **Changed:** `ConfiguratorSections.tsx`, `useCollarConfigurator.ts` (see [[changelog]]).
+- **Status:** build and lint pass; leash and collar pages checked in a local browser. Not merged.
+- **Next:** merge, then check the live leash page.
+
 ## 2026-12-25 (late night) — Fonts stored in the project
 - **Changed:** `src/app/fonts/` (new), `src/app/layout.tsx` (see [[changelog]]).
-- **Status:** build passes; text widths in every weight and element sizes on `/faq` are the same as live; the same two files are preloaded. Not merged.
-- **Next:** merge, then check the live fonts.
+- **Status:** build passes; text widths in every weight and element sizes on `/faq` are the same as live; the same two files are preloaded. Merged as PR 13 and live; the live font files are the ones in the project.
+- **Next:** see "Next up" in [[status]].
 
 ## 2026-12-25 (late night) — Ten confirmed product facts, Lithuanian letters in the name field
 - **Changed:** `messages/*.json`, `/faq`, guides, `catalog.ts`, `seo.ts`, `productTranslations.ts`, `llms.txt`, `pricing.md`, chat prompt; new `lib/charm-letters.ts` used by the three name fields (see [[changelog]]).
@@ -33,7 +38,7 @@ Entry format:
 - **Changed:** `messages/*.json`, `productTranslations.ts`, `seo.ts`, `catalog.ts`, `/faq`, guides, `llms.txt`, `pricing.md`, chat prompt (see [[changelog]]).
 - **Status:** build passes, changed files lint clean, 22 pages of the local production build have no old wording. Merged as PR 12.
 - **Decided:** Rysard confirmed the charms are not magnetic; the word is removed from all site copy, `llms.txt`, `pricing.md` and the chat prompt.
-- **Next:** merge; Rysard pastes the updated chat prompt into the widget.
+- **Next:** nothing; Rysard updated the chat widget prompt on 2026-12-25.
 
 ## 2026-12-25 (late night) — Home page FAQ data and Lithuanian DEET note
 - **Changed:** `app/[locale]/page.tsx`, `seo.ts`, both product routes, `messages/*.json` (see [[changelog]]).
