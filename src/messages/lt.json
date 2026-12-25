@@ -227,6 +227,8 @@
       "cta": "Kurk savo antkaklį →"
     },
     "stickyVideo": {
+      "muteAriaLabel": "Išjungti garsą",
+      "unmuteAriaLabel": "Įjungti garsą",
       "dismissAriaLabel": "Paslėpti vaizdo įrašą",
       "tooltip": "Kaip tai veikia",
       "closeAriaLabel": "Uždaryti vaizdo įrašą"

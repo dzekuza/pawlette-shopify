@@ -19,6 +19,11 @@ Entry format:
 - **Next:** the first thing to do next session
 ```
 
+## 2026-12-26 — mute button on the floating video
+- **Changed:** `StickyVideoWidget.tsx`, two labels in `lt.json`/`en.json`.
+- **Status:** on branch `feat/product-page-mobile`, not live. Checked in Chromium, not in Safari.
+- **Next:** Rysard reviews the branch.
+
 ## 2026-12-26 — staggered desktop gallery
 - **Changed:** new `MosaicGallery`; `CollarPhotoGrid` and `CharmPhotoGrid` use it; the 3D tiles always fill their parent (no more `variant`), `Collar3DGalleryTile` takes `fitMargin`; charm photos now open the lightbox.
 - **Status:** build and types pass; checked in Chromium at 1280, 1024, 768 and 375px. Not checked in Safari. On branch `feat/product-page-mobile`, not live.

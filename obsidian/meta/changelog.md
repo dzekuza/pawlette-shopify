@@ -9,6 +9,10 @@ Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`. Record *why*, not just
 *what*; the diff already covers *what*.
 
+## 2026-12-26 — Working mute button on the floating video
+
+- The speaker icon in `StickyVideoWidget` was only a picture. It is now a button that turns the sound off and on. On branch `feat/product-page-mobile`, not live.
+
 ## 2026-12-26 — Phone layout for product pages, colour cards
 
 - Product pages on phones follow the Caseon reference: centred title and price first, a gallery where the next picture peeks in, then pickers, short facts, payment and delivery, a returns banner and a fixed buy bar. The desktop buy panel is unchanged.

@@ -227,6 +227,8 @@
       "cta": "Build your collar →"
     },
     "stickyVideo": {
+      "muteAriaLabel": "Mute video",
+      "unmuteAriaLabel": "Unmute video",
       "dismissAriaLabel": "Hide video",
       "tooltip": "How it works",
       "closeAriaLabel": "Close video"
