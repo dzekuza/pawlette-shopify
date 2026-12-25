@@ -86,6 +86,7 @@ export function useScrollSequence({ sectionRef, canvasRef, path, count }: Scroll
             // A frame that cannot be decoded is skipped; its neighbour is drawn instead.
             decoding.delete(i)
             files[i] = undefined
+            decodeNearby()
           },
         )
       }
