@@ -36,7 +36,7 @@ export function ProductGrid({ products = [] }: { products?: ProductDetail[] }) {
         {/* Product cards grid / carousel */}
         {filteredProducts.length > 0 ? (
           <>
-            <div className="hide-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto md:hidden">
+            <div className="hide-scrollbar -mx-4 flex scroll-px-4 snap-x snap-mandatory gap-3 overflow-x-auto px-4 md:hidden">
               {filteredProducts.map((p, i) => (
                 <div key={p.id} className="shrink-0 basis-[calc((100%-12px)/1.4)] snap-start">
                   <ProductCard product={p} listName='landing_featured' index={i} />

@@ -15,6 +15,7 @@ import {
 import ltMessages from '@/messages/lt.json'
 import enMessages from '@/messages/en.json'
 import { localizeHref } from '@/lib/locale-path'
+import { stripCharmSize } from '@/lib/shopify'
 import { FREE_CHARMS } from '@/components/products/pdpConstants'
 
 type ProductCardProduct = LandingCollar | ProductDetail
@@ -52,52 +53,63 @@ export function ProductCard ({ product, href: hrefProp, listName, index = 0 }: P
   // the bare (Lithuanian) product path.
   const href = localizeHref(hrefProp ?? `/products/${product.slug}`, locale)
   const background = isDetail ? product.tintColor : product.bg
-  const title = product.name
+  // The charm card stands for both sizes, so its name leaves the size out.
+  const title = stripCharmSize(product.name)
   const price = product.price
   const originalPrice = product.originalPrice
   const productType = isDetail ? product.productType : 'collar'
   const soldOut = isDetail && !product.availableForSale
   // Free charms come with collars only, never with a leash or a charm.
-  const features = productType === 'collar'
-    ? [t.charmsIncluded.replace('{count}', String(FREE_CHARMS)), ...t.features.collar]
-    : t.features[productType]
+  const charmsIncluded = productType === 'collar' ? t.charmsIncluded.replace('{count}', String(FREE_CHARMS)) : null
 
   return (
     <CatalogCardLink
       href={href}
-      className='block rounded-[24px] bg-white p-3'
+      className='h-full rounded-[24px] bg-white p-3'
       onClick={listName ? () => trackSelectItem(listName, product, index) : undefined}
     >
-      <CatalogCard className='gap-3'>
-        <CatalogCardMedia alt={title} background={background} image={product.image} images={isDetail ? product.images : undefined} className='rounded-[16px]' />
-        <CatalogCardBody className='gap-2.5 px-0 pb-0 pt-0'>
-          <ul className='m-0 flex list-none flex-wrap gap-1.5 p-0'>
-            {soldOut && (
-              <li className='inline-flex items-center rounded-full bg-bark px-2.5 py-1.5 font-sans text-[12px] font-medium leading-none text-cream'>
-                {t.soldOut}
+      <CatalogCard className='gap-4'>
+        <CatalogCardMedia
+          alt={title}
+          background={background}
+          image={product.image}
+          images={isDetail ? product.images : undefined}
+          sizes='(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px'
+          className='rounded-[12px]'
+        >
+          {soldOut && (
+            <span className='absolute left-3 top-3 rounded-full bg-bark px-3 py-1.5 font-sans text-xs font-medium leading-none text-cream'>
+              {t.soldOut}
+            </span>
+          )}
+        </CatalogCardMedia>
+        {/* Name and price come first so they line up across cards, whatever the number of facts below. */}
+        <CatalogCardBody className='gap-3 px-1 pb-1 pt-0'>
+          <div className='flex flex-col gap-1'>
+            <CatalogCardTitle className='mb-0 line-clamp-2 text-base font-semibold leading-snug tracking-tight md:text-lg'>
+              {title}
+            </CatalogCardTitle>
+            <CatalogCardFooter>
+              <ProductPrice currentPrice={price} originalPrice={originalPrice} currentPriceClassName='text-lg' originalPriceClassName='text-sm' />
+              <span className='btn-press flex size-9 shrink-0 items-center justify-center rounded-full bg-surface-2 text-bark transition-colors duration-150 ease-out group-hover:bg-bark group-hover:text-cream'>
+                <ChevronRight className='size-4' aria-hidden='true' />
+              </span>
+            </CatalogCardFooter>
+          </div>
+          <ul className='m-0 flex list-none flex-col gap-1.5 border-t border-border p-0 pt-3'>
+            {charmsIncluded && (
+              <li className='flex items-start gap-2 font-sans text-sm font-medium leading-snug text-interactive-text'>
+                <Check className='mt-0.5 size-3.5 shrink-0' strokeWidth={2.5} aria-hidden='true' />
+                {charmsIncluded}
               </li>
             )}
-            {features.map((feature) => (
-              <li
-                key={feature}
-                className='inline-flex items-center gap-1.5 rounded-full bg-sage/10 px-2.5 py-1.5 font-sans text-[12px] font-medium leading-none text-interactive-text'
-              >
-                <Check className='h-3 w-3 shrink-0' strokeWidth={2.5} aria-hidden='true' />
+            {t.features[productType].map((feature) => (
+              <li key={feature} className='flex items-start gap-2 font-sans text-sm leading-snug text-bark-light'>
+                <Check className='mt-0.5 size-3.5 shrink-0 text-interactive-text' strokeWidth={2.5} aria-hidden='true' />
                 {feature}
               </li>
             ))}
           </ul>
-          <div className='flex flex-col gap-1'>
-            <CatalogCardTitle className='mb-0 line-clamp-2 text-base font-semibold leading-[1.5] tracking-[-0.5px] text-bark'>
-              {title}
-            </CatalogCardTitle>
-            <CatalogCardFooter className='items-end'>
-              <ProductPrice currentPrice={price} originalPrice={originalPrice} currentPriceClassName='text-lg' />
-              <span className='btn-press flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-bark/15 text-bark transition-colors duration-150 ease-out group-hover:bg-bark group-hover:text-cream'>
-                <ChevronRight className='h-3.5 w-3.5' aria-hidden='true' />
-              </span>
-            </CatalogCardFooter>
-          </div>
         </CatalogCardBody>
       </CatalogCard>
     </CatalogCardLink>
