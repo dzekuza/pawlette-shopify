@@ -344,7 +344,7 @@ export function buildLeashProduct (leash: ShopifyCollar, opts?: { useParentMedia
     tintColor: hexToRgba(leash.color, 0.15),
     ctaHref: '/pavadeliai',
     ctaLabel: 'Žiūrėti pavadėlius',
-    compatibilityNote: 'Maži (S) tinka S antkakliui, dideli (M/L) – M ir L antkakliams.',
+    compatibilityNote: 'Tų pačių spalvų kaip PawsCharm antkakliai.',
     tags: leash.tags,
     features: leash.features,
     care: leash.care,

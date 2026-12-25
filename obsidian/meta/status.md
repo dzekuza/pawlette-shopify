@@ -31,7 +31,6 @@ Branch `fix/slip-on-charm-wording`, waiting for review as a pull request (Rysard
 - Self-host DM Sans and Caveat (`next/font/local`): a production build failed on 2026-12-25 because of a bad Google Fonts response
 - After publishing pages, submit them to IndexNow (OpenSEO `submit_indexnow_urls`)
 - Request indexing of `/guide/silicone-vs-nylon-dog-collars` in Search Console (Google has not crawled it yet)
-- Shopify: the Lithuanian charm description still lists butterflies ("drugeliai") and "5 sekundes"; it shows on the charms page and can only be changed in Shopify
 - The charm page HTML is about 590 KB because it carries every charm variant's full data; sending only the fields the picker uses would shrink it
 - Product pages are 62px too wide at exactly 768px (two-column grid with a fixed 440px panel)
 - Paste the updated facts from `docs/ai-chat-prompt.md` into the live chat widget

@@ -48,7 +48,7 @@ const faqSchema = {
       name: 'Kaip ant antkaklio atsiranda šuns vardas?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Vardą sudėliojate iš užmaunamų raidžių pakabukų: telpa iki 6. Pirmi 5 pakabukai įskaičiuoti į antkaklio kainą, šeštas kainuoja 3,99 €. Raidės yra nuo A iki Z, be lietuviškų ženklų, todėl vietoj Ž rinkitės Z. Graviravimo nesiūlome.',
+        text: 'Vardą sudėliojate iš užmaunamų raidžių pakabukų: telpa iki 6. Pirmi 5 pakabukai įskaičiuoti į antkaklio kainą, šeštas kainuoja 3,99 €. Raidės yra nuo A iki Z, be lietuviškų ženklų: įrašius „Žara“, ant antkaklio bus ZARA. Graviravimo nesiūlome.',
       },
     },
     {
