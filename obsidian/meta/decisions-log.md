@@ -10,6 +10,19 @@ consequences. Use [[templates/adr-note]] for new entries. Newest first.
 
 ---
 
+## ADR-0011 — Scroll sequence pictures are AVIF made with avifenc
+
+- **Status:** Accepted
+- **Date:** 2026-12-26
+
+**Context.** The charm scroll section looked blocky and soft: WebP at quality 80, 1920 px wide, stretched on Retina screens. WebP kept blocks in the soft shadows even at quality 92.
+
+**Decision.** 2880 px (phone 1280 px) AVIF, 4:4:4, quality 80, made with `avifenc`, which keeps the page's cream exactly. The stills skip the Next.js image optimizer.
+
+**Consequences.** Larger download than before, still loaded only near the section. Browsers without AVIF (Safari before 16.4) do not show the pictures. `avifenc` must be installed to export again.
+
+---
+
 ## ADR-0010 — The collar in photos comes from Blender, not from the image generator
 
 - **Status:** Accepted

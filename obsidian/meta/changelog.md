@@ -9,6 +9,14 @@ Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`. Record *why*, not just
 *what*; the diff already covers *what*.
 
+## 2026-12-26 — Calmer product cards
+
+- `ProductCard` (landing, `/products`, `/pavadeliai`): name and price sit right under the picture, facts are a plain check list instead of stacked green pills, "Išparduota" is on the picture, cards in a row share one height. On phones the landing row runs to the screen edge and loads sharper pictures (`CatalogCardMedia` takes `sizes`). The charm card's name no longer ends in "— Dideli (M/L)". Live (PR 27).
+
+## 2026-12-26 — Sharper charm scroll section
+
+- The 72 pictures in `CharmMountingSequence` were blocky and soft (WebP quality 80, 1920 px). They are rendered again at 2880 px (phone 1280 px) as AVIF: 2.5 MB desktop, 1.0 MB phone, still loaded only near the section. Only the 11 frames around the scroll position stay decoded, because all 72 would need over 1 GB of memory. Phones get the phone still. Live (PR 27).
+
 ## 2026-12-26 — Hero buttons lead to the product pages
 
 - "Pirkti dabar" in the landing hero opens the collar page instead of scrolling to the builder, and "Žiūrėti pakabukus" is replaced by "Rinktis pavadėlį", which opens the leash page. On branch `feat/product-page-mobile`, not live.

@@ -19,6 +19,8 @@ interface CatalogCardMediaProps {
   image?: string
   /** Extra gallery images; when 2+ are given the media cycles through them on mouse hover. */
   images?: string[]
+  /** Width the picture is shown at, for picking the file size. */
+  sizes?: string
 }
 
 interface CatalogCardDescriptionProps {
@@ -60,19 +62,19 @@ export function CatalogCardMedia ({
   className,
   image,
   images,
+  sizes = '(max-width: 768px) 50vw, (max-width: 1280px) 33vw, 25vw',
 }: CatalogCardMediaProps) {
-  const MEDIA_SIZES = '(max-width: 768px) 50vw, (max-width: 1280px) 33vw, 25vw'
   const gallery = image ? [image, ...(images ?? []).filter((src) => src && src !== image)] : []
   return (
     <div className={cn('relative aspect-square overflow-hidden rounded-[20px]', className)} style={background ? { background } : undefined}>
       {gallery.length > 1 ? (
-        <HoverImageCarousel alt={alt} images={gallery} sizes={MEDIA_SIZES} />
+        <HoverImageCarousel alt={alt} images={gallery} sizes={sizes} />
       ) : image ? (
         <Image
           src={image}
           alt={alt}
           fill
-          sizes={MEDIA_SIZES}
+          sizes={sizes}
           className='block h-full w-full object-cover transition-transform duration-[250ms] ease-out [@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-105'
         />
       ) : null}

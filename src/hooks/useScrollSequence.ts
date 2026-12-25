@@ -8,12 +8,15 @@ interface ScrollSequenceOptions {
   /** Tall section whose scroll distance plays the sequence; its content should be sticky. */
   sectionRef: RefObject<HTMLElement | null>
   canvasRef: RefObject<HTMLCanvasElement | null>
-  /** Folder in `public/` with `desktop/00.webp…` and `mobile/00.webp…`. */
+  /** Folder in `public/` with `desktop/00.avif…` and `mobile/00.avif…`. */
   path: string
   count: number
 }
 
 const PARALLEL_LOADS = 6
+const PARALLEL_DECODES = 3
+/** Decoded frames kept on each side of the playhead. A 2880px frame takes 19 MB, so all 72 would need over 1 GB. */
+const DECODED_RADIUS = 5
 
 /** Every 8th frame first, then the gaps, so a fast scroll has something to show early on. */
 function loadOrder(count: number): number[] {
@@ -41,22 +44,57 @@ export function useScrollSequence({ sectionRef, canvasRef, path, count }: Scroll
     let refreshTimer: ReturnType<typeof setTimeout> | undefined
     let drawn = -1
     const playhead = { frame: 0 }
-    const frames: (HTMLImageElement | undefined)[] = Array.from({ length: count })
+    const files: (Blob | undefined)[] = Array.from({ length: count })
+    const bitmaps = new Map<number, ImageBitmap>()
+    const decoding = new Set<number>()
+
+    const distance = (i: number) => Math.abs(i - Math.round(playhead.frame))
 
     const draw = () => {
-      const target = Math.round(playhead.frame)
-      let nearest = -1
-      frames.forEach((image, i) => {
-        if (image && (nearest < 0 || Math.abs(i - target) < Math.abs(nearest - target))) nearest = i
-      })
-      const image = frames[nearest]
-      if (!image || nearest === drawn) return
-      if (canvas.width !== image.naturalWidth) {
-        canvas.width = image.naturalWidth
-        canvas.height = image.naturalHeight
+      const [nearest] = [...bitmaps.keys()].sort((a, b) => distance(a) - distance(b))
+      const bitmap = bitmaps.get(nearest)
+      if (!bitmap || (drawn >= 0 && distance(drawn) <= distance(nearest))) return
+      if (canvas.width !== bitmap.width) {
+        canvas.width = bitmap.width
+        canvas.height = bitmap.height
       }
-      context.drawImage(image, 0, 0)
+      context.drawImage(bitmap, 0, 0)
       drawn = nearest
+    }
+
+    /** Frees the frames far from the playhead and decodes the missing ones around it, nearest first. */
+    const decodeNearby = () => {
+      for (const [i, bitmap] of bitmaps) {
+        if (distance(i) <= DECODED_RADIUS) continue
+        bitmap.close()
+        bitmaps.delete(i)
+      }
+      const missing = files
+        .flatMap((file, i) => (file && distance(i) <= DECODED_RADIUS && !bitmaps.has(i) && !decoding.has(i) ? [{ file, i }] : []))
+        .sort((a, b) => distance(a.i) - distance(b.i))
+        .slice(0, PARALLEL_DECODES - decoding.size)
+      for (const { file, i } of missing) {
+        decoding.add(i)
+        void createImageBitmap(file).then(
+          (bitmap) => {
+            decoding.delete(i)
+            if (cancelled) return bitmap.close()
+            bitmaps.set(i, bitmap)
+            update()
+          },
+          () => {
+            // A frame that cannot be decoded is skipped; its neighbour is drawn instead.
+            decoding.delete(i)
+            files[i] = undefined
+            decodeNearby()
+          },
+        )
+      }
+    }
+
+    const update = () => {
+      draw()
+      decodeNearby()
     }
 
     const load = async () => {
@@ -65,15 +103,12 @@ export function useScrollSequence({ sectionRef, canvasRef, path, count }: Scroll
       const next = async (): Promise<void> => {
         const i = queue.shift()
         if (i === undefined || cancelled) return
-        const image = new Image()
-        image.src = `${path}/${folder}/${String(i).padStart(2, '0')}.webp`
-        // A frame that fails to load is skipped; its neighbour is drawn instead.
-        const ready = await image.decode().then(() => true, () => false)
+        const file = await fetch(`${path}/${folder}/${String(i).padStart(2, '0')}.avif`)
+          .then((response) => (response.ok ? response.blob() : undefined))
+          .catch(() => undefined)
         if (cancelled) return
-        if (ready) {
-          frames[i] = image
-          draw()
-        }
+        files[i] = file
+        decodeNearby()
         return next()
       }
       await Promise.all(Array.from({ length: PARALLEL_LOADS }, next))
@@ -86,7 +121,7 @@ export function useScrollSequence({ sectionRef, canvasRef, path, count }: Scroll
       gsap.registerPlugin(ScrollTrigger)
       const timeline = gsap.timeline({
         scrollTrigger: { trigger: section, start: 'top top', end: 'bottom bottom', scrub: 0.4 },
-        onUpdate: draw,
+        onUpdate: update,
       })
       // The last tenth of the scroll holds the finished picture.
       timeline.to(playhead, { frame: count - 1, ease: 'none', duration: 0.9 }).to({}, { duration: 0.1 })
@@ -113,6 +148,7 @@ export function useScrollSequence({ sectionRef, canvasRef, path, count }: Scroll
 
     return () => {
       cancelled = true
+      bitmaps.forEach((bitmap) => bitmap.close())
       clearTimeout(refreshTimer)
       observer.disconnect()
       revert?.()
