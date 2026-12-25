@@ -4,12 +4,10 @@ import { Canvas, useThree } from '@react-three/fiber'
 import { Center, Environment } from '@react-three/drei'
 import { Suspense, useEffect, useLayoutEffect, useRef } from 'react'
 import * as THREE from 'three'
+import { Collar3DLights } from '@/components/products/Collar3DLights'
 import { Collar3DMesh } from '@/components/products/Collar3DMesh'
 import { HARDWARE_COLOUR, type CharmSpec } from '@/lib/collar3d'
-
-/** Same photography-matched lighting as Collar3DScene, so a swatch collar reads like the main preview. */
-const ENV_INTENSITY = 0.5
-const TONE_EXPOSURE = 0.7
+import { COLLAR_ENV_INTENSITY, COLLAR_GL } from '@/lib/collar3dLighting'
 
 /** Camera direction of the main 3D tile, scaled far out: the ortho camera works in pixels, so the model is ~25x scaled up. */
 const VIEW_DIRECTION = new THREE.Vector3(-5, 2, -4.2).normalize()
@@ -97,16 +95,13 @@ export default function CollarSwatchPreviews({ strapColours, gap, onReady }: Col
       frameloop="demand"
       dpr={[1, 2]}
       camera={{ position: CAMERA_POSITION.toArray(), zoom: 1, near: 1, far: 1000 }}
-      gl={{ toneMappingExposure: TONE_EXPOSURE }}
+      gl={COLLAR_GL}
       aria-hidden="true"
     >
-      <ambientLight intensity={0.45} />
-      <directionalLight position={[-4, 6, -3]} intensity={2.4} />
-      <directionalLight position={[3, 4, 4]} intensity={1.4} />
-      <directionalLight position={[0, -3, -5]} intensity={0.5} />
+      <Collar3DLights />
       <Suspense fallback={null}>
         <Collars strapColours={strapColours} gap={gap} onReady={onReady} />
-        <Environment preset="studio" environmentIntensity={ENV_INTENSITY} />
+        <Environment preset="studio" environmentIntensity={COLLAR_ENV_INTENSITY} />
       </Suspense>
     </Canvas>
   )

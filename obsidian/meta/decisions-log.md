@@ -1,12 +1,25 @@
 ---
 tags: [meta, decision]
-updated: 2026-10-20
+updated: 2026-12-26
 ---
 
 # Decisions Log (ADRs)
 
 Architecture Decision Records. Each entry captures a choice, its context, and its
 consequences. Use [[templates/adr-note]] for new entries. Newest first.
+
+---
+
+## ADR-0008 — The opening collar is bent in the browser from curves made in Blender
+
+- **Status:** Accepted
+- **Date:** 2026-12-26
+
+**Context.** The scroll section shows a collar that opens, takes letters and buckles up. It has to follow the scroll both ways and sit on a transparent background.
+
+**Decision.** Blender exports one flat strap and 26 centre-line curves (`src/lib/collar-opening.json`). `src/lib/collarOpening.ts` bends the strap along them and places the letters by their distance along it.
+
+**Consequences.** About 60 KB instead of another picture sequence (1.5 MB), and name or colours can change in code. The curves, the flat strap and the constants in `collar3d.ts` come from the same script (`web_collar.py`), so rebuild them together.
 
 ---
 
