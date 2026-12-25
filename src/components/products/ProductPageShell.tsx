@@ -10,6 +10,7 @@ import { FAQ } from '@/components/landing/FAQ'
 import { ComparisonTable } from '@/components/landing/ComparisonTable'
 import { LandingFooter } from '@/components/landing/LandingFooter'
 import { PrimaryButton } from '@/components/shared/PrimaryButton'
+import { CharmMountingSequence } from '@/components/products/CharmMountingSequence'
 import { GalleryLightbox } from '@/components/products/GalleryLightbox'
 import { ProductAbout } from '@/components/products/ProductAbout'
 import { ProductValueShowcase } from '@/components/products/ProductValueShowcase'
@@ -50,6 +51,8 @@ export function ProductPageShell({ name, children }: ProductPageShellProps) {
       <LandingNav topOffset={0} cartCount={cartCount} onCart={() => router.push('/cart')} />
 
       {children}
+
+      {product.productType === 'collar' && <CharmMountingSequence />}
 
       <ProductAbout productType={product.productType} />
 
