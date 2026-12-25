@@ -14,7 +14,7 @@ updated: 2026-12-25
 
 ## Current focus
 
-Branch `fix/landing-ui-polish` (pushed, not merged): header button backgrounds, gallery with the Edis and Meta studio photos, hover and press animations fixed, four-column white-surround footer. English cart is live (PR 16). The M collar charm change is on `fix/m-collar-charm-size` and must not merge before the Shopify large-charm discount is corrected. See [[changelog]].
+Branch `fix/landing-ui-polish` (PR 18, open, not merged): header button backgrounds, gallery with the Edis and Meta studio photos, hover and press animations fixed, four-column white-surround footer. English cart is live (PR 16). The M collar charm change is on `fix/m-collar-charm-size` and must not merge before the Shopify large-charm discount is corrected. See [[changelog]].
 
 ## Done recently
 
@@ -23,7 +23,7 @@ Branch `fix/landing-ui-polish` (pushed, not merged): header button backgrounds, 
 
 ## In progress
 
-- `fix/landing-ui-polish`: needs a pull request and Rysard's merge
+- `fix/landing-ui-polish`: PR 18, waits for Rysard's merge
 - `fix/m-collar-charm-size`: waits for the Shopify discount fix
 
 ## Next up
