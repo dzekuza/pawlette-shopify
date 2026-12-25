@@ -1,6 +1,6 @@
 ---
 tags: [workflow, images, blender, prompts, stable]
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 # Product images, 3D models and prompts
@@ -45,8 +45,12 @@ Growly costs money. Say how many pictures you plan before making more than a few
 
 ### Leash (pavadėlis)
 
-- The same BioThane strap and the same five colours. 1.5 m long, padded hand loop, two silver carabiners, small rings in the strap's colour.
-- There is **no 3D model** and no measured photo. Best reference: `public/hero-figma/bento-leash-blue.png`.
+- One flat strap, **1500 x 20 mm** (3.5 mm thick, from the supplier's sheet `R/refs/leash-spec.png`), in the same five colours as the collar straps.
+- A **silver swivel snap hook on each end** (pearl nickel). The strap ends fold back around the hook and are held by round rivets in the strap's colour. Close-up: `R/refs/leash-hook.png`. The hook has a **separate flat gate bar** along one side with a slanted split near the tip; it is pressed inwards to open. Also a small pin, a black spring in the inner corner, a disc and a square wire loop. There is no thumb knob.
+- **Two D-rings coated in the strap's colour**: one near a hook, one about 35 cm from the other hook. Clipping a hook into a ring makes the hand loop. The supplier sheet shows no padded handle, but the real leash has one.
+- 3D model: `R/pawcharms_leash.blend`, `R/glb/leash.glb`, script `R/leash.py`. Strap size is from the sheet; hook, ring and rivet sizes are estimated from its picture.
+- **Confirmed by Rysard 2026-12-25: the website is right.** BioThane, 1.5 m, 20 mm, padded handle. The supplier sheet (PVC, 1.75 m, 19 mm, no pad) only shows how hooks, rings and rivets look.
+- **The look of the padded handle is a guess** (soft sleeve in the strap's colour, stitched edges, on the 35 cm that become the hand loop). There is no photo of it; ask Rysard before using it as a reference.
 
 ### Colours
 
@@ -85,14 +89,23 @@ In `R/renders/website/` (WebP, squares 2000 px, wide 2400 x 1200):
 | `detail-charms` | Close-up of charms. **Best reference for silicone** |
 | `detail-buckle` | Close-up of the buckle. **Best reference for steel** |
 | `slide-on` | Charms halfway onto the strap |
+| `leash-navy`, `-blue`, `-violet`, `-pink`, `-yellow` | The leash in each colour, straight from Blender |
+| `detail-hook` | Close-up of the leash hook, ring and rivets |
+| `detail-handle` | Close-up of the padded handle (its look is a guess) |
+| `../dogs/{hana,mia,otis,bela,rozi,rex,milo,luna,bruno,nala}.jpg` | Ten AI dog photos, full size, **with the exact Blender collar placed on top**. On the landing page as `public/gallery/<name>.jpg` (gallery and "Kas nutiks" sections). `../dogs/sources/` has each photo with the generator's collar (`-in`) and without a collar (`-bare`) |
 | `test-on-dog`, `test-in-hands` | AI lifestyle tests, not approved by Rysard yet |
 | `charm-mounting.mp4`, `charm-mounting-wide.mp4` | 7 s loop of the charms sliding on |
 
 Also:
 
+- `R/refs/charm-shapes-sheet.jpg`: Rysard's sheet of **every real charm shape**, A–Z and the four shapes. The reference for letter shapes. D and N are mirrored on it.
 - `R/refs/IMG_2071`–`IMG_2080`: real phone photos with a ruler. True for shape and size, **not for colour** (warm light).
 - `public/sequences/charm-mounting/`: 72 pictures for the scroll section, in git. Used by `CharmMountingSequence`.
-- None of the pictures in `R` are on Shopify yet. Uploading needs Rysard's yes.
+- The five leash pictures and `detail-hook.webp` are on the Shopify leash product since 2026-12-25 (`pawscharm-leash-<colour>.webp`, one per colour variant). Since 2026-12-26 they show the padded handle, with `pawscharm-leash-handle.webp` added. The five collar pictures (`pawscharm-collar-<colour>.webp`, on every size of that colour) and `pawscharm-collar-all-colours.webp` (the collar's main photo) are on the collar product. The other pictures in `R` are not on Shopify. Uploading more needs Rysard's yes.
+- **The collar product now has 10 pictures, the most the site reads** (`images(first: 10)` in `src/lib/shopify.ts`). An 11th would not show unless that number is raised.
+- To swap a picture without losing its link to a colour, use `fileUpdate` with `originalSource` on the existing file.
+- Landing cards: the collar and charm cards use the Shopify product's main photo (`parentImage` in `src/lib/db.ts` for the collar); the leash card uses the first available colour's picture.
+- How the leash upload was done: `stagedUploadsCreate` (PUT), `fileCreate`, `fileUpdate` with `referencesToAdd`, then `productVariantAppendMedia`. The site shows each colour's variant picture first and reads at most 10 product pictures.
 
 ## Prompts to copy
 
@@ -124,6 +137,22 @@ Edit image 1: change only the colours, nothing else. The whole strap and its sma
 
 ### 3. Collar on a dog (tested)
 
+**The generator never gets the collar exactly right**, whatever the prompt or reference: wrong strap width, letters glued to the front, invented loops at the side. Rysard rejected such photos ("charms sizes, mounting etc, not matching what we made in blender"). For any photo that shows the product, use the generator only for the dog, the people and the place, then put the Blender collar on top:
+
+1. Generate the photo with a collar in the right place (prompt below). Save it as `renders/dogs/sources/<name>-in.jpg`.
+2. Let the generator edit that photo: "Remove the dog's collar completely ... Change nothing else at all". Save it as `<name>-bare.jpg`.
+3. Add the picture to `R/worn_setup.json`: `centre`, `half`, `sag` and `roll` place the ring on the neck, `letter` is the charm height in pixels, `yaw` turns the name.
+4. `blender --background --factory-startup --python worn_collar.py -- worn_setup.json OUT <name>` renders the collar (strap 20 mm, charms 29.6 mm high and 10 mm thick, strap through the slot).
+5. `python3 worn_blend.py worn_setup.json OUT renders/dogs/sources renders/dogs <name>` places it on the dog in the stock colours, with a shadow and a few hairs over the strap.
+6. Add the crop to `export_dogs.cjs` and run `node export_dogs.cjs`. Give a changed picture a new file name, or browsers may keep showing the old one.
+
+Lessons from the six gallery photos (2026-12-26):
+
+- **Letters must be fat, with tiny holes.** Rysard rejected photos made from the website's `charms.glb`: its letters are too slim. Make the reference with `R/dog_refs.py`, which uses the real shapes. Its strap was 24 mm wide by mistake until 2026-12-26; the real strap is 20 mm.
+- **The generator makes the collar too big.** Use a large dog, add `R/renders/dogs/references/size.jpg` as image 2, and write: "Image 2 shows how small this collar is on a large dog. Each letter is only 3 cm high, about one seventh of the length of the dog's head. The name covers only the middle half of the visible neck, with plain strap showing on both sides. Use image 2 only for the size of the collar."
+- Short fur on the neck, or say that no fur covers the letters. Add `thin letters, oversized letters, huge collar, loose strap end, fuzzy letters` to the avoid list.
+- Yellow comes out orange. `R/recolour_dog.py` shows how it was corrected inside a box around the collar.
+
 References: 1 = the collar picture in the same colours and name, 2 = `detail-charms.webp`. Aspect 1:1 or 4:5.
 
 ```
@@ -148,10 +177,10 @@ Real studio product photograph, seen from slightly above: [five] separate dog co
 
 ### 6. Leash (not tested yet)
 
-References: 1 = `public/hero-figma/bento-leash-blue.png`, 2 = `detail-buckle.webp`.
+The finished Blender pictures `leash-<colour>.webp` need no AI. To try a more photo-like version, use references 1 = `leash-navy.webp` (or another colour), 2 = `detail-buckle.webp`.
 
 ```
-Edit image 1 into a real studio product photograph of the same dog leash. Keep its shape, loop and layout exactly as in image 1. The strap and its small rings are [deep navy (#1A3A55)] BioThane: smooth, satin, slightly rubbery, no weave. It has one padded hand loop and two polished silver carabiners. Image 2 only shows how the strap and steel look. Clean very light grey-white studio background, soft contact shadow, softbox from the upper left, everything in crisp focus. Do not add or remove anything.
+Edit image 1 into a real studio product photograph of the same dog leash. Keep image 1 exactly as it is: same camera angle, framing, layout of the strap, same two silver swivel hooks, same two small rings and same round rivets. The strap, rings and rivets are [deep navy (#1A3A55)]: smooth, satin, slightly rubbery, no weave. Change only the realism: fine surface grain, brushed nickel hooks with real reflections, natural soft contact shadow, clean very light grey-white studio background. Image 2 only shows how the strap and steel look. Do not add or remove anything.
 ```
 
 ### Check every picture before showing it
@@ -168,7 +197,7 @@ For prompts, alt texts and briefs. Site texts live in `src/messages/*.json`.
 
 - **Collar:** A waterproof BioThane dog collar with a silver steel buckle and the dog's name in chunky silicone charms threaded onto the strap. Five colours, sizes S, M and L, handmade in Vilnius.
 - **Charms:** Soft matte silicone letters and shapes (paw, heart, flower, star) that slide onto a PawsCharm collar in seconds, without tools. Five colours.
-- **Leash:** A 1.5 m waterproof BioThane leash with a padded handle and two silver carabiners, in the same five colours as the collars.
+- **Leash:** A waterproof dog leash with a silver swivel hook on each end and two rings for making a hand loop, in the same five colours as the collars. (1.5 m long, 20 mm wide, BioThane, with a padded handle.)
 
 ## Blender
 
@@ -179,12 +208,15 @@ Blender is at `/Applications/Blender.app`.
 | `pawcharms_collar.blend` | Collections `Collar_Closed`, `Collar_Flat`, `Charm_Library`, `Studio` |
 | `pawcharms_website.blend` | One scene per product picture |
 | `glb/collar_closed.glb`, `glb/collar_flat.glb`, `glb/charms.glb` | Models for the web, real size |
+| `pawcharms_leash.blend`, `glb/leash.glb`, `leash.py` | The leash, its pictures and its script. Its strap colours are already the real ones |
 | `charm_shapes.py` | The outline of each charm |
 | `build_collar.py`, `make_all.py` | Rebuild the first .blend and the GLBs |
 | `web_collar.py` | The collar on the website: writes `public/models/collar-buckle.glb` (viewer, colour buttons, AR), `public/models/collar-strap-flat.glb` and `src/lib/collar-opening.json` (the opening animation) |
+| `dog_refs.py` | Collar references for dog photos, any name from the modelled letters: `-- OUT_DIR [picture ...]`, about 6 seconds each |
+| `worn_collar.py`, `worn_blend.py`, `worn_setup.json`, `export_dogs.cjs` | Put the exact collar on a dog photo, see prompt 3 |
 | `website_scenes.py` | Names, colours and cameras of the picture scenes |
 
-- Modelled charms: **A, H, K, M, N, W, paw, flower, heart**. Other letters and the star do not exist here. To add one, write its outline in `charm_shapes.py`, following the ones there.
+- Modelled charms: **A, H, K, M, N, W, paw, flower, heart** in `charm_shapes.py`, and **B, E, I, L, O, R, S, T, U, X, Z** in `sheet_letters.py` (drawn from Rysard's sheet). C, D, F, G, J, P, Q, V, Y and the star do not exist yet; add them in `sheet_letters.py`, which can draw a preview next to the sheet.
 - To change a name or colour, edit `NAMES` in `website_scenes.py`.
 - `STRAPS` and `CHARMS` in that script, and the GLBs, still hold **old colours**. Use the table above instead.
 - `build` and `make_all.py` overwrite the .blend files. Copy them first if Rysard changed them by hand.
@@ -200,6 +232,8 @@ $BL --background --factory-startup --python website_scenes.py -- build
 # render OUT_DIR SAMPLES SCALE_PERCENT scene
 $BL --background pawcharms_website.blend --python website_scenes.py -- render /tmp/draft 32 50 collar-navy
 ```
+
+The leash works the same way with `leash.py` and `pawcharms_leash.blend` (`-- build`, `-- glb`, `-- render /tmp/draft 24 45 leash-navy`). A full 2000 px picture takes about 25 seconds and 6 GB of memory; render one after another.
 
 The website's 3D collar takes a few seconds: `$BL --background --factory-startup --python web_collar.py`. It prints the radii, hinge and free arc that `src/lib/collar3d.ts` must repeat. The viewer turns the site's swatch colours into the real ones with `STOCK_COLOURS` in that file. Its letters come from the older `public/models/charms.glb`.
 
