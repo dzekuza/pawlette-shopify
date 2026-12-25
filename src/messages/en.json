@@ -175,7 +175,7 @@
           "title": "Support",
           "links": {
             "sizeGuide": "Size guide",
-          "allGuides": "All guides",
+            "allGuides": "All guides",
             "breedSizes": "Sizes by breed",
             "siliconeVsNylon": "BioThane vs. nylon",
             "chooseCollar": "How to choose a collar with a name",
@@ -521,17 +521,33 @@
         "brandLabel": "Pawcharms",
         "competitorLabel": "Others",
         "rows": [
-          { "pawcharms": "Swap charms in seconds", "competitor": "Charms can't be swapped" },
-          { "pawcharms": "Personalized design", "competitor": "Same design for everyone" },
-          { "pawcharms": "Wipes clean with a damp cloth", "competitor": "Needs washing and drying" },
-          { "pawcharms": "Waterproof BioThane", "competitor": "Not waterproof" }
+          {
+            "pawcharms": "Swap charms in seconds",
+            "competitor": "Charms can't be swapped"
+          },
+          {
+            "pawcharms": "Personalized design",
+            "competitor": "Same design for everyone"
+          },
+          {
+            "pawcharms": "Wipes clean with a damp cloth",
+            "competitor": "Needs washing and drying"
+          },
+          {
+            "pawcharms": "Waterproof BioThane",
+            "competitor": "Not waterproof"
+          }
         ]
       },
       "addedToCart": "✓ Added to cart!",
       "buyWithCharms": "{count, plural, one {Buy with # charm →} other {Buy with # charms →}}",
       "chooseUpToCharms": "Choose up to {max} charms",
       "madeInLithuania": "Made in Lithuania",
-      "trustPoints": ["EU delivery in 3–7 business days", "30-day returns", "Made in Lithuania"],
+      "trustPoints": [
+        "EU delivery in 3–7 business days",
+        "30-day returns",
+        "Made in Lithuania"
+      ],
       "allCharms": {
         "eyebrow": "All charms",
         "title": "Browse every charm"
@@ -588,6 +604,16 @@
       "seo": {
         "breadcrumbHome": "Home",
         "breadcrumbProducts": "Products"
+      },
+      "about": {
+        "photoAlt": "Handmade PawsCharm collar",
+        "secondPhotoAlt": "Black and white dog in a pink PawsCharm collar with purple letter charms spelling “META”",
+        "leashLink": "See leashes",
+        "backToTop": {
+          "collar": "Build your collar",
+          "leash": "Choose a leash",
+          "charm": "Choose your charms"
+        }
       }
     },
     "charmDecorator": {

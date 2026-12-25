@@ -9,6 +9,11 @@ Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`. Record *why*, not just
 *what*; the diff already covers *what*.
 
+## 2026-12-25 — Product page sections redesigned
+
+- Below the builder: "About us" and the story are one section; the six reasons light up beside a turning product; the comparison is one table; the FAQ ends with a button back to the builder.
+- New `useScrollReveal` hook (GSAP, off for reduced motion). `ProductAbout` replaces `ProductStorySection`; the product pages no longer use the landing `About` bento.
+
 ## 2026-12-25 — Charm page title without a size
 
 - The page sells both sizes, so its heading, breadcrumb and product schema no longer say "Dideli (M/L)". Shopify is unchanged.
