@@ -14,6 +14,8 @@ updated: 2026-12-25
 
 ## Current focus
 
+3D collar and charm models with product-page pictures (2026-12-25, no app code changed). Before that:
+
 Product pages (PR 18 to PR 21, merged 2026-12-25): landing polish, charm page fixes, redesigned sections below the builder. The M collar charm change is on `fix/m-collar-charm-size` and must not merge before the Shopify large-charm discount is corrected. See [[changelog]].
 
 ## Done recently
@@ -23,6 +25,9 @@ Product pages (PR 18 to PR 21, merged 2026-12-25): landing polish, charm page fi
 
 ## In progress
 
+- `feat/charm-scroll-sequence`: scroll section on the collar page where the charms slide onto the strap. Pull request open, waiting for Rysard to review it (not checked in Safari or on a real phone)
+- How to make new product pictures: [[product-images]]
+- Collar page pictures: 11 WebP files ready in `collar-customiser/blender/reference-model/renders/website/` (gitignored), made in Growly from the 3D drafts. Rysard chooses which go to Shopify; recoloured 2026-12-25 to the supplier strap photos (navy `#1A3A55`, blue `#8DDBE3`, lilac `#B6A7D7`, pink `#EFCDC6`, yellow `#F4C93D`). Charm colours are assumed to match the straps. Two AI lifestyle tests added (`test-on-dog`, `test-in-hands`), waiting for Rysard's opinion. Charm mounting loop video ready (`charm-mounting.mp4` square, `charm-mounting-wide.mp4` 2:1, with posters), redone with a straight, shorter strap after feedback, not on the site yet
 - `fix/m-collar-charm-size`: waits for the Shopify discount fix
 
 ## Next up

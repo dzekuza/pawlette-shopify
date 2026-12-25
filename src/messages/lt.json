@@ -605,6 +605,11 @@
         "breadcrumbHome": "Pradžia",
         "breadcrumbProducts": "Produktai"
       },
+      "charmMounting": {
+        "title": "Užmaukite vardą ant antkaklio",
+        "body": "Atsekite sagtį ir užmaukite pakabukus ant juostos nuo laisvojo galo. Įrankių nereikia.",
+        "alt": "Geltoni pakabukai HANK ir letenėlė užmaunami ant tamsiai mėlynos antkaklio juostos"
+      },
       "about": {
         "photoAlt": "Rankų darbo PawsCharm antkaklis",
         "secondPhotoAlt": "Juodai baltas šuo su rožiniu PawsCharm antkakliu ir violetiniais raidžių pakabukais „META“",

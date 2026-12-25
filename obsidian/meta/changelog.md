@@ -9,6 +9,16 @@ Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`. Record *why*, not just
 *what*; the diff already covers *what*.
 
+## 2026-12-25 — Scroll section and product image guide
+
+- Collar page: new `CharmMountingSequence` below the builder. The charms slide onto the strap as you scroll (new `useScrollSequence` hook, 72 WebP pictures: 1.5 MB desktop, 0.7 MB phone, loaded only near the section). On branch `feat/charm-scroll-sequence`, not live.
+- New [[product-images]] guide so any session can make matching pictures: exact product, real colours, Blender files, tested prompts. `docs/photography.md` now says its first prompt is outdated.
+
+## 2026-12-25 — 3D collar and charms modelled from photos
+
+- Real-size Blender models of the collar and nine charms (A, H, K, M, N, W, paw, flower, heart), plus 11 product-page pictures in the five collar colours, most of them AI-finished in Growly from the 3D drafts, and recoloured to match the supplier strap photos. Also a 7 s charm mounting loop video (square and 2:1). They live in the gitignored `collar-customiser/blender/reference-model/`.
+- The site's own `public/models/*.glb` and Shopify photos are unchanged.
+
 ## 2026-12-25 — Product page sections redesigned
 
 - Below the builder: "About us" and the story are one section; the six reasons light up beside a turning product; the comparison is one table; the FAQ ends with a button back to the builder.

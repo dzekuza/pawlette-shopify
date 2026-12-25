@@ -34,6 +34,7 @@ server-only secrets, semantic HTML, never edit applied migrations.
 | How do I style something? | [[design-system]] |
 | What components/hooks/utils exist? | [[components/ui]], [[components/common]], [[hooks]], [[utils]] |
 | How does the API work? | [[api-architecture]] |
+| How do I make a product picture, video or 3D scene? | [[product-images]] |
 | Why was X decided? | [[decisions-log]] |
 
 ## Memory — two layers

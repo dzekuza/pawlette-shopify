@@ -11,6 +11,7 @@ Every custom hook in `src/hooks/`. Add a row **and** a note (from
 | Hook | File | Purpose | Client only? |
 |------|------|---------|--------------|
 | `useIdleAfterLoad()` | `src/hooks/useIdleAfterLoad.ts` | `false` on the server and until the page has loaded and the browser is idle, then `true`. Gates the 3D scenes on product pages so they never compete with the first paint | Yes |
+| `useScrollSequence({ sectionRef, canvasRef, path, count })` | `src/hooks/useScrollSequence.ts` | Plays a numbered WebP sequence on a canvas as the visitor scrolls through a tall section (GSAP ScrollTrigger). Uses the `mobile` or `desktop` folder under `path`, loads after `useIdleAfterLoad` and only near the section, off for reduced motion | Yes |
 | `useViewItemList(listName, products)` | `src/hooks/useViewItemList.ts` | Fires GA4 `view_item_list` once per distinct visible product set | Yes |
 
 ## Related
