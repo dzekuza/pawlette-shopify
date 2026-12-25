@@ -692,28 +692,6 @@
     "websiteSchema": {
       "description": "Personalized dog collars with your dog's name — waterproof, with snap-on charms you can change in 5 seconds. Handmade in Vilnius, Lithuania."
     },
-    "faqSchema": {
-      "waterproof": {
-        "question": "Are PawsCharm collars waterproof?",
-        "answer": "Yes. All PawsCharm collars are made from BioThane, a waterproof coated webbing, so they're fully waterproof and safe for swimming, rain, and muddy walks. The material doesn't absorb odors or stains."
-      },
-      "charms": {
-        "question": "How do the interchangeable charms work?",
-        "answer": "Each charm has a snap-on connector that attaches and detaches in about 5 seconds. No tools, no hassle. Freely mix and match all 12 designs across different collars."
-      },
-      "sizing": {
-        "question": "How do I choose the right collar size?",
-        "answer": "Measure the widest part of your dog's neck and add 2-3 cm for comfort. Collar length is 36 cm for S, 44 cm for M and 52 cm for L."
-      },
-      "nameOnCollar": {
-        "question": "How does my dog's name go on the collar?",
-        "answer": "You spell the name with snap-on letter charms, up to 6 per collar. The first 5 charms are included in the collar price and the sixth costs €3.99. We do not offer engraving."
-      },
-      "manufacturing": {
-        "question": "Where are PawsCharm collars made?",
-        "answer": "Every collar is designed and handmade in Vilnius, Lithuania. We're a small team, so every order is prepared with great care."
-      }
-    },
     "productListSchema": {
       "itemListName": "PawsCharm collars, leashes and charms"
     }

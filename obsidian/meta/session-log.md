@@ -19,10 +19,15 @@ Entry format:
 - **Next:** the first thing to do next session
 ```
 
+## 2026-12-25 (late night) — Home page FAQ data and Lithuanian DEET note
+- **Changed:** `app/[locale]/page.tsx`, `seo.ts`, both product routes, `messages/*.json` (see [[changelog]]).
+- **Status:** build and lint pass; on 21 pages of the local production build all FAQ data is visible on the page. On branch `fix/home-faq-data`, not merged.
+- **Next:** merge, then submit `/`, `/en` and the Lithuanian leash page to IndexNow.
+
 ## 2026-12-25 (late night) — Own text for leash and charm pages
 - **Changed:** `lib/product-faq.ts` (new), `FAQ`, `ProductPageShell`, `ProductValueShowcase`, `About`, `seo.ts`, `messages/*.json` (see [[changelog]]).
-- **Status:** build and lint pass; 14 pages checked on the local production build. On branch `fix/product-page-duplicate-text`, not merged.
-- **Next:** merge, then submit the leash and charm pages to IndexNow.
+- **Status:** merged as PR 10 and live. FAQ data matches the visible questions on 12 live product pages; 6 product pages submitted to IndexNow.
+- **Next:** the two follow-ups in the entry above.
 
 ## 2026-12-25 (late night) — Audit notice "Canonicalized to another URL"
 - **Changed:** `site-config.ts` (`CHARM_HUB_SLUG`), `catalog.ts`, `seo.ts`, `db.ts`, `productTranslations.ts`, `CharmGrid`, `sitemap.ts`, `proxy.ts` (see [[changelog]]).

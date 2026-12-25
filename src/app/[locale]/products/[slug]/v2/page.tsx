@@ -51,7 +51,7 @@ export default async function ProductPageV2 ({ params }: ProductPageProps) {
 
   const productSchema = buildProductJsonLd(product, localeCode)
   const breadcrumbSchema = await buildProductBreadcrumbJsonLd(product, localeCode)
-  const faqSchema = await buildProductFaqSchema(product, localeCode)
+  const faqSchema = await buildProductFaqSchema(product.productType, localeCode)
   const initialCollars = await getConfiguratorItems(product)
 
   const schemas = (

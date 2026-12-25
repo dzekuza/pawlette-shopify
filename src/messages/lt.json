@@ -431,7 +431,7 @@
             },
             "cleaning": {
               "question": "Kuo valyti purviną pavadėlį?",
-              "answer": "Dažniausiai pakanka drėgnos šluostės. Pridžiūvusį purvą nuplaukite šiltu vandeniu su trupučiu muilo."
+              "answer": "Dažniausiai pakanka drėgnos šluostės. Pridžiūvusį purvą nuplaukite šiltu vandeniu su trupučiu muilo. Saugokite pavadėlį nuo repelentų su DEET, nes jie gali palikti dėmių."
             },
             "returns": {
               "question": "Ar galiu grąžinti pavadėlį?",
@@ -691,28 +691,6 @@
   "seo": {
     "websiteSchema": {
       "description": "Personalizuoti šunų antkakliai su vardu — vandeniui atsparūs, su per 5 sekundes keičiamais pakabukais. Pagaminta Vilniuje, Lietuvoje."
-    },
-    "faqSchema": {
-      "waterproof": {
-        "question": "Ar PawsCharm antkakliai yra atsparūs vandeniui?",
-        "answer": "Taip. Visi PawsCharm antkakliai pagaminti iš BioThane — vandeniui atsparios dengtos juostos, todėl yra visiškai atsparūs vandeniui ir tinkami maudynėms, lietui bei purviniems pasivaikščiojimams. Medžiaga nesugeria kvapų ir dėmių."
-      },
-      "charms": {
-        "question": "Kaip veikia keičiami pakabukai?",
-        "answer": "Kiekvienas pakabukas turi prisegamą jungtį, kuri užsisega ir nusiima maždaug per 5 sekundes. Jokų įrankių ir jokio vargo. Galite laisvai derinti visus 12 dizainų tarp skirtingų antkaklių."
-      },
-      "sizing": {
-        "question": "Kaip pasirinkti tinkamą antkaklio dydį?",
-        "answer": "Išmatuokite plačiausią savo šuns kaklo vietą ir patogumui pridėkite 2–3 cm. Antkaklio ilgis: S — 36 cm, M — 44 cm, L — 52 cm."
-      },
-      "nameOnCollar": {
-        "question": "Kaip ant antkaklio atsiranda šuns vardas?",
-        "answer": "Vardą sudėliojate iš prisegamų raidžių pakabukų: telpa iki 6. Pirmi 5 pakabukai įskaičiuoti į antkaklio kainą, šeštas kainuoja 3,99 €. Graviravimo nesiūlome."
-      },
-      "manufacturing": {
-        "question": "Kur gaminami PawsCharm antkakliai?",
-        "answer": "Kiekvienas antkaklis kuriamas ir gaminamas rankomis Vilniuje, Lietuvoje. Esame nedidelė komanda, todėl kiekvienas užsakymas ruošiamas itin kruopščiai."
-      }
     },
     "productListSchema": {
       "itemListName": "PawsCharm antkakliai, pavadėliai ir pakabukai"
