@@ -3,6 +3,7 @@
 import { Canvas } from '@react-three/fiber'
 import { Bounds, Environment, OrbitControls } from '@react-three/drei'
 import { Suspense, useEffect, useRef, useState } from 'react'
+import { LinearToneMapping } from 'three'
 import { Charm3DMesh } from '@/components/products/Charm3DMesh'
 import type { CharmSpec } from '@/lib/collar3d'
 
@@ -11,10 +12,10 @@ import type { CharmSpec } from '@/lib/collar3d'
  * navy strap, which anchors the eye and hides how bright the lighting actually
  * is. Floating alone against a pale background, the same rig reads as washed
  * out -- especially the light pastels (lilac, sky blue) -- so ambient/env are
- * pulled down and exposure trimmed.
+ * pulled down. Same linear tone mapping as the collar (see collar3dLighting.ts).
  */
 const ENV_INTENSITY = 0.32
-const TONE_EXPOSURE = 0.62
+const CHARM_GL = { toneMapping: LinearToneMapping, toneMappingExposure: 0.85 }
 const AUTO_ROTATE_SPEED = 2.2
 
 export type Charm3DSceneProps = {
@@ -47,7 +48,7 @@ export default function Charm3DScene({ items, boundsMargin = 2.4, autoRotate = t
         frameloop={loop}
         shadows="percentage"
         camera={{ position: [0, 0.6, 3.2], fov: 32 }}
-        gl={{ toneMappingExposure: TONE_EXPOSURE }}
+        gl={CHARM_GL}
       >
         <ambientLight intensity={0.55} />
         <directionalLight position={[-4, 6, -3]} intensity={1.3} castShadow />

@@ -1,6 +1,6 @@
 ---
 tags: [meta, changelog]
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 # Changelog
@@ -8,6 +8,11 @@ updated: 2026-12-25
 Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`. Record *why*, not just
 *what*; the diff already covers *what*.
+
+## 2026-12-26 — New collar in the 3D viewer and on scroll
+
+- The 3D viewer, the five colour buttons, AR and the landing collar show the real collar (metal pin buckle, snaps, coated ring) in the five stock colours. The old model had a different buckle, and the default tone mapping bleached the pastels. `public/models/collar.glb` is removed. Charms are now their real 29.6 mm next to the 20 mm strap.
+- "Kiekviena detalė sukurta jūsų šuniui": the old collar picture is now a 3D collar that starts open, gets its letters from the tip and buckles up as you scroll (`ScrollCollar`). On branch `feat/new-3d-collar`, not live.
 
 ## 2026-12-25 — Animated logo in the header
 

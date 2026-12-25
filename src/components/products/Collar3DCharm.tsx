@@ -4,8 +4,8 @@ import { useFrame, useThree } from '@react-three/fiber'
 import type { ThreeEvent } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
 import { BufferGeometry, Color, Group, Mesh, MeshStandardMaterial } from 'three'
-import type { WebGLProgramParametersWithUniforms } from 'three'
-import { BACK_RADIUS, CHARM_SCALE, TEXT_RADIUS, MATERIAL_DEFAULTS, toMaterialColour } from '@/lib/collar3d'
+import { applyCharmBend } from '@/lib/charmBend'
+import { BACK_RADIUS, CHARM_SCALE, CHARM_Y_OFFSET, TEXT_RADIUS, MATERIAL_DEFAULTS, toMaterialColour } from '@/lib/collar3d'
 import { OPEN_ENOUGH, type Lock } from '@/lib/lockState'
 import { settle, spring, stepSpring } from '@/lib/spring'
 
@@ -31,13 +31,6 @@ import { settle, spring, stepSpring } from '@/lib/spring'
 const LIFT = 0.5
 /** ...and how far above the strap. */
 const RISE = 0.2
-/**
- * The charm mesh's own origin sits a little below its visual centre (the
- * mounting-tunnel cut isn't perfectly centred), so a charm mounted at Y=0
- * reads as hanging low off the strap. Lifting the seated rest position
- * compensates without touching the Blender source.
- */
-const SEATED_Y_OFFSET = 0.07
 /** How far it is tipped back on arrival, in radians. */
 const TILT = 0.5
 /** How far a selected charm eases off the strap, in world units. */
@@ -129,37 +122,7 @@ export function Collar3DCharm({
   useEffect(() => {
     const mat = material.current
     if (!mat) return
-    mat.onBeforeCompile = (shader: WebGLProgramParametersWithUniforms) => {
-      shader.uniforms.uBendRadius = { value: TEXT_RADIUS }
-      shader.uniforms.uBendCentreX = { value: bendCentreX }
-      shader.vertexShader = shader.vertexShader
-        .replace(
-          '#include <common>',
-          `#include <common>\nuniform float uBendRadius;\nuniform float uBendCentreX;`
-        )
-        .replace(
-          '#include <beginnormal_vertex>',
-          `#include <beginnormal_vertex>
-{
-  float theta = (position.x - uBendCentreX) / uBendRadius;
-  float s = sin(theta);
-  float c = cos(theta);
-  objectNormal = vec3(objectNormal.x * c + objectNormal.z * s, objectNormal.y, -objectNormal.x * s + objectNormal.z * c);
-}`
-        )
-        .replace(
-          '#include <begin_vertex>',
-          `#include <begin_vertex>
-{
-  float theta = (transformed.x - uBendCentreX) / uBendRadius;
-  float s = sin(theta);
-  float c = cos(theta);
-  transformed.x = uBendCentreX + uBendRadius * s;
-  transformed.z = transformed.z + uBendRadius * (c - 1.0);
-}`
-        )
-    }
-    mat.needsUpdate = true
+    applyCharmBend(mat, { radius: { value: TEXT_RADIUS }, centreX: { value: bendCentreX } })
   }, [bendCentreX])
 
   // Whatever happens to this letter — it leaves, or React drops it mid-flight —
@@ -233,7 +196,7 @@ export function Collar3DCharm({
     const off = 1 - m
 
     const radius = BACK_RADIUS + LIFT * off + SELECT_LIFT * s
-    group.current.position.set(radius * Math.cos(a), RISE * off + SEATED_Y_OFFSET * seated, -radius * Math.sin(a))
+    group.current.position.set(radius * Math.cos(a), RISE * off + CHARM_Y_OFFSET * seated, -radius * Math.sin(a))
     group.current.rotation.y = a + Math.PI / 2
 
     // Local X is the reading direction, so this tips the letter face-up towards
@@ -268,7 +231,7 @@ export function Collar3DCharm({
   return (
     <group
       ref={group}
-      position={[BACK_RADIUS * Math.cos(angle), SEATED_Y_OFFSET, -BACK_RADIUS * Math.sin(angle)]}
+      position={[BACK_RADIUS * Math.cos(angle), CHARM_Y_OFFSET, -BACK_RADIUS * Math.sin(angle)]}
       rotation={[0, angle + Math.PI / 2, 0]}
     >
       <mesh
