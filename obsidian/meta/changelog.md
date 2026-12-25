@@ -14,6 +14,10 @@ This is a human-curated log — not a mirror of `git log`. Record *why*, not jus
 - The 3D viewer, the five colour buttons, AR and the landing collar show the real collar (metal pin buckle, snaps, coated ring) in the five stock colours. The old model had a different buckle, and the default tone mapping bleached the pastels. `public/models/collar.glb` is removed. Charms are now their real 29.6 mm next to the 20 mm strap.
 - "Kiekviena detalė sukurta jūsų šuniui": the old collar picture is now a 3D collar that starts open, gets its letters from the tip and buckles up as you scroll (`ScrollCollar`). On branch `feat/new-3d-collar`, not live.
 
+## 2026-12-25 — Animated logo in the header
+
+- New `AnimatedLogo` replaces the still picture in `LandingNav`: letters jump in on every page change and hop on hover, like the introduction film. CSS only, no new packages. The footer keeps the still logo.
+
 ## 2026-12-25 — Scroll section and product image guide
 
 - Collar page: new `CharmMountingSequence` below the builder. The charms slide onto the strap as you scroll (new `useScrollSequence` hook, 72 WebP pictures: 1.5 MB desktop, 0.7 MB phone, loaded only near the section). On branch `feat/charm-scroll-sequence`, not live.

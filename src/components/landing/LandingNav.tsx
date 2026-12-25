@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { Gift, ShoppingBag } from 'lucide-react';
 import { useBodyScrollLock } from '@/hooks/useBodyScrollLock';
@@ -10,6 +9,7 @@ import { cn } from '@/lib/utils';
 import { PrimaryButton } from '@/components/shared/PrimaryButton';
 import { CART_DRAWER_OPEN_EVENT } from '@/components/shared/CartDrawer';
 import { GIFT_MODAL_OPEN_EVENT } from '@/components/shared/ScratchGiftWidget';
+import { AnimatedLogo } from '@/components/shared/AnimatedLogo';
 import { LanguageSwitcher } from '@/components/shared/LanguageSwitcher';
 import ltMessages from '@/messages/lt.json';
 import enMessages from '@/messages/en.json';
@@ -103,7 +103,8 @@ export function LandingNav({ cartCount = 0 }: LandingNavProps) {
             )}
           >
             <Link href={homeHref} aria-label={t.homeAriaLabel} className="shrink-0 justify-self-start leading-none">
-              <Image src="/pawcharms.svg" alt="PawsCharm" width={84} height={42} priority className="block h-[42px] w-auto" />
+              {/* keyed by page, so the letters jump in on every page change */}
+              <AnimatedLogo key={pathname} className="h-[42px] w-[84px]" />
             </Link>
 
             {/* Desktop nav links — centred between logo and actions */}
