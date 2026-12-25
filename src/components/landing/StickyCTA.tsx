@@ -19,7 +19,7 @@ export function StickyCTA({ visible }: { visible: boolean }) {
   return (
     <div
       className={cn(
-        'fixed inset-x-0 bottom-[var(--cookie-banner-height,0px)] z-[150] transition-[transform,bottom] duration-300 ease-out',
+        'fixed inset-x-0 bottom-[var(--cookie-banner-height,0px)] z-[150] transition-[transform,translate,scale,rotate,bottom] duration-300 ease-out',
         visible ? 'translate-y-0' : 'translate-y-full',
         isMobile ? 'pointer-events-none' : 'border-t border-border bg-cream',
       )}

@@ -98,7 +98,7 @@ export function ColorSwatches() {
               title={label}
               onClick={() => onColorChange(option.color)}
               className={cn(
-                'relative flex aspect-square min-w-0 flex-1 items-center justify-center overflow-hidden rounded-2xl border-2 bg-surface-2 p-0 transition-[border-color,transform] duration-200 ease-out active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage',
+                'relative flex aspect-square min-w-0 flex-1 items-center justify-center overflow-hidden rounded-2xl border-2 bg-surface-2 p-0 transition-[border-color,transform,translate,scale,rotate] duration-200 ease-out active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage',
                 isSelected ? 'border-bark' : 'border-transparent hover:border-bark/25',
                 !isSelected && !option.soldOut && 'hover:-translate-y-0.5',
               )}
@@ -165,7 +165,7 @@ export function SizeOptions() {
               aria-pressed={isSelected}
               aria-label={soldOut ? `${s} (${t('soldOut')})` : undefined}
               className={cn(
-                'min-w-0 flex-1 rounded-xl px-2 py-2.5 text-sm font-semibold transition-[background-color,color,transform] duration-200 ease-out active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage',
+                'min-w-0 flex-1 rounded-xl px-2 py-2.5 text-sm font-semibold transition-[background-color,color,transform,translate,scale,rotate] duration-200 ease-out active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage',
                 isSelected ? 'bg-bark text-cream' : 'text-bark hover:bg-white',
                 soldOut && 'line-through opacity-60',
               )}

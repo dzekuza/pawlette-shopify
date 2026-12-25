@@ -19,6 +19,21 @@ Entry format:
 - **Next:** the first thing to do next session
 ```
 
+## 2026-12-25 — PR 18 merged
+- **Changed:** landing polish, agent files and hook hardening went to `main`.
+- **Status:** deploys through Vercel. PR 17 stays open until the Shopify discount is fixed.
+- **Next:** fix the discount, merge `main` into PR 17.
+
+## 2026-12-25 — agent hooks and skills hardened
+- **Changed:** both vault hooks no longer build Python code from file contents; Shopify skill scripts never report usage.
+- **Status:** hooks tested with a hostile marker file. Reinstalling the skills would undo the reporting change.
+- **Next:** unchanged, see [[status]].
+
+## 2026-12-25 — landing UI polish
+- **Changed:** `LandingNav`, `LanguageSwitcher`: light background on language, gift, cart. `GalleryMosaic`: bottom padding. `HowItWorks`: sticky photos no longer cover the button. Gallery: three leash photos out, Edis and Meta studio photos in (six tiles). `PrimaryButton`: hover slide animates `translate`, and the other `transition-[transform]` lists too. Footer surround is white; footer is four columns from 1024px.
+- **Status:** checked on localhost:3011; pushed on `fix/landing-ui-polish`, not merged.
+- **Next:** open a pull request and merge when Rysard says.
+
 ## 2026-12-25 (late night) — English cart
 - **Changed:** cart page, cart drawer, upsell colour labels, language routing (see [[changelog]]).
 - **Status:** build passes; cart checked in both languages on a local build with real Shopify carts. Not merged.

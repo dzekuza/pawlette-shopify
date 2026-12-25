@@ -39,7 +39,7 @@ interface LandingNavProps {
 }
 
 const ICON_BUTTON_CLASS =
-  'relative flex h-10 w-10 items-center justify-center rounded-full text-bark transition-[background-color,transform] duration-200 ease-out hover:bg-bark/[0.07] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage';
+  'relative flex h-10 w-10 items-center justify-center rounded-full bg-bark/[0.05] text-bark transition-[background-color,transform,translate,scale,rotate] duration-200 ease-out hover:bg-bark/[0.1] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage';
 
 function NavIconButton({
   label,
@@ -125,7 +125,7 @@ export function LandingNav({ cartCount = 0 }: LandingNavProps) {
             </nav>
 
             {/* Actions */}
-            <div className="col-start-3 flex items-center justify-self-end md:gap-1">
+            <div className="col-start-3 flex items-center justify-self-end gap-1.5">
               <div className="hidden sm:block">
                 <LanguageSwitcher />
               </div>
@@ -191,7 +191,7 @@ export function LandingNav({ cartCount = 0 }: LandingNavProps) {
               tabIndex={menuOpen ? 0 : -1}
               style={{ transitionDelay: menuOpen ? `${i * 50}ms` : '0ms' }}
               className={cn(
-                'flex items-baseline gap-4 border-b border-bark/10 py-5 font-display text-[clamp(36px,10vw,56px)] leading-none text-bark no-underline transition-[transform,opacity] duration-300 ease-out',
+                'flex items-baseline gap-4 border-b border-bark/10 py-5 font-display text-[clamp(36px,10vw,56px)] leading-none text-bark no-underline transition-[transform,translate,scale,rotate,opacity] duration-300 ease-out',
                 menuOpen ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0',
               )}
             >
