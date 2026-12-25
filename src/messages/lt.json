@@ -710,6 +710,27 @@
       "addAriaLabel": "Pridėti {name} į krepšelį",
       "viewAriaLabel": "Peržiūrėti {name}"
     },
+    "cartPage": {
+      "metaTitle": "Krepšelis",
+      "metaDescription": "Peržiūrėkite pasirinktus PawsCharm produktus prieš atsiskaitymą.",
+      "itemCount": "{count, plural, one {# prekė} few {# prekės} other {# prekių}}",
+      "freeShippingRemaining": "Iki nemokamo pristatymo trūksta <strong>€{amount}</strong>",
+      "freeShippingRemainingShort": "Iki nemokamo pristatymo liko €{amount}",
+      "freeShippingTitle": "Nemokamas pristatymas!",
+      "freeShippingBody": "Jūsų užsakymui priklauso nemokamas pristatymas.",
+      "continueShopping": "Tęsti pirkimą",
+      "summary": "Užsakymo santrauka",
+      "total": "Iš viso",
+      "totalNote": "Galutinė kaina skaičiuojama atsiskaitant",
+      "checkout": "Tęsti atsiskaitymą",
+      "trustNote": "Saugus atsiskaitymas · Siunčiama iš Vilniaus",
+      "returnsNote": "30 dienų grąžinimo garantija",
+      "links": {
+        "charms": "Pakabukai",
+        "leashes": "Pavadėliai",
+        "sizing": "Kaip išsirinkti dydį"
+      }
+    },
     "cartDrawer": {
       "dialogAriaLabel": "Krepšelis",
       "title": "Jūsų krepšelis",

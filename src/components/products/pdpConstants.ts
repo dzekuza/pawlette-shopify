@@ -23,7 +23,7 @@ export function getPdpTrustPoints (t: PdpTranslator): string[] {
   return t.raw('trustPoints')
 }
 
-const COLOR_LABEL_KEYS: Record<string, string> = {
+export const COLOR_LABEL_KEYS: Record<string, string> = {
   blue: 'blue',
   'sky blue': 'skyBlue',
   'sky-blue': 'skyBlue',

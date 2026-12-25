@@ -14,7 +14,7 @@ updated: 2026-12-25
 
 ## Current focus
 
-Branch `fix/colour-names-and-leash-button`, open as a pull request (Rysard decides on the merge): English colour names on `/en` product pages, and the leash button asks only for a colour. Leash colour buttons show colour dots instead of 3D collars (PR 14, live 2026-12-25). DM Sans and Caveat are stored in the project, so builds no longer download them from Google (PR 13, live 2026-12-25). The product facts Rysard confirmed (slip-on charms, two charm sizes, 20 mm strap, stainless steel buckle, no gift wrapping, no smell or fading promises) and the name field fix for Lithuanian letters are live (PR 12, 2026-12-25). See [[changelog]].
+Branch `fix/english-cart`, open as a pull request (Rysard decides on the merge): English cart page at `/en/cart` and English names in the cart drawer. English colour names on `/en` product pages, and the leash button asks only for a colour (PR 15, live 2026-12-25). Leash colour buttons show colour dots instead of 3D collars (PR 14, live 2026-12-25). DM Sans and Caveat are stored in the project, so builds no longer download them from Google (PR 13, live 2026-12-25). The product facts Rysard confirmed (slip-on charms, two charm sizes, 20 mm strap, stainless steel buckle, no gift wrapping, no smell or fading promises) and the name field fix for Lithuanian letters are live (PR 12, 2026-12-25). See [[changelog]].
 
 ## Done recently
 
@@ -33,7 +33,9 @@ Branch `fix/colour-names-and-leash-button`, open as a pull request (Rysard decid
 - The charm page HTML is about 590 KB because it carries every charm variant's full data; sending only the fields the picker uses would shrink it
 - Product pages are 62px too wide at exactly 768px (two-column grid with a fixed 440px panel)
 - Shopify: all five leash colours use the same blue photo (the "PawCharms" title is corrected, seen in the cart 2026-12-25)
-- English cart: the drawer shows product and colour names in Lithuanian, and "View full cart" opens the Lithuanian `/cart` (`/en/cart` is a 404)
+- **Charm size for M collars:** `charmSizeGroupForCollarSize` in `src/lib/shopify.ts` gives M collars small (S) charms, but Rysard confirmed M takes the large (M/L) ones and the site text says so too. Tested 2026-12-25: M collar with 5 large charms still gets all 5 free. Waiting for Rysard's go-ahead
+- Shopify: the collar and both charm products are still titled "PawCharms ..."; the site corrects it on screen, checkout shows the raw title
+- English charm page: the shape buttons' labels are still Lithuanian ("Letena – Mėlyna")
 - Whole-storefront polish pass (PDP, cart, checkout) not started
 
 ## Blockers & open questions

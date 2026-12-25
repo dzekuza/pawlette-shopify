@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { useState, useEffect } from 'react';
-import { useRouter } from 'next/navigation';
+import { useLocale, useTranslations } from 'next-intl';
 import { PawPrint, Lock, Check } from 'lucide-react';
 import { useCartCount } from '@/hooks/useCartCount';
 import Link from 'next/link';
@@ -15,10 +15,27 @@ import { EmptyState } from '@/components/storefront/EmptyState';
 import { SurfaceCard } from '@/components/storefront/SurfaceCard';
 import { DisplayHeading, Eyebrow } from '@/components/storefront/Typography';
 import { PaymentBadges } from '@/components/storefront/PaymentBadges';
+import { cartLineOptions, cartLineTitle } from '@/lib/cart-line-text';
+import { localizeHref } from '@/lib/locale-path';
 import { FREE_SHIPPING_THRESHOLD, SHIPPING_COST } from '@/lib/site-config';
 
+/** The leash landing page and the size guide exist only in Lithuanian, so English shoppers get the leash product page and no guide link. */
+const EMPTY_CART_LINKS = {
+  lt: [
+    { key: 'charms', href: '/products/pawcharms-pakabuciai' },
+    { key: 'leashes', href: '/pavadeliai' },
+    { key: 'sizing', href: '/guide/how-to-measure-dog-collar' },
+  ],
+  en: [
+    { key: 'charms', href: '/en/products/pawcharms-pakabuciai' },
+    { key: 'leashes', href: '/en/products/pawcharms-pavadelis' },
+  ],
+} as const;
+
 export default function CartPage() {
-  const router = useRouter();
+  const locale = useLocale() === 'en' ? 'en' : 'lt';
+  const t = useTranslations('shared.cartPage');
+  const tDrawer = useTranslations('shared.cartDrawer');
   const cartCount = useCartCount();
 
   const [shopifyCart, setShopifyCart] = useState<ShopifyCart | null>(null);
@@ -50,19 +67,19 @@ export default function CartPage() {
 
   return (
     <div className="min-h-screen font-sans bg-cream">
-      <LandingNav topOffset={0} cartCount={cartCount} onCart={() => router.push('/cart')} />
+      <LandingNav topOffset={0} cartCount={cartCount} />
 
       <main className="pb-16">
         <div className="max-w-[1200px] mx-auto px-4 md:px-12">
 
           {/* Page heading */}
           {lines.length > 0 && (
-            <DisplayHeading as='h1' size='section' className='mb-2'>Jūsų krepšelis</DisplayHeading>
+            <DisplayHeading as='h1' size='section' className='mb-2'>{tDrawer('title')}</DisplayHeading>
           )}
 
           {lines.length > 0 && (
             <p className="text-[15px] mb-5 text-bark opacity-60">
-              {lines.length} {lines.length === 1 ? 'prekė' : 'prekės'}
+              {t('itemCount', { count: lines.length })}
             </p>
           )}
 
@@ -70,23 +87,19 @@ export default function CartPage() {
             /* Empty state */
             <div className="mx-auto max-w-[640px] pt-6 md:pt-8 pb-20">
               <EmptyState
-                eyebrow='Krepšelis'
+                eyebrow={tDrawer('emptyEyebrow')}
                 icon={PawPrint}
-                title='Jūsų krepšelis tuščias'
-                description='Sukurkite antkaklį, kurį jūsų šuo tikrai norės nešioti.'
-                actionHref='/products'
-                actionLabel='Kurti antkaklį'
+                title={tDrawer('emptyTitle')}
+                description={tDrawer('emptyDescription')}
+                actionHref={localizeHref('/products', locale)}
+                actionLabel={tDrawer('emptyActionLabel')}
               />
               <div className='mt-6 flex flex-wrap items-center justify-center gap-3'>
-                <Link href='/products/pawcharms-pakabuciai' className='rounded-full bg-bark/5 px-4 py-2 text-sm font-medium text-bark-light no-underline transition-colors hover:bg-bark/10 hover:text-bark'>
-                  Pakabukai
-                </Link>
-                <Link href='/pavadeliai' className='rounded-full bg-bark/5 px-4 py-2 text-sm font-medium text-bark-light no-underline transition-colors hover:bg-bark/10 hover:text-bark'>
-                  Pavadėliai
-                </Link>
-                <Link href='/guide/how-to-measure-dog-collar' className='rounded-full bg-bark/5 px-4 py-2 text-sm font-medium text-bark-light no-underline transition-colors hover:bg-bark/10 hover:text-bark'>
-                  Kaip išsirinkti dydį
-                </Link>
+                {EMPTY_CART_LINKS[locale].map(({ key, href }) => (
+                  <Link key={key} href={href} className='rounded-full bg-bark/5 px-4 py-2 text-sm font-medium text-bark-light no-underline transition-colors hover:bg-bark/10 hover:text-bark'>
+                    {t(`links.${key}`)}
+                  </Link>
+                ))}
               </div>
             </div>
           ) : (
@@ -100,7 +113,7 @@ export default function CartPage() {
                 {amountToFreeShipping > 0 && (
                   <SurfaceCard variant='white' padding='compact' className="mb-4 border-bark/10">
                     <p className="text-[14px] font-medium mb-[10px] text-bark">
-                      Iki nemokamo pristatymo trūksta <strong>€{amountToFreeShipping.toFixed(2)}</strong> 🚚
+                      {t.rich('freeShippingRemaining', { amount: amountToFreeShipping.toFixed(2), strong: (chunks) => <strong>{chunks}</strong> })} 🚚
                     </p>
                     <div className="h-2 rounded-full overflow-hidden bg-bark/10">
                       <div
@@ -122,10 +135,10 @@ export default function CartPage() {
                     </div>
                     <div>
                       <p className="m-0 text-[13px] font-bold text-bark">
-                        Nemokamas pristatymas!
+                        {t('freeShippingTitle')}
                       </p>
                       <p className="text-bark-muted m-0 text-[12px]">
-                        Jūsų užsakymui priklauso nemokamas pristatymas.
+                        {t('freeShippingBody')}
                       </p>
                     </div>
                   </div>
@@ -135,6 +148,7 @@ export default function CartPage() {
                 <div className="flex flex-col gap-2.5">
                   {lines.map(line => {
                     const lineTotal = parseFloat(line.cost.totalAmount.amount);
+                    const options = cartLineOptions(line, locale);
                     const thumb = line.merchandise.image?.url ?? line.merchandise.product.featuredImage?.url;
                     return (
                       <SurfaceCard
@@ -153,12 +167,12 @@ export default function CartPage() {
                         {/* Item details */}
                         <div className="flex-1 min-w-0">
                           <p className="text-base font-semibold mb-1 truncate text-bark">
-                            {line.merchandise.product.title}
+                            {cartLineTitle(line, locale)}
                           </p>
                           <div className="flex flex-wrap gap-1.5 items-center">
-                            <Eyebrow className="text-[11px]">Kiekis {line.quantity}</Eyebrow>
-                            {line.merchandise.title && line.merchandise.title !== 'Default Title' && (
-                              <span className="text-[12px] opacity-50 text-bark">{line.merchandise.title}</span>
+                            <Eyebrow className="text-[11px]">{tDrawer('quantity', { count: line.quantity })}</Eyebrow>
+                            {options && (
+                              <span className="text-[12px] opacity-50 text-bark">{options}</span>
                             )}
                           </div>
                         </div>
@@ -172,7 +186,7 @@ export default function CartPage() {
                           </span>
                           <button
                             onClick={() => removeItem(line.id)}
-                            aria-label="Pašalinti prekę"
+                            aria-label={tDrawer('removeItemAriaLabel')}
                             className="w-7 h-7 rounded-full flex items-center justify-center text-[14px] font-bold shrink-0 cursor-pointer border-none bg-bark/8 text-bark transition-[background] duration-150 hover:bg-bark/12"
                           >
                             ×
@@ -186,10 +200,10 @@ export default function CartPage() {
                 {/* Continue shopping */}
                 <div className="mt-6">
                   <Link
-                    href="/products"
+                    href={localizeHref('/products', locale)}
                     className="text-[14px] font-semibold no-underline text-bark opacity-75 inline-flex items-center gap-1.5"
                   >
-                    ← Tęsti pirkimą
+                    ← {t('continueShopping')}
                   </Link>
                 </div>
               </div>
@@ -198,14 +212,14 @@ export default function CartPage() {
               <div className="w-full md:flex-1 md:sticky md:top-[120px]">
                 <SurfaceCard variant='white' className="border-bark/10 px-4 pt-4 pb-4">
                   <p className="text-[11px] font-medium mb-4 uppercase tracking-[0.08em] opacity-50 text-bark">
-                    Užsakymo santrauka
+                    {t('summary')}
                   </p>
 
                   {/* Line items */}
                   <div className="flex flex-col gap-[10px]">
                     <div className="flex justify-between items-center">
                       <span className="text-[15px] text-bark opacity-70">
-                        Tarpinė suma ({lines.length} {lines.length === 1 ? 'prekė' : 'prekės'})
+                        {tDrawer('subtotal')} ({t('itemCount', { count: lines.length })})
                       </span>
                       <span className="text-[15px] font-semibold text-bark">
                         €{subtotal.toFixed(2)}
@@ -214,11 +228,11 @@ export default function CartPage() {
 
                     <div className="flex justify-between items-center">
                       <span className="text-[15px] text-bark opacity-70">
-                        Pristatymas
+                        {tDrawer('shipping')}
                       </span>
                       {shipping === 0 ? (
                         <span className="text-[15px] font-semibold text-interactive-text">
-                          Nemokamai
+                          {tDrawer('shippingFree')}
                         </span>
                       ) : (
                         <span className="text-[15px] font-semibold text-bark">
@@ -232,7 +246,7 @@ export default function CartPage() {
 
                     <div className="flex justify-between items-center">
                       <span className="text-[15px] font-bold text-bark">
-                        Iš viso
+                        {t('total')}
                       </span>
                       <span
                         className="text-xl font-semibold text-bark"
@@ -242,7 +256,7 @@ export default function CartPage() {
                     </div>
 
                     <p className="text-[12px] text-bark opacity-55 -mt-1">
-                      Galutinė kaina skaičiuojama atsiskaitant
+                      {t('totalNote')}
                     </p>
                   </div>
 
@@ -250,7 +264,7 @@ export default function CartPage() {
                   {amountToFreeShipping > 0 && (
                     <div className="mt-5 md:hidden">
                       <p className="text-[13px] text-bark opacity-65 mb-2">
-                        Iki nemokamo pristatymo liko €{amountToFreeShipping.toFixed(2)}
+                        {t('freeShippingRemainingShort', { amount: amountToFreeShipping.toFixed(2) })}
                       </p>
                       <div className="h-1.5 rounded-full overflow-hidden bg-bark/10">
                         <div
@@ -272,18 +286,18 @@ export default function CartPage() {
                       size="lg"
                       fullWidth
                     >
-                      Tęsti atsiskaitymą
+                      {t('checkout')}
                     </PrimaryButton>
                   </div>
 
                   {/* Trust note */}
                   <p className="text-[13px] text-bark opacity-65 text-center mt-3.5 leading-relaxed inline-flex items-start justify-center gap-1.5 w-full">
                     <Lock size={13} strokeWidth={2} className="shrink-0 mt-[3px]" />
-                    <span>Saugus atsiskaitymas · Siunčiama iš Vilniaus 🇱🇹</span>
+                    <span>{t('trustNote')} 🇱🇹</span>
                   </p>
                   <p className="text-[13px] text-bark opacity-65 text-center mt-1 leading-relaxed inline-flex items-start justify-center gap-1.5 w-full">
                     <Check size={13} strokeWidth={2.5} className="shrink-0 mt-[3px]" />
-                    <span>30 dienų grąžinimo garantija</span>
+                    <span>{t('returnsNote')}</span>
                   </p>
 
                   {/* Payment method badges */}

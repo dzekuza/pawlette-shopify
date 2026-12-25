@@ -15,7 +15,7 @@ import ltMessages from '@/messages/lt.json';
 import enMessages from '@/messages/en.json';
 import { localizeHref } from '@/lib/locale-path';
 
-// LandingNav is imported directly by non-migrated pages (/faq, /cart,
+// LandingNav is imported directly by non-migrated pages (/faq,
 // /checkout) that sit outside the `[locale]` route segment and have no
 // NextIntlClientProvider ancestor. Calling next-intl's useTranslations()
 // here throws ("No intl context found") on those routes. So instead of the

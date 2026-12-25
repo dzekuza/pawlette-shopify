@@ -97,5 +97,7 @@ export const config = {
     '/en/products/:path*',
     '/ar',
     '/en/ar',
+    '/cart',
+    '/en/cart',
   ],
 };

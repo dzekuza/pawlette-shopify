@@ -9,6 +9,12 @@ Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`. Record *why*, not just
 *what*; the diff already covers *what*.
 
+## 2026-12-25 — English cart
+
+- The cart page moved to `src/app/[locale]/cart`, so `/en/cart` exists; texts are in `shared.cartPage`. `/cart` keeps its address and stays noindex.
+- `src/lib/cart-line-text.ts` turns Shopify's Lithuanian cart titles and options into English and corrects the "PawCharms" spelling in both languages. A new product needs an entry there, or English shoppers see its Lithuanian title.
+- Analytics and the upsell still use the raw Shopify titles.
+
 ## 2026-12-25 — English colour names and leash button text
 
 - `translateColorLabel` now knows the Lithuanian colour names Shopify stores, so `/en` product pages show "Dark blue" instead of "Tamsiai mėlyna".

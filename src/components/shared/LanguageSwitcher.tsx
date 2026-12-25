@@ -40,7 +40,7 @@ interface LanguageSwitcherProps {
 }
 
 // LanguageSwitcher is rendered inside LandingNav, which is imported directly
-// by non-migrated pages (/faq, /cart, /checkout) that sit outside the
+// by non-migrated pages (/faq, /checkout) that sit outside the
 // `[locale]` route segment and have no NextIntlClientProvider ancestor.
 // Calling next-intl's useLocale() here throws ("No intl context found") on
 // those routes. So instead of the hook, resolve the locale from the URL's
@@ -51,7 +51,7 @@ export function LanguageSwitcher({ tabIndex }: LanguageSwitcherProps) {
   const locale = pathname?.split('/').filter(Boolean)[0] === 'en' ? 'en' : 'lt';
   const router = useRouter();
 
-  // Hide entirely on routes with no English counterpart (/faq, /cart,
+  // Hide entirely on routes with no English counterpart (/faq,
   // /checkout, /account, /pavadeliai, /guide/*, etc.) — switching there would
   // 404 and would still cookie-pin the visitor to English on a page that has
   // no English version.
