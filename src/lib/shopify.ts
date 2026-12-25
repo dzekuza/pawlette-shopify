@@ -1,4 +1,5 @@
 import { createStorefrontApiClient } from '@shopify/storefront-api-client';
+import { charmTile } from '@/lib/charmTiles';
 
 export const SHOPIFY_CACHE_TAG = 'shopify';
 const SHOPIFY_REVALIDATE_SECONDS = 300;
@@ -875,7 +876,7 @@ export async function getCharms(): Promise<ShopifyCharm[]> {
             shape,
             color,
             sizeGroup,
-            image: variant.image?.url || localImage || '',
+            image: charmTile({ bg, baseTitle, shape }) || variant.image?.url || localImage || '',
             productImages,
             productFeaturedImage,
             productTitle,

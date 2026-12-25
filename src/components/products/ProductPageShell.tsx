@@ -20,6 +20,8 @@ import { useCartCount } from '@/hooks/useCartCount'
 interface ProductPageShellProps {
   /** Name shown in the value showcase; defaults to the product name (charm pages pass the picked charm's name). */
   name?: string
+  /** Photos the lightbox pages through; defaults to the collar/leash gallery. */
+  lightboxImages?: string[]
   /** The hero: gallery + buy panel for the current layout. */
   children: ReactNode
 }
@@ -34,7 +36,7 @@ function BackToBuilder({ label }: { label: string }) {
 }
 
 /** Page chrome shared by every product layout: nav, the hero slot, then the sections below the fold and the lightbox. */
-export function ProductPageShell({ name, children }: ProductPageShellProps) {
+export function ProductPageShell({ name, lightboxImages, children }: ProductPageShellProps) {
   const router = useRouter()
   const cartCount = useCartCount()
   const {
@@ -67,7 +69,7 @@ export function ProductPageShell({ name, children }: ProductPageShellProps) {
 
       {lightboxIndex !== null && (
         <GalleryLightbox
-          images={gallery}
+          images={lightboxImages ?? gallery}
           index={lightboxIndex}
           onClose={closeLightbox}
           onIndexChange={setLightboxIndex}

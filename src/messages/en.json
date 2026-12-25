@@ -10,7 +10,7 @@
       "buyNow": "Buy now",
       "imageAlt": "A laughing woman with two dogs wearing PawsCharm collars with the names EDIS and BAZ",
       "subheading": "Waterproof BioThane collars that keep up with every adventure, with your dog's name in swappable letter charms.",
-      "secondaryCta": "Browse charms",
+      "secondaryCta": "Choose a leash",
       "chipHandmade": "Handmade in Vilnius",
       "chipShipping": "Free shipping over {threshold}",
       "priceFrom": "From {price} · 5 charms included"
@@ -227,6 +227,8 @@
       "cta": "Build your collar →"
     },
     "stickyVideo": {
+      "muteAriaLabel": "Mute video",
+      "unmuteAriaLabel": "Unmute video",
       "dismissAriaLabel": "Hide video",
       "tooltip": "How it works",
       "closeAriaLabel": "Close video"
@@ -543,6 +545,18 @@
       "buyWithCharms": "{count, plural, one {Buy with # charm →} other {Buy with # charms →}}",
       "chooseUpToCharms": "Choose up to {max} charms",
       "madeInLithuania": "Made in Lithuania",
+      "addToCart": "Add to cart",
+      "charmsIncluded": "5 charms included",
+      "highlightsTitle": "Product details",
+      "lead": {
+        "collar": "A BioThane collar that spells your dog's name in swappable charms.",
+        "leash": "A 1.5 m BioThane leash with a padded handle and two carabiner clips.",
+        "charm": "Silicone letters and shapes that slide on without tools."
+      },
+      "returns": {
+        "title": "30-day returns",
+        "body": "Send unused items back for free"
+      },
       "trustPoints": [
         "EU delivery in 3–7 business days",
         "30-day returns",

@@ -15,8 +15,8 @@ export function CharmSizePicker({ value, options, onChange }: CharmSizePickerPro
   const t = useTranslations('products.pdp.charmSize')
   if (options.length < 2) return null
   return (
-    <div className="flex flex-col gap-2">
-      <span className="text-[11px] font-medium uppercase tracking-[0.08em] text-bark-muted">{t('label')}</span>
+    <div className="flex flex-col gap-3">
+      <span className="text-sm font-semibold text-bark">{t('label')}</span>
       <div role="group" aria-label={t('label')} className="flex gap-1 rounded-2xl bg-surface-2 p-1">
         {options.map((group) => {
           const isSelected = group === value
