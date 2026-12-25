@@ -14,7 +14,7 @@ updated: 2026-12-25
 
 ## Current focus
 
-Branch `fix/landing-ui-polish` (PR 18, merged 2026-12-25): header button backgrounds, gallery with the Edis and Meta studio photos, hover and press animations fixed, four-column white-surround footer. English cart is live (PR 16). The M collar charm change is on `fix/m-collar-charm-size` and must not merge before the Shopify large-charm discount is corrected. See [[changelog]].
+Product pages (PR 18 to PR 21, merged 2026-12-25): landing polish, charm page fixes, redesigned sections below the builder. The M collar charm change is on `fix/m-collar-charm-size` and must not merge before the Shopify large-charm discount is corrected. See [[changelog]].
 
 ## Done recently
 

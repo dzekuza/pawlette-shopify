@@ -19,6 +19,11 @@ Entry format:
 - **Next:** the first thing to do next session
 ```
 
+## 2026-12-25 — product page sections redesign
+- **Changed:** collar, leash and charm product pages below the builder.
+- **Status:** build passes; PR 21 from `feat/product-page-story`; review fixes applied.
+- **Next:** Shopify large-charm discount, then PR 17.
+
 ## 2026-12-25 — charm page fixes merged
 - **Changed:** title spacing, charm-shaped colour picker and size-free charm title went to `main`.
 - **Status:** build passed; deploys through Vercel.

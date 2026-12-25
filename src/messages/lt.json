@@ -175,7 +175,7 @@
           "title": "Pagalba",
           "links": {
             "sizeGuide": "Dydžių gidas",
-          "allGuides": "Visi gidai",
+            "allGuides": "Visi gidai",
             "breedSizes": "Dydžiai pagal veislę",
             "siliconeVsNylon": "BioThane ar nailonas",
             "chooseCollar": "Kaip išsirinkti antkaklį su vardu",
@@ -521,17 +521,33 @@
         "brandLabel": "Pawcharms",
         "competitorLabel": "Kiti",
         "rows": [
-          { "pawcharms": "Keičiami pakabukai per kelias sekundes", "competitor": "Pakabukų nepakeisite" },
-          { "pawcharms": "Personalizuojamas dizainas", "competitor": "Vienodas dizainas visiems" },
-          { "pawcharms": "Nuvalomas drėgna šluoste", "competitor": "Reikia skalbti ir džiovinti" },
-          { "pawcharms": "Vandeniui atsparus BioThane", "competitor": "Neatsparus vandeniui" }
+          {
+            "pawcharms": "Keičiami pakabukai per kelias sekundes",
+            "competitor": "Pakabukų nepakeisite"
+          },
+          {
+            "pawcharms": "Personalizuojamas dizainas",
+            "competitor": "Vienodas dizainas visiems"
+          },
+          {
+            "pawcharms": "Nuvalomas drėgna šluoste",
+            "competitor": "Reikia skalbti ir džiovinti"
+          },
+          {
+            "pawcharms": "Vandeniui atsparus BioThane",
+            "competitor": "Neatsparus vandeniui"
+          }
         ]
       },
       "addedToCart": "✓ Pridėta į krepšelį!",
       "buyWithCharms": "{count, plural, one {Pirkti su # pakabuku →} few {Pirkti su # pakabukais →} other {Pirkti su # pakabukais →}}",
       "chooseUpToCharms": "Pasirinkite iki {max} pakabukų",
       "madeInLithuania": "Pagaminta Lietuvoje",
-      "trustPoints": ["Pristatymas LT per 1–3 d. d.", "30 d. grąžinimas", "Pagaminta Lietuvoje"],
+      "trustPoints": [
+        "Pristatymas LT per 1–3 d. d.",
+        "30 d. grąžinimas",
+        "Pagaminta Lietuvoje"
+      ],
       "allCharms": {
         "eyebrow": "Visi pakabukai",
         "title": "Naršykite kiekvieną pakabuką"
@@ -588,6 +604,16 @@
       "seo": {
         "breadcrumbHome": "Pradžia",
         "breadcrumbProducts": "Produktai"
+      },
+      "about": {
+        "photoAlt": "Rankų darbo PawsCharm antkaklis",
+        "secondPhotoAlt": "Juodai baltas šuo su rožiniu PawsCharm antkakliu ir violetiniais raidžių pakabukais „META“",
+        "leashLink": "Žiūrėti pavadėlius",
+        "backToTop": {
+          "collar": "Susikurkite antkaklį",
+          "leash": "Išsirinkite pavadėlį",
+          "charm": "Išsirinkite pakabukus"
+        }
       }
     },
     "charmDecorator": {

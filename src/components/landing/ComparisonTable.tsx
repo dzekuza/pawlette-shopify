@@ -3,7 +3,8 @@
 import Image from 'next/image'
 import { Check, X } from 'lucide-react'
 import { useTranslations } from 'next-intl'
-import { DisplayHeading, BodyCopy, Eyebrow } from '@/components/storefront/Typography'
+import { BodyCopy, DisplayHeading } from '@/components/storefront/Typography'
+import { useScrollReveal } from '@/hooks/useScrollReveal'
 
 interface ComparisonRow {
   pawcharms: string
@@ -13,60 +14,48 @@ interface ComparisonRow {
 export function ComparisonTable () {
   const t = useTranslations('products.pdp.comparison')
   const rows = t.raw('rows') as ComparisonRow[]
+  const ref = useScrollReveal<HTMLElement>()
 
   return (
-    <section className="bg-white">
-      <div className="mx-auto max-w-[1200px] px-4 py-16 md:px-6 md:py-24">
-        <div className="mb-12 flex flex-col items-center gap-4 text-center md:mb-16">
-          <Eyebrow className="w-fit rounded-full bg-bark/5 px-3 py-1.5 leading-none text-bark-light">{t('eyebrow')}</Eyebrow>
-          <DisplayHeading size="section" className="max-w-[560px] text-bark">
+    <section ref={ref} className="bg-white">
+      <div className="mx-auto grid max-w-[1200px] gap-10 px-4 py-20 md:px-6 md:py-28 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+        <div data-reveal className="flex flex-col gap-4 lg:sticky lg:top-28 lg:self-start">
+          <DisplayHeading as="h2" size="section" className="max-w-[12ch] text-bark">
             {t('title')}
           </DisplayHeading>
-          <BodyCopy className="max-w-[480px]">
-            {t('description')}
-          </BodyCopy>
+          <BodyCopy className="max-w-[40ch]">{t('description')}</BodyCopy>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          {/* PawsCharm column — the hero side, tinted and slightly larger */}
-          <div className="relative flex flex-col gap-6 rounded-[28px] bg-sage/20 p-7 md:p-9">
-            <div className="self-start rounded-full bg-white px-4 py-2">
-              <Image src="/pawcharms.svg" alt={t('brandLabel')} width={84} height={42} className="block h-8 w-auto" />
-            </div>
-
-            <ul className="m-0 mt-auto flex list-none flex-col p-0">
-              {rows.map((row) => (
-                <li key={row.pawcharms} className="flex items-start gap-3 border-t border-bark/10 py-3.5 first:border-t-0">
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-bark text-cream">
-                    <Check size={12} strokeWidth={3} />
+        <table className="w-full table-fixed border-separate border-spacing-0 text-left font-sans">
+          <thead>
+            <tr>
+              <th scope="col" className="rounded-t-[24px] bg-sage/20 px-4 py-5 md:px-7">
+                <Image src="/pawcharms.svg" alt={t('brandLabel')} width={84} height={42} className="block h-9 w-auto" />
+              </th>
+              <th scope="col" className="px-4 py-5 font-display text-xl font-normal text-bark-muted md:px-7">
+                {t('competitorLabel')}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr key={row.pawcharms} data-reveal className="group">
+                <td className="border-t border-bark/10 bg-sage/20 px-3 py-5 align-top text-sm font-semibold text-bark group-last:rounded-b-[24px] md:px-7 md:text-base">
+                  <span className="flex items-start gap-2 break-words hyphens-auto md:gap-3">
+                    <Check aria-hidden="true" strokeWidth={3} className="mt-1 size-4 shrink-0 text-interactive-text" />
+                    {row.pawcharms}
                   </span>
-                  <span className="font-sans text-[15px] font-medium text-bark">{row.pawcharms}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Competitor column */}
-          <div className="relative flex flex-col gap-6 rounded-[28px] bg-surface-2 p-7 md:p-9">
-            <span className="absolute -left-[26px] top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border-4 border-white bg-bark font-display text-xs tracking-wide text-cream md:flex">
-              VS
-            </span>
-            <div className="self-start rounded-full bg-white px-4 py-2">
-              <span className="font-display text-lg tracking-wide text-bark-muted">{t('competitorLabel')}</span>
-            </div>
-
-            <ul className="m-0 mt-auto flex list-none flex-col p-0">
-              {rows.map((row) => (
-                <li key={row.competitor} className="flex items-start gap-3 border-t border-bark/10 py-3.5 first:border-t-0">
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-bark/10 text-bark-muted">
-                    <X size={12} strokeWidth={3} />
+                </td>
+                <td className="border-t border-bark/10 px-3 py-5 align-top text-sm text-bark-muted md:px-7 md:text-base">
+                  <span className="flex items-start gap-2 break-words hyphens-auto md:gap-3">
+                    <X aria-hidden="true" className="mt-1 size-4 shrink-0" />
+                    {row.competitor}
                   </span>
-                  <span className="font-sans text-[15px] font-medium text-bark-muted">{row.competitor}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     </section>
   )
