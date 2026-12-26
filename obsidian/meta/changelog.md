@@ -9,6 +9,10 @@ Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`. Record *why*, not just
 *what*; the diff already covers *what*.
 
+## 2026-12-26 — Bottom bar button opens the collar page
+
+- "Kurk savo antkaklį" in `StickyCTA` opens the collar page instead of the all-products page, like the hero button. Not live yet.
+
 ## 2026-12-26 — Calmer product cards
 
 - `ProductCard` (landing, `/products`, `/pavadeliai`): name and price sit right under the picture, facts are a plain check list instead of stacked green pills, "Išparduota" is on the picture, cards in a row share one height. On phones the landing row runs to the screen edge and loads sharper pictures (`CatalogCardMedia` takes `sizes`). The charm card's name no longer ends in "— Dideli (M/L)". Live (PR 27).
@@ -20,7 +24,7 @@ This is a human-curated log — not a mirror of `git log`. Record *why*, not jus
 - All five are on both Shopify charm products (large and small) as `pawscharm-charms-*.webp` with Lithuanian alt texts, `flatlay` first. The old pile and stacked collars photos were taken off these two products; their files stay in Shopify Files.
 - The two old dog photos on both charm products (BAZUU and BELLA, with wrong letters and colours) are replaced by Rex and Hana from the landing gallery (`pawscharm-dog-rex.webp`, `pawscharm-dog-hana.webp`). The same two old photos are off the leash product too, which starts with the navy leash.
 - The leash product has a dog photo with the exact leash (`pawscharm-dog-leash-blue.webp`, a golden retriever lying behind the blue leash). The handle close-up is off the product.
-- Rysard asked to remove the padded handle: it is gone from the Blender leash (`HANDLE = False` in `leash.py`) the dog photo, the five colour pictures, the hook close-up and their alt texts (live). The site texts (LT, EN, `llms.txt`, `pricing.md`, AI chat prompt) name the two carabiners, 1.5 m and 20 mm instead. Texts are **not live yet**.
+- Rysard asked to remove the padded handle: it is gone from the Blender leash (`HANDLE = False` in `leash.py`) the dog photo, the five colour pictures, the hook close-up and their alt texts (live). The site texts (LT, EN, `llms.txt`, `pricing.md`, AI chat prompt) name the two carabiners, 1.5 m and 20 mm instead. Live (PR 28).
 
 ## 2026-12-26 — Sharper charm scroll section
 
