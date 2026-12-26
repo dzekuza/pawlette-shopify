@@ -323,7 +323,7 @@
         ],
         "leash": [
           "Atsparus vandeniui",
-          "1,5 m su paminkštinta rankena"
+          "1,5 m ilgio, du karabinai"
         ],
         "charm": [
           "Užmaunamas per kelias sekundes",
@@ -395,7 +395,7 @@
             },
             "pairing": {
               "eyebrow": "Patogumas",
-              "heading": "Paminkštinta rankena ir du karabinai",
+              "heading": "Du karabinai, po vieną kiekviename gale",
               "description": "Vienas karabinas segamas prie antkaklio, kitu galima padaryti kilpą"
             }
           },
@@ -410,7 +410,7 @@
             "values": [
               "Nepraleidžia vandens",
               "1,5 m ilgio",
-              "Paminkštinta rankena",
+              "20 mm pločio",
               "Du karabinai",
               "Rankų darbo Lietuvoje",
               "30 dienų grąžinimas"
@@ -420,7 +420,7 @@
             "heading": "Dažniausi klausimai apie pavadėlį",
             "included": {
               "question": "Ką gausiu užsisakęs pavadėlį?",
-              "answer": "Vieną pasirinktos spalvos BioThane pavadėlį su paminkštinta rankena ir dviem karabinais. Antkaklis ir pakabukai parduodami atskirai."
+              "answer": "Vieną pasirinktos spalvos BioThane pavadėlį su dviem karabinais. Antkaklis ir pakabukai parduodami atskirai."
             },
             "measurements": {
               "question": "Kokie pavadėlio matmenys?",
@@ -550,7 +550,7 @@
       "highlightsTitle": "Apie prekę",
       "lead": {
         "collar": "BioThane antkaklis, ant kurio šuns vardą sudėliosite iš keičiamų pakabukų.",
-        "leash": "1,5 m BioThane pavadėlis su paminkštinta rankena ir dviem karabinais.",
+        "leash": "1,5 m BioThane pavadėlis su dviem karabinais.",
         "charm": "Silikoninės raidės ir figūrėlės, kurias užmausite be įrankių."
       },
       "returns": {

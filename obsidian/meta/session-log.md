@@ -29,10 +29,28 @@ Entry format:
 - **Status:** checked in Chromium at desktop and phone width, not in Safari or on a real phone. After review, `useScrollSequence` keeps only 11 frames decoded. Live (PR 27).
 - **Next:** look at it in Safari and on a phone.
 
+## 2026-12-26 — new charm product pictures
+- **Changed:** in the gitignored model folder: `charm_scenes.py` (new), ten shapes and an open S in `sheet_letters.py`, `renders/charms/`, `renders/website/charms-*.webp`. No site code.
+- **Status:** shapes and colours checked against the sheet and the hex table. Uploaded to both charm products after Rysard's yes; seen on the live landing card.
+- **Added later:** `charms-flatlay`, a styled flat lay after Rysard's reference, meant as the first picture on the card.
+- **Also:** old dog photos on both charm products swapped for Rex and Hana.
+- **Also:** the same two photos taken off the leash product; it has no dog photo now.
+- **Next:** the leash has its dog photo now (no padded handle). The padded handle is out of all Shopify pictures (live) and out of the site texts (not committed or live yet): put the texts live. 3D viewer, AR and picker tiles still use the older, slimmer letters.
+
+## 2026-12-26 — exact Blender collar in ten landing dog photos
+- **Changed:** `HowItWorks.tsx` and `GalleryMosaic.tsx`, `howItWorks` alts in `lt.json`/`en.json`, ten pictures in `public/gallery/`. In the gitignored model folder: `worn_collar.py`, `worn_blend.py`, `worn_setup.json`, `export_dogs.cjs`, smoother S and T in `sheet_letters.py`, strap width fixed in `dog_refs.py`.
+- **Status:** checked in Chromium on desktop and at 375px, not in Safari. PR 25 merged and live; checked on pawscharm.com at desktop and phone width.
+- **Next:** the small charm tiles go live with PR 26 (`feat/product-page-mobile`), not in a pull request of their own.
+
 ## 2026-12-26 — mute button on the floating video
 - **Changed:** `StickyVideoWidget.tsx`, two labels in `lt.json`/`en.json`.
 - **Status:** on branch `feat/product-page-mobile`, not live. Checked in Chromium, not in Safari.
 - **Next:** Rysard reviews the branch.
+
+## 2026-12-26 — six new dog photos in the landing gallery
+- **Changed:** `GalleryMosaic.tsx`, gallery alts in `lt.json`/`en.json`, new pictures in `public/gallery/` (about 0.7 MB). In the gitignored model folder: `sheet_letters.py`, `dog_refs.py`, `recolour_dog.py`, `renders/dogs/`.
+- **Status:** names, size and colours checked; checked in Chromium on desktop and at 375px. Local only, not committed. Growly stopped once with a 429: its project is close to the monthly spending cap.
+- **Next:** Rysard's opinion. The letters in the 3D viewer, AR and the picker tiles (`charms.glb`) are slimmer than the real charms.
 
 ## 2026-12-26 — staggered desktop gallery
 - **Changed:** new `MosaicGallery`; `CollarPhotoGrid` and `CharmPhotoGrid` use it; the 3D tiles always fill their parent (no more `variant`), `Collar3DGalleryTile` takes `fitMargin`; charm photos now open the lightbox.
@@ -49,15 +67,40 @@ Entry format:
 - **Status:** build, types and lint pass; checked in Chromium on the collar and charm pages, desktop and phone width. On branch `feat/product-page-mobile`, not live.
 - **Next:** Rysard's opinion. The round colour dots next to the tiles are still the pale site colours; the cart shows the old Shopify photos; the star in `charms.glb` has torn faces inside its hole (the tile uses a clean one).
 
-## 2026-12-26 — exact Blender collar in ten landing dog photos
-- **Changed:** `HowItWorks.tsx` and `GalleryMosaic.tsx`, `howItWorks` alts in `lt.json`/`en.json`, ten pictures in `public/gallery/`. In the gitignored model folder: `worn_collar.py`, `worn_blend.py`, `worn_setup.json`, `export_dogs.cjs`, smoother S and T in `sheet_letters.py`, strap width fixed in `dog_refs.py`.
-- **Status:** checked in Chromium on desktop and at 375px, not in Safari. On branch `feat/exact-collar-dog-photos`, pull request open, not live.
-- **Next:** Rysard reviews the pull request.
-
 ## 2026-12-26 — new 3D collar in the viewer and on scroll
 - **Changed:** new `web_collar.py` (gitignored) makes `collar-buckle.glb`, `collar-strap-flat.glb` and `src/lib/collar-opening.json`; `Collar3D*`, `CollarSwatchPreviews`, `ProductValueShowcase`; new `ScrollCollar`, `ScrollCollarScene`, `OpeningCollarModel`, `Collar3DLights`, `lib/collarOpening.ts`, `lib/charmBend.ts`, `lib/collar3dLighting.ts`.
-- **Status:** types pass; the full build passes in the main folder and on Vercel (a local build in the worktree stops at page data, it has no shop settings). Checked in Chromium on desktop, at phone width and with reduced motion. Not checked in Safari, on a real phone, or in AR on an iPhone.
-- **Next:** Rysard reviews the pull request (branch `feat/new-3d-collar`). The small letter and shape tiles in the picker still have the old colours.
+- **Status:** types pass; the full build passes in the main folder and on Vercel (a local build in the worktree stops at page data, it has no shop settings). Checked in Chromium on desktop, at phone width and with reduced motion. Not checked in Safari, on a real phone, or in AR on an iPhone. PR 24, merged.
+- **Next:** live since 2026-12-26. The main folder still has the merged collar files as uncommitted changes, next to the logo files (PR 23) and unpublished notes; when moving it to `main`, keep the notes.
+
+## 2026-12-25 — animated logo in the header
+- **Changed:** `components/shared/AnimatedLogo.tsx` + `logo-paths.ts` (new), `LandingNav.tsx`, `globals.css`.
+- **Status:** build, types and lint pass; hover, page changes, phone width and reduced motion checked in Chromium, not in Safari. Plays on every page change. PR 23, live since 2026-12-26.
+- **Next:** look at it in Safari and on a phone. The main folder still has the same logo files uncommitted; they are identical to `main`.
+
+## 2026-12-26 — leash and collar pictures live in the shop
+- **Changed:** Shopify only, no app code. Leash pictures replaced with the padded-handle version plus a handle close-up; five collar colour pictures linked to all 15 collar variants; all-colours photo is the collar's main photo. Older photos kept.
+- **Status:** checked live on the landing page and both product pages. Charm card unchanged by Rysard's choice. Notes not committed.
+- **Next:** a real photo of the padded handle from Rysard, to replace the guessed shape.
+
+## 2026-12-25 — PR 22 merged, 3D leash and pictures
+- **Changed:** merged the charm scroll section; new `leash.py`, `pawcharms_leash.blend`, `glb/leash.glb` and six pictures in `collar-customiser/blender/reference-model/` (gitignored); [[product-images]] updated. These notes are not committed yet.
+- **Status:** section live on the Lithuanian and English collar pages (not checked in Safari or on a real phone). Leash pictures uploaded to Shopify, one per colour variant plus a hook close-up, checked live on `/pavadeliai` and the LT leash page (dog photos kept, old blue studio photo taken off the product, file still in Shopify); the hook was rebuilt with a real gate after Rysard said the opening part was missing, and all six pictures and the GLB were made again.
+- **Next:** Rysard confirmed the website leash facts; the leash was modelled again (1.5 m, 20 mm, padded handle). He approves the handle and picks new photos for the collar and charm landing cards, then they go to Shopify.
+
+## 2026-12-25 — film ending shows sizes S, M, L
+- **Changed:** `collar-customiser/film/intro/` (gitignored): shot G, its heading and sounds; no app code.
+- **Status:** all four films exported again, file checks pass. M and L follow the supplier sheet, S is 80 mm shorter than M (site sizes).
+- **Next:** Rysard's opinion on the ending, and which product facts are right (see [[status]]).
+
+## 2026-12-25 — animated headings in the introduction film
+- **Changed:** `collar-customiser/film/intro/` (gitignored): new `lettermotion.py`, letter sounds in `score.py`, font Luckiest Guy from `public/`; no app code.
+- **Status:** all four films exported again, file checks pass; the previous versions are in `out/calm-titles/`. Not published.
+- **Next:** Rysard chose the animated titles as final (2026-12-25); publishing is his decision.
+
+## 2026-12-25 — product introduction film
+- **Changed:** new film project in `collar-customiser/film/intro/` (gitignored, own README); no app code.
+- **Status:** 20 s film exported in Lithuanian and English, wide (1920×1080) and vertical for Instagram (1080×1920), with original music; file checks pass. Not on the site or social media.
+- **Next:** Rysard watches it with sound and says what to change.
 
 ## 2026-12-25 — scroll section and product image guide
 - **Changed:** `CharmMountingSequence`, `useScrollSequence`, LT/EN texts and `public/sequences/charm-mounting/` on branch `feat/charm-scroll-sequence`; new [[product-images]] guide, linked from `CLAUDE.md`, the vault and agent memory.

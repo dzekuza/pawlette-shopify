@@ -47,10 +47,10 @@ Growly costs money. Say how many pictures you plan before making more than a few
 
 - One flat strap, **1500 x 20 mm** (3.5 mm thick, from the supplier's sheet `R/refs/leash-spec.png`), in the same five colours as the collar straps.
 - A **silver swivel snap hook on each end** (pearl nickel). The strap ends fold back around the hook and are held by round rivets in the strap's colour. Close-up: `R/refs/leash-hook.png`. The hook has a **separate flat gate bar** along one side with a slanted split near the tip; it is pressed inwards to open. Also a small pin, a black spring in the inner corner, a disc and a square wire loop. There is no thumb knob.
-- **Two D-rings coated in the strap's colour**: one near a hook, one about 35 cm from the other hook. Clipping a hook into a ring makes the hand loop. The supplier sheet shows no padded handle, but the real leash has one.
+- **Two D-rings coated in the strap's colour**: one near a hook, one about 35 cm from the other hook. Clipping a hook into a ring makes the hand loop. There is **no padded handle** in the model since 2026-12-26.
 - 3D model: `R/pawcharms_leash.blend`, `R/glb/leash.glb`, script `R/leash.py`. Strap size is from the sheet; hook, ring and rivet sizes are estimated from its picture.
-- **Confirmed by Rysard 2026-12-25: the website is right.** BioThane, 1.5 m, 20 mm, padded handle. The supplier sheet (PVC, 1.75 m, 19 mm, no pad) only shows how hooks, rings and rivets look.
-- **The look of the padded handle is a guess** (soft sleeve in the strap's colour, stitched edges, on the 35 cm that become the hand loop). There is no photo of it; ask Rysard before using it as a reference.
+- **Confirmed by Rysard 2026-12-25:** BioThane, 1.5 m, 20 mm. On 2026-12-26 he asked to remove the padded handle everywhere: model, pictures and site texts. The supplier sheet (PVC, 1.75 m, 19 mm, no pad) only shows how hooks, rings and rivets look.
+- **Leash in a photo:** let the generator draw the scene with the leash, have it remove the leash again, then render the real one into the empty picture with `R/leash_in_photo.py` and `R/leash_in_photo_blend.py`. The generator changes hooks and colour.
 
 ### Colours
 
@@ -89,10 +89,16 @@ In `R/renders/website/` (WebP, squares 2000 px, wide 2400 x 1200):
 | `detail-charms` | Close-up of charms. **Best reference for silicone** |
 | `detail-buckle` | Close-up of the buckle. **Best reference for steel** |
 | `slide-on` | Charms halfway onto the strap |
+| `charms-mix`, `charms-all`, `charms-colours`, `charms-slot` | Charms on their own: a pile, all 30 shapes, the four shapes in all five colours, standing charms with the strap slot visible. Straight from Blender, exact stock colours. Live on both charm products |
+| `dog-rex`, `dog-hana` | Full landing photos of Rex and Hana, 2000 px. Live on both charm products; they survive the gallery's tall and 2:1 crops |
+| `charms-flatlay` | Styled flat lay: LUNA + paw on the navy strap and 13 loose charms on pink card and grid paper, with dog biscuits, daisies, a tennis ball and a knitted blanket. Blender layout (`renders/charms/charms-flatlay-blender.png`), paper and props added in Growly. Live, first picture on both charm products |
 | `leash-navy`, `-blue`, `-violet`, `-pink`, `-yellow` | The leash in each colour, straight from Blender |
 | `detail-hook` | Close-up of the leash hook, ring and rivets |
-| `detail-handle` | Close-up of the padded handle (its look is a guess) |
-| `../dogs/{hana,mia,otis,bela,rozi,rex,milo,luna,bruno,nala}.jpg` | Ten AI dog photos, full size, **with the exact Blender collar placed on top**. On the landing page as `public/gallery/<name>.jpg` (gallery and "Kas nutiks" sections). `../dogs/sources/` has each photo with the generator's collar (`-in`) and without a collar (`-bare`) |
+| `detail-handle` | Old: close-up of the dropped padded handle, do not use |
+| `dog-leash-blue` | Golden retriever behind the exact blue leash, no pad. Made by `leash_in_photo.py` + `leash_in_photo_blend.py`; full size `R/renders/dogs/leash-blue.jpg` |
+
+The plain leash without the pad is in `R/renders/leash-plain/` as full-size PNG; `leash-*.webp` and `detail-hook.webp` above are made from it.
+| `../dogs/{hana,mia,otis,bela,rozi,rex,milo,luna,bruno,nala}.jpg` | Ten AI dog photos, full size, **with the exact Blender collar placed on top**. On the landing page as `public/gallery/<name>.jpg` (gallery and "Kas nutiks" sections, live). `../dogs/sources/` has each photo with the generator's collar (`-in`) and without a collar (`-bare`) |
 | `test-on-dog`, `test-in-hands` | AI lifestyle tests, not approved by Rysard yet |
 | `charm-mounting.mp4`, `charm-mounting-wide.mp4` | 7 s loop of the charms sliding on |
 
@@ -101,7 +107,7 @@ Also:
 - `R/refs/charm-shapes-sheet.jpg`: Rysard's sheet of **every real charm shape**, A–Z and the four shapes. The reference for letter shapes. D and N are mirrored on it.
 - `R/refs/IMG_2071`–`IMG_2080`: real phone photos with a ruler. True for shape and size, **not for colour** (warm light).
 - `public/sequences/charm-mounting/`: 72 pictures for the scroll section (AVIF, 2880 px desktop, 1280 px phone), in git. Used by `CharmMountingSequence`.
-- The five leash pictures and `detail-hook.webp` are on the Shopify leash product since 2026-12-25 (`pawscharm-leash-<colour>.webp`, one per colour variant). Since 2026-12-26 they show the padded handle, with `pawscharm-leash-handle.webp` added. The five collar pictures (`pawscharm-collar-<colour>.webp`, on every size of that colour) and `pawscharm-collar-all-colours.webp` (the collar's main photo) are on the collar product. The other pictures in `R` are not on Shopify. Uploading more needs Rysard's yes.
+- The five leash pictures and `detail-hook.webp` are on the Shopify leash product since 2026-12-25 (`pawscharm-leash-<colour>.webp`, one per colour variant). Replaced on 2026-12-26 by plain ones without the padded handle: `pawscharm-leash-plain-<colour>.webp` and `pawscharm-leash-plain-hook.webp`, with the dog photo in fourth place (a wide tile, so it is not cropped). The five collar pictures (`pawscharm-collar-<colour>.webp`, on every size of that colour) and `pawscharm-collar-all-colours.webp` (the collar's main photo) are on the collar product. The other pictures in `R` are not on Shopify. Uploading more needs Rysard's yes.
 - **The collar product now has 10 pictures, the most the site reads** (`images(first: 10)` in `src/lib/shopify.ts`). An 11th would not show unless that number is raised.
 - To swap a picture without losing its link to a colour, use `fileUpdate` with `originalSource` on the existing file.
 - Landing cards: the collar and charm cards use the Shopify product's main photo (`parentImage` in `src/lib/db.ts` for the collar); the leash card uses the first available colour's picture.
@@ -167,7 +173,11 @@ References: 1 = the collar picture in the same colours and name, 2 = `detail-cha
 Real lifestyle product photograph: two adult hands gently holding up the exact dog collar from image 1, buckled closed in a loop, towards the camera. The fingers hold the loop at its left and right sides and do not cover any charm. The collar has a [light turquoise-blue strap (#8DDBE3)] and [pale blush pink (#EFCDC6)] chunky rounded silicone charms, reading left to right: [H, A, N, A, then one open heart outline]. Same letter shapes, thickness, order and spacing as image 1, same single small ring in the strap's colour and same silver buckle at the back of the loop. Believable scale: the closed loop is about 13 cm wide and each letter about 3 cm high. Natural skin texture, short clean unpolished nails, sleeves of a cream knitted jumper. Bright home interior by a window, soft daylight from the left, softly blurred warm neutral background. Collar and fingertips in crisp focus. Image 2 only shows how the silicone looks close up. Shot on a full-frame camera with a 50 mm lens at f/4, natural colours, unretouched editorial look.
 ```
 
-### 5. Charms on their own (not tested yet)
+### 5. Charms on their own
+
+**Use Blender, not this prompt:** `charm_scenes.py` gives the exact shapes and colours. Tested 2026-12-26: prompt 1 on its pictures keeps every shape but adds nothing visible and shifts navy.
+
+**For a styled set (tested 2026-12-26):** render `charms-flatlay`, then send it to Growly (`gemini-3-pro-image`, medium, 1:1) asking to keep every charm, position and colour, to turn the coloured sheets into real card and grid paper, and to add only a few small dog props in the gaps. All shapes stayed. Colours moved a little with the warm light, and the strap got a faint leather grain up close.
 
 References: 1 = `detail-charms.webp`, 2 = `R/refs/IMG_2071 2.webp` (shapes only).
 
@@ -197,7 +207,7 @@ For prompts, alt texts and briefs. Site texts live in `src/messages/*.json`.
 
 - **Collar:** A waterproof BioThane dog collar with a silver steel buckle and the dog's name in chunky silicone charms threaded onto the strap. Five colours, sizes S, M and L, handmade in Vilnius.
 - **Charms:** Soft matte silicone letters and shapes (paw, heart, flower, star) that slide onto a PawsCharm collar in seconds, without tools. Five colours.
-- **Leash:** A waterproof dog leash with a silver swivel hook on each end and two rings for making a hand loop, in the same five colours as the collars. (1.5 m long, 20 mm wide, BioThane, with a padded handle.)
+- **Leash:** A waterproof dog leash with a silver swivel hook on each end and two rings for making a hand loop, in the same five colours as the collars. (1.5 m long, 20 mm wide, BioThane, no padded handle.)
 
 ## Blender
 
@@ -212,11 +222,13 @@ Blender is at `/Applications/Blender.app`.
 | `charm_shapes.py` | The outline of each charm |
 | `build_collar.py`, `make_all.py` | Rebuild the first .blend and the GLBs |
 | `web_collar.py` | The collar on the website: writes `public/models/collar-buckle.glb` (viewer, colour buttons, AR), `public/models/collar-strap-flat.glb` and `src/lib/collar-opening.json` (the opening animation) |
+| `charm_tiles.py` | The small charm pictures in the pickers: writes `public/charms/tiles/<colour>/<charm>.webp` (30 charms, 5 stock colours, 256 px, about 30 seconds). `src/lib/charmTiles.ts` picks the file. After changing a tile, give it a new name or folder, or browsers may keep showing the old one |
+| `charm_scenes.py` | The charm pictures: `-- OUT_DIR SAMPLES SCALE_PERCENT [picture ...]`. Finals: `64 100`, one picture at a time. `SEED=4` before the command gives another pile. `BASE` holds material colours that come out as the stock colours under its lights |
 | `dog_refs.py` | Collar references for dog photos, any name from the modelled letters: `-- OUT_DIR [picture ...]`, about 6 seconds each |
 | `worn_collar.py`, `worn_blend.py`, `worn_setup.json`, `export_dogs.cjs` | Put the exact collar on a dog photo, see prompt 3 |
 | `website_scenes.py` | Names, colours and cameras of the picture scenes |
 
-- Modelled charms: **A, H, K, M, N, W, paw, flower, heart** in `charm_shapes.py`, and **B, E, I, L, O, R, S, T, U, X, Z** in `sheet_letters.py` (drawn from Rysard's sheet). C, D, F, G, J, P, Q, V, Y and the star do not exist yet; add them in `sheet_letters.py`, which can draw a preview next to the sheet.
+- Modelled charms: **A, H, K, M, N, W, paw, flower, heart** in `charm_shapes.py`, and all other letters and the **star** in `sheet_letters.py` (drawn from Rysard's sheet; it can draw a preview next to the sheet). All 30 shapes exist since 2026-12-26.
 - To change a name or colour, edit `NAMES` in `website_scenes.py`.
 - `STRAPS` and `CHARMS` in that script, and the GLBs, still hold **old colours**. Use the table above instead.
 - `build` and `make_all.py` overwrite the .blend files. Copy them first if Rysard changed them by hand.
@@ -235,7 +247,7 @@ $BL --background pawcharms_website.blend --python website_scenes.py -- render /t
 
 The leash works the same way with `leash.py` and `pawcharms_leash.blend` (`-- build`, `-- glb`, `-- render /tmp/draft 24 45 leash-navy`). A full 2000 px picture takes about 25 seconds and 6 GB of memory; render one after another.
 
-The website's 3D collar takes a few seconds: `$BL --background --factory-startup --python web_collar.py`. It prints the radii, hinge and free arc that `src/lib/collar3d.ts` must repeat. The viewer turns the site's swatch colours into the real ones with `STOCK_COLOURS` in that file. Its letters come from the older `public/models/charms.glb`.
+The website's 3D collar takes a few seconds: `$BL --background --factory-startup --python web_collar.py`. It prints the radii, hinge and free arc that `src/lib/collar3d.ts` must repeat. The viewer turns the site's swatch colours into the real ones with `STOCK_COLOURS` in that file. Its letters come from the older `public/models/charms.glb`, which are **slimmer than the real charms**. So are the picker tiles from `charm_tiles.py`.
 
 If Blender is open with its MCP add-on, look at the open file first and do not overwrite unsaved work.
 
@@ -261,7 +273,7 @@ python3 animation/sequence.py /tmp/seq ../../../public/sequences/charm-mounting
 
 ### Introduction film
 
-`collar-customiser/film/intro/` (gitignored) holds the 20 s introduction film in Lithuanian and English, wide and vertical (9:16), with a README on how to change the words, colours or names and export again. Its scene can bend the strap from flat to buckled, show all five colours and put water drops on the strap, so reuse it for new clips. The letter animation (`lettermotion.py`) works with any words and any font file.
+`collar-customiser/film/intro/` (gitignored) holds the 20 s introduction film in Lithuanian and English, wide and vertical (9:16), with a README on how to change the words, colours or names and export again. Its scene can bend the strap from flat to buckled, show all five colours and put water drops on the strap, so reuse it for new clips. The letter animation (`lettermotion.py`) works with any words and any font file. `Sized` in `scene/film.mjs` shows a buckled collar in any length and strap width.
 
 ## Related
 

@@ -16,7 +16,7 @@ const ACCORDION_ITEMS = [
   {
     id: 'features',
     title: 'Produkto savybės',
-    content: 'Vandeniui atsparios antkaklio ir pavadėlio medžiagos, lengvas reguliuojamas prigludimas, saugus atsegamas užsegimas, atsparumas purvui ir kvapams, lengvas pavadėlio reguliavimas, paminkštinta rankena ir integruotas maišelių laikiklis.',
+    content: 'Vandeniui atsparios antkaklio ir pavadėlio medžiagos, lengvas reguliuojamas prigludimas, saugus atsegamas užsegimas, atsparumas purvui ir kvapams, lengvas pavadėlio reguliavimas ir integruotas maišelių laikiklis.',
   },
   {
     id: 'includes',
