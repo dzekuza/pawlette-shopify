@@ -13,6 +13,15 @@ This is a human-curated log — not a mirror of `git log`. Record *why*, not jus
 
 - `ProductCard` (landing, `/products`, `/pavadeliai`): name and price sit right under the picture, facts are a plain check list instead of stacked green pills, "Išparduota" is on the picture, cards in a row share one height. On phones the landing row runs to the screen edge and loads sharper pictures (`CatalogCardMedia` takes `sizes`). The charm card's name no longer ends in "— Dideli (M/L)". Live (PR 27).
 
+## 2026-12-26 — New charm product pictures (live)
+
+- Four pictures made from the exact Blender shapes in the stock colours, to replace the old AI pile with wrong letters and colours. The last ten shapes (C, D, F, G, J, P, Q, V, Y, star) are modelled. Made by `charm_scenes.py`, see [[product-images]].
+- A fifth, styled picture, `charms-flatlay`: the exact charms on pink card and grid paper with small dog props (Blender layout, Growly set).
+- All five are on both Shopify charm products (large and small) as `pawscharm-charms-*.webp` with Lithuanian alt texts, `flatlay` first. The old pile and stacked collars photos were taken off these two products; their files stay in Shopify Files.
+- The two old dog photos on both charm products (BAZUU and BELLA, with wrong letters and colours) are replaced by Rex and Hana from the landing gallery (`pawscharm-dog-rex.webp`, `pawscharm-dog-hana.webp`). The same two old photos are off the leash product too, which starts with the navy leash.
+- The leash product has a dog photo with the exact leash (`pawscharm-dog-leash-blue.webp`, a golden retriever lying behind the blue leash). The handle close-up is off the product.
+- Rysard asked to remove the padded handle: it is gone from the Blender leash (`HANDLE = False` in `leash.py`) the dog photo, the five colour pictures, the hook close-up and their alt texts (live). The site texts (LT, EN, `llms.txt`, `pricing.md`, AI chat prompt) name the two carabiners, 1.5 m and 20 mm instead. Texts are **not live yet**.
+
 ## 2026-12-26 — Sharper charm scroll section
 
 - The 72 pictures in `CharmMountingSequence` were blocky and soft (WebP quality 80, 1920 px). They are rendered again at 2880 px (phone 1280 px) as AVIF: 2.5 MB desktop, 1.0 MB phone, still loaded only near the section. Only the 11 frames around the scroll position stay decoded, because all 72 would need over 1 GB of memory. Phones get the phone still. Live (PR 27).
@@ -25,6 +34,15 @@ This is a human-curated log — not a mirror of `git log`. Record *why*, not jus
 
 - The speaker icon in `StickyVideoWidget` was only a picture. It is now a button that turns the sound off and on. On branch `feat/product-page-mobile`, not live.
 
+## 2026-12-26 — Exact collar in all landing dog photos, owner photos
+
+- `HowItWorks` ("Kas nutiks, kai įsigysi PawsCharm antkaklį?") shows four new photos of dogs with their owners outdoors (lake, beach, forest, meadow), with new LT and EN descriptions.
+- In these four and the six `GalleryMosaic` photos the collar drawn by the generator was replaced by the real Blender collar: 20 mm strap, 29.6 mm charms, strap through the slot. Files are now `public/gallery/<name>.jpg`. Live (PR 25).
+
+## 2026-12-26 — New dog photos in the landing gallery
+
+- `GalleryMosaic` shows six new AI-made dog photos (`public/gallery/`) with the real chunky letter shapes, a true-size collar and the five stock colours, with new LT and EN descriptions. The old photos stay in `public/hero-figma/`, because other sections use them. Local only, not committed.
+
 ## 2026-12-26 — Phone layout for product pages, colour cards
 
 - Product pages on phones follow the Caseon reference: centred title and price first, a gallery where the next picture peeks in, then pickers, short facts, payment and delivery, a returns banner and a fixed buy bar. The desktop buy panel is unchanged.
@@ -35,19 +53,23 @@ This is a human-curated log — not a mirror of `git log`. Record *why*, not jus
 
 - The letter and shape pictures in every charm picker are drawn from the 3D models in the five stock colours (`public/charms/tiles/`, `src/lib/charmTiles.ts`), in place of the greyish Shopify variant photos. Those stay as a fallback and still show in the cart and checkout. On branch `feat/product-page-mobile`, not live.
 
-## 2026-12-26 — Exact collar in all landing dog photos, owner photos
-
-- `HowItWorks` ("Kas nutiks, kai įsigysi PawsCharm antkaklį?") shows four new photos of dogs with their owners outdoors (lake, beach, forest, meadow), with new LT and EN descriptions.
-- In these four and the six `GalleryMosaic` photos the collar drawn by the generator was replaced by the real Blender collar: 20 mm strap, 29.6 mm charms, strap through the slot. Files are now `public/gallery/<name>.jpg`. On branch `feat/exact-collar-dog-photos`, not live. The old photos stay in `public/hero-figma/`, because other sections use them.
-
 ## 2026-12-26 — New collar in the 3D viewer and on scroll
 
 - The 3D viewer, the five colour buttons, AR and the landing collar show the real collar (metal pin buckle, snaps, coated ring) in the five stock colours. The old model had a different buckle, and the default tone mapping bleached the pastels. `public/models/collar.glb` is removed. Charms are now their real 29.6 mm next to the 20 mm strap.
-- "Kiekviena detalė sukurta jūsų šuniui": the old collar picture is now a 3D collar that starts open, gets its letters from the tip and buckles up as you scroll (`ScrollCollar`). On branch `feat/new-3d-collar`, not live.
+- "Kiekviena detalė sukurta jūsų šuniui": the old collar picture is now a 3D collar that starts open, gets its letters from the tip and buckles up as you scroll (`ScrollCollar`). Live since 2026-12-26 (PR 24).
 
 ## 2026-12-25 — Animated logo in the header
 
-- New `AnimatedLogo` replaces the still picture in `LandingNav`: letters jump in on every page change and hop on hover, like the introduction film. CSS only, no new packages. The footer keeps the still logo.
+- New `AnimatedLogo` replaces the still picture in `LandingNav`: letters jump in on every page change and hop on hover, like the introduction film. CSS only, no new packages. The footer keeps the still logo. Not live.
+
+## 2026-12-25 — 3D leash and five leash pictures
+
+- Real-size Blender leash from the supplier sheet, with one picture per colour and a hook close-up (the hook has a separate press-in gate, modelled from the photo `refs/leash-hook.png`), in the gitignored `collar-customiser/blender/reference-model/`. Made because all five leash colours in the shop used the same blue photo. Uploaded to the Shopify leash product the same day, one per colour variant. The two dog photos were kept; the old blue studio photo was taken off the product (file still in Shopify). Then modelled again at 1.5 m x 20 mm with a padded handle, as on the website; that version is live since 2026-12-26, together with one picture per collar colour and a new all-colours main photo on the collar (landing card).
+- `CharmMountingSequence` is live: PR 22 merged 2026-12-25.
+
+## 2026-12-25 — Product introduction film
+
+- 20 s film (Lithuanian and English, wide and vertical for Instagram) from the real 3D models, the shop's own dog clips and original music. Headings are animated letters: they jump, fill the screen and carry one scene into the next. It ends with one collar growing through sizes S, M and L. Source and rebuild steps in the gitignored `collar-customiser/film/intro/`. Not published.
 
 ## 2026-12-25 — Scroll section and product image guide
 
