@@ -323,7 +323,7 @@
         ],
         "leash": [
           "Waterproof",
-          "1.5 m with padded handle"
+          "1.5 m long, two carabiner clips"
         ],
         "charm": [
           "Slips on in seconds",
@@ -395,7 +395,7 @@
             },
             "pairing": {
               "eyebrow": "Comfort",
-              "heading": "A padded handle and two carabiner clips",
+              "heading": "Two carabiner clips, one at each end",
               "description": "One clip goes on the collar, the other can make a loop"
             }
           },
@@ -410,7 +410,7 @@
             "values": [
               "Waterproof webbing",
               "1.5 m long",
-              "Padded handle",
+              "20 mm wide",
               "Two carabiner clips",
               "Handmade in Lithuania",
               "30-day returns"
@@ -420,7 +420,7 @@
             "heading": "Leash questions, answered",
             "included": {
               "question": "What do I get when I order a leash?",
-              "answer": "One BioThane leash in the color you pick, with a padded handle and two carabiner clips. The collar and charms are sold separately."
+              "answer": "One BioThane leash in the color you pick, with two carabiner clips. The collar and charms are sold separately."
             },
             "measurements": {
               "question": "What are the leash measurements?",
@@ -550,7 +550,7 @@
       "highlightsTitle": "Product details",
       "lead": {
         "collar": "A BioThane collar that spells your dog's name in swappable charms.",
-        "leash": "A 1.5 m BioThane leash with a padded handle and two carabiner clips.",
+        "leash": "A 1.5 m BioThane leash with two carabiner clips.",
         "charm": "Silicone letters and shapes that slide on without tools."
       },
       "returns": {
