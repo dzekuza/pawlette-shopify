@@ -19,10 +19,15 @@ Entry format:
 - **Next:** the first thing to do next session
 ```
 
+## 2026-12-26 — charm discount corrected, M collar fix ready
+- **Changed:** the Shopify large charm discount now covers the whole product (live); `main` merged into PR 17.
+- **Status:** 20 test carts right: five charms free with any collar, the sixth €3.99, none free without a collar.
+- **Next:** merge PR 17.
+
 ## 2026-12-26 — bottom bar button opens the collar page
 - **Changed:** link in `StickyCTA.tsx`, `/products` to the collar page.
-- **Status:** checked locally in LT and EN. Not live yet.
-- **Next:** merge the pull request.
+- **Status:** live in LT and EN (PR 29).
+- **Next:** nothing left.
 
 ## 2026-12-26 — calmer product cards
 - **Changed:** `ProductCard.tsx`, `sizes` prop in `CatalogCard.tsx`, full-width phone row in `ProductGrid.tsx`.

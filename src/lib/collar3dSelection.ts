@@ -1,4 +1,4 @@
-import type { ShopifyCharm } from '@/lib/shopify'
+import type { CharmSizeGroup, ShopifyCharm } from '@/lib/shopify'
 import type { CharmSpec } from '@/lib/collar3d'
 
 /** "Letter A" / "Raidė A" -> "A" */
@@ -41,6 +41,16 @@ export function collar3DCharms(selectedCharms?: (ShopifyCharm | null)[]): CharmS
 /** True if the selection has an icon charm with no 3D shape mesh yet — drives the "not shown in 3D" disclaimer. */
 export function hasUnrenderableIconCharms(selectedCharms?: (ShopifyCharm | null)[]): boolean {
   return (selectedCharms ?? []).some((c) => !!c && c.category !== 'letter' && !c.shape)
+}
+
+/** The same charm (letter or shape, and colour) in the other charm size, or null when the shop doesn't have it. */
+export function charmInSize(charm: ShopifyCharm, sizeGroup: CharmSizeGroup, charms: ShopifyCharm[]): ShopifyCharm | null {
+  if (charm.sizeGroup === sizeGroup) return charm
+  return charms.find((c) => c.sizeGroup === sizeGroup && c.bg === charm.bg && (
+    charm.category === 'letter'
+      ? c.category === 'letter' && extractLetter(c.baseTitle) === extractLetter(charm.baseTitle)
+      : c.category === 'icon' && c.shape === charm.shape
+  )) ?? null
 }
 
 /** Packs filled charm slots to the front so the engraved row never has gaps between characters. */

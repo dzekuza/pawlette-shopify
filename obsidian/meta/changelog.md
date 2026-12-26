@@ -9,9 +9,15 @@ Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`. Record *why*, not just
 *what*; the diff already covers *what*.
 
+## 2026-12-26 — M collars get large charms, charm discount corrected
+
+- Shopify discount "5 nemokami pakabukai su antkakliu" covers the whole large charm product. It listed 50 of its 150 variants, so the fifth charm cost €3.99 for shapes and for coloured F–Z letters. Live, changed in Shopify; the 50 small charm variants it lists were left in.
+- `charmSizeGroupForCollarSize`: S collars take small (S) charms, M and L take large (M/L). M got small ones since July, against the site's own text.
+- With no size chosen yet, the picker starts with large charms. Changing the size swaps the picked charms to the other size (`charmInSize`) instead of clearing them.
+
 ## 2026-12-26 — Bottom bar button opens the collar page
 
-- "Kurk savo antkaklį" in `StickyCTA` opens the collar page instead of the all-products page, like the hero button. Not live yet.
+- "Kurk savo antkaklį" in `StickyCTA` opens the collar page instead of the all-products page, like the hero button. Live (PR 29).
 
 ## 2026-12-26 — Calmer product cards
 
