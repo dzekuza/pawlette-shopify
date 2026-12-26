@@ -10,7 +10,7 @@
       "buyNow": "Buy now",
       "imageAlt": "A laughing woman with two dogs wearing PawsCharm collars with the names EDIS and BAZ",
       "subheading": "Waterproof BioThane collars that keep up with every adventure, with your dog's name in swappable letter charms.",
-      "secondaryCta": "Browse charms",
+      "secondaryCta": "Choose a leash",
       "chipHandmade": "Handmade in Vilnius",
       "chipShipping": "Free shipping over {threshold}",
       "priceFrom": "From {price} · 5 charms included"
@@ -63,21 +63,20 @@
       "heading": "Made for every kind of dog",
       "imageAlt": "Dog wearing a PawsCharm collar with its name",
       "alts": [
-        "Black cocker spaniel looking up in a meadow, wearing a blue PawsCharm collar with the name BAZ and a yellow leash",
-        "Cream cavapoo lying down in a studio, wearing a navy PawsCharm collar with yellow letters",
-        "Chocolate labrador running through the sea waves, wearing a light blue PawsCharm collar with the name BAZU and a navy leash",
-        "Chocolate labrador sitting in a snowy park, wearing a light blue PawsCharm collar with the name BAZU and a matching leash",
-        "Border collie seen from behind wearing a PawsCharm collar with the name META",
-        "Black cocker spaniel sitting in a studio, wearing a PawsCharm collar with a name",
-        "Golden retriever sitting at an outdoor cafe, wearing a PawsCharm collar with the name BAZU and a light blue leash"
+        "Rust-coloured Vizsla in a clover meadow, wearing a light blue PawsCharm collar with the name HANA in yellow",
+        "Dalmatian in a studio, wearing a navy PawsCharm collar with the name MIA and a flower in pink",
+        "Chocolate Labrador on an old town street, wearing a yellow PawsCharm collar with the name OTIS in light blue",
+        "Australian shepherd on a sofa, wearing a lilac PawsCharm collar with the name BELA in navy",
+        "Apricot poodle in a studio, wearing a pink PawsCharm collar with the name ROZI in yellow",
+        "White and tan dog on a beach, wearing a navy PawsCharm collar with the name REX and a paw in light blue"
       ]
     },
     "howItWorks": {
       "heading": "What happens after you get your PawsCharm collar?",
-      "dog1Alt": "Dog wearing a PawsCharm collar",
-      "dog2Alt": "Dog with glasses wearing a PawsCharm collar",
-      "dog3Alt": "Wet golden retriever puppy shaking off water in a PawsCharm collar",
-      "dog4Alt": "Border collie wearing a PawsCharm collar while a charm letter is slipped on",
+      "dog1Alt": "Wet Labrador with its owner in a lake, wearing a navy PawsCharm collar with the name MILO in yellow",
+      "dog2Alt": "Young woman in a meadow with her arm around a dog in a light blue PawsCharm collar with the name NALA and a flower in pink",
+      "dog3Alt": "Woman on a beach hugging her Weimaraner in a pink PawsCharm collar with the name LUNA and a heart in navy",
+      "dog4Alt": "Owner's hands stroking a black Labrador in a forest, the dog wearing a yellow PawsCharm collar with the name BRUNO in navy",
       "timeline": [
         {
           "week": "Week 1",
@@ -176,7 +175,7 @@
           "title": "Support",
           "links": {
             "sizeGuide": "Size guide",
-          "allGuides": "All guides",
+            "allGuides": "All guides",
             "breedSizes": "Sizes by breed",
             "siliconeVsNylon": "BioThane vs. nylon",
             "chooseCollar": "How to choose a collar with a name",
@@ -228,6 +227,8 @@
       "cta": "Build your collar →"
     },
     "stickyVideo": {
+      "muteAriaLabel": "Mute video",
+      "unmuteAriaLabel": "Unmute video",
       "dismissAriaLabel": "Hide video",
       "tooltip": "How it works",
       "closeAriaLabel": "Close video"
@@ -322,7 +323,7 @@
         ],
         "leash": [
           "Waterproof",
-          "1.5 m with padded handle"
+          "1.5 m long, two carabiner clips"
         ],
         "charm": [
           "Slips on in seconds",
@@ -394,7 +395,7 @@
             },
             "pairing": {
               "eyebrow": "Comfort",
-              "heading": "A padded handle and two carabiner clips",
+              "heading": "Two carabiner clips, one at each end",
               "description": "One clip goes on the collar, the other can make a loop"
             }
           },
@@ -409,7 +410,7 @@
             "values": [
               "Waterproof webbing",
               "1.5 m long",
-              "Padded handle",
+              "20 mm wide",
               "Two carabiner clips",
               "Handmade in Lithuania",
               "30-day returns"
@@ -419,7 +420,7 @@
             "heading": "Leash questions, answered",
             "included": {
               "question": "What do I get when I order a leash?",
-              "answer": "One BioThane leash in the color you pick, with a padded handle and two carabiner clips. The collar and charms are sold separately."
+              "answer": "One BioThane leash in the color you pick, with two carabiner clips. The collar and charms are sold separately."
             },
             "measurements": {
               "question": "What are the leash measurements?",
@@ -522,17 +523,45 @@
         "brandLabel": "Pawcharms",
         "competitorLabel": "Others",
         "rows": [
-          { "pawcharms": "Swap charms in seconds", "competitor": "Charms can't be swapped" },
-          { "pawcharms": "Personalized design", "competitor": "Same design for everyone" },
-          { "pawcharms": "Wipes clean with a damp cloth", "competitor": "Needs washing and drying" },
-          { "pawcharms": "Waterproof BioThane", "competitor": "Not waterproof" }
+          {
+            "pawcharms": "Swap charms in seconds",
+            "competitor": "Charms can't be swapped"
+          },
+          {
+            "pawcharms": "Personalized design",
+            "competitor": "Same design for everyone"
+          },
+          {
+            "pawcharms": "Wipes clean with a damp cloth",
+            "competitor": "Needs washing and drying"
+          },
+          {
+            "pawcharms": "Waterproof BioThane",
+            "competitor": "Not waterproof"
+          }
         ]
       },
       "addedToCart": "✓ Added to cart!",
       "buyWithCharms": "{count, plural, one {Buy with # charm →} other {Buy with # charms →}}",
       "chooseUpToCharms": "Choose up to {max} charms",
       "madeInLithuania": "Made in Lithuania",
-      "trustPoints": ["EU delivery in 3–7 business days", "30-day returns", "Made in Lithuania"],
+      "addToCart": "Add to cart",
+      "charmsIncluded": "5 charms included",
+      "highlightsTitle": "Product details",
+      "lead": {
+        "collar": "A BioThane collar that spells your dog's name in swappable charms.",
+        "leash": "A 1.5 m BioThane leash with two carabiner clips.",
+        "charm": "Silicone letters and shapes that slide on without tools."
+      },
+      "returns": {
+        "title": "30-day returns",
+        "body": "Send unused items back for free"
+      },
+      "trustPoints": [
+        "EU delivery in 3–7 business days",
+        "30-day returns",
+        "Made in Lithuania"
+      ],
       "allCharms": {
         "eyebrow": "All charms",
         "title": "Browse every charm"
@@ -589,6 +618,21 @@
       "seo": {
         "breadcrumbHome": "Home",
         "breadcrumbProducts": "Products"
+      },
+      "charmMounting": {
+        "title": "Slide the name onto the collar",
+        "body": "Open the buckle and slide the charms onto the strap from the free end. No tools needed.",
+        "alt": "Yellow HANK letter charms and a paw charm sliding onto a navy collar strap"
+      },
+      "about": {
+        "photoAlt": "Handmade PawsCharm collar",
+        "secondPhotoAlt": "Black and white dog in a pink PawsCharm collar with purple letter charms spelling “META”",
+        "leashLink": "See leashes",
+        "backToTop": {
+          "collar": "Build your collar",
+          "leash": "Choose a leash",
+          "charm": "Choose your charms"
+        }
       }
     },
     "charmDecorator": {

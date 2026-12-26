@@ -1,4 +1,5 @@
 import { createStorefrontApiClient } from '@shopify/storefront-api-client';
+import { charmTile } from '@/lib/charmTiles';
 
 export const SHOPIFY_CACHE_TAG = 'shopify';
 const SHOPIFY_REVALIDATE_SECONDS = 300;
@@ -32,6 +33,11 @@ export const shopifyCatalogClient = createStorefrontApiClient({
       }
     : {}),
 });
+
+/** For pages that sell both charm sizes: "… — Dideli (M/L)" → "…". The size selector shows the size. */
+export function stripCharmSize(name: string): string {
+  return name.replace(/\s*[—–-]\s*(?:Dideli|Maži|Large|Small)\s*\([^)]*\)\s*$/, '');
+}
 
 /** Shopify titles sometimes carry the typo "PawCharms" (missing "s"); always display the brand as "PawsCharm". */
 export function fixBrandName(value: string): string {
@@ -870,7 +876,7 @@ export async function getCharms(): Promise<ShopifyCharm[]> {
             shape,
             color,
             sizeGroup,
-            image: variant.image?.url || localImage || '',
+            image: charmTile({ bg, baseTitle, shape }) || variant.image?.url || localImage || '',
             productImages,
             productFeaturedImage,
             productTitle,

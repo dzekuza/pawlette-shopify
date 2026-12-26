@@ -18,12 +18,10 @@ const Charm3DScene = dynamic(() => import('@/components/products/Charm3DScene'),
 type Charm3DGalleryTileProps = {
   /** Every currently selected renderable charm, in pick order — all shown together, side by side. */
   items: CharmSpec[]
-  /** Fills the desktop hero tile by default; 'slide' fills a mobile gallery slide instead. */
-  variant?: 'grid' | 'slide'
 }
 
-/** Inline, always-live 3D preview of the selection — no click/modal step, unlike Collar3DGalleryTile. */
-export function Charm3DGalleryTile({ items, variant = 'grid' }: Charm3DGalleryTileProps) {
+/** Inline, always-live 3D preview of the selection, filling its gallery tile — no click/modal step, unlike Collar3DGalleryTile. */
+export function Charm3DGalleryTile({ items }: Charm3DGalleryTileProps) {
   const rootRef = useRef<HTMLDivElement>(null)
   // The phone and desktop galleries are both in the page. A tile inside the hidden one never intersects,
   // so only one WebGL scene starts; the huge margin starts it even while the shopper is down at the picker.
@@ -31,24 +29,7 @@ export function Charm3DGalleryTile({ items, variant = 'grid' }: Charm3DGalleryTi
   return (
     <div
       ref={rootRef}
-      style={variant === 'grid'
-        ? {
-          gridColumn: 'span 2',
-          borderRadius: '20px 20px 8px 8px',
-          overflow: 'hidden',
-          position: 'relative',
-          aspectRatio: '1 / 1',
-          background: 'var(--color-surface-2)',
-        }
-        : {
-          flexShrink: 0,
-          width: '100%',
-          height: '100%',
-          borderRadius: 20,
-          overflow: 'hidden',
-          position: 'relative',
-          background: 'var(--color-surface-2)',
-        }}
+      className="relative size-full overflow-hidden bg-surface-2"
     >
       {isDisplayed && <Charm3DScene items={items} autoRotate={false} />}
 

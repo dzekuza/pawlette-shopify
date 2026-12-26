@@ -1,6 +1,6 @@
 ---
 tags: [meta, status]
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 # Current status — dog-shopify
@@ -10,20 +10,46 @@ updated: 2026-12-25
 > it (don't append) whenever the state changes. History belongs in [[session-log]]
 > and [[changelog]], not here.
 
-**Last updated:** 2026-12-25
+**Last updated:** 2026-12-26
 
 ## Current focus
 
-Branch `fix/m-collar-charm-size`, open as a pull request: M collars get large charms. **Do not merge before the Shopify discount below is corrected.** English cart page at `/en/cart` and English names in the cart drawer (PR 16, live 2026-12-25). English colour names on `/en` product pages, and the leash button asks only for a colour (PR 15, live 2026-12-25). Leash colour buttons show colour dots instead of 3D collars (PR 14, live 2026-12-25). DM Sans and Caveat are stored in the project, so builds no longer download them from Google (PR 13, live 2026-12-25). The product facts Rysard confirmed (slip-on charms, two charm sizes, 20 mm strap, stainless steel buckle, no gift wrapping, no smell or fading promises) and the name field fix for Lithuanian letters are live (PR 12, 2026-12-25). See [[changelog]].
+M collars get large charms (PR 17, open, not live). The Shopify discount it waited for is corrected and live (2026-12-26): five large charms of any kind are free with a collar. Before that:
+
+The bottom bar button "Kurk savo antkaklį" opens the collar page (2026-12-26, live, PR 29). The leash has no padded handle any more: new pictures, a dog photo and corrected texts are live (PR 28). Before that:
+
+New charm product pictures (2026-12-26): four Blender pictures with the exact shapes and stock colours plus a styled flat lay (`charms-flatlay`) are live on both Shopify charm products, flat lay first. The product page gallery crops its wide tiles, so `charms-colours` loses part of its navy and yellow rows there. Before that:
+
+Calmer product cards on the landing page, `/products` and `/pavadeliai` (2026-12-26, live, PR 27). Not checked in Safari. Before that:
+
+Sharper charm scroll section on the collar page (2026-12-26, live, PR 27): the 72 pictures are now larger AVIF files. Not checked in Safari or on a real phone. Before that:
+
+New dog photos on the landing page (2026-12-26, live, PR 25): six in the gallery and four dogs with owners in "Kas nutiks, kai įsigysi PawsCharm antkaklį?". The people, dogs and places are AI-made; the collar in every photo is the exact Blender model. Not checked in Safari. Known mismatch: the letters in the 3D viewer, AR and picker tiles are slimmer than the real charms. Before that:
+
+Phone layout of the product pages and new colour cards (2026-12-26, branch `feat/product-page-mobile`, not live): on phones the title and price come first, then a swipe gallery, pickers, facts, delivery and returns, and a fixed buy bar. Every colour picker, desktop and landing page included, shows named photo cards. The desktop gallery is a staggered mosaic of wide and narrow tiles (`MosaicGallery`). Not checked in Safari or on a real phone. Before that:
+
+New 3D collar (2026-12-26, live, PR 24): the 3D viewer, colour buttons, AR and landing collar use the real buckle model, and the "Kiekviena detalė" section shows an open collar that gets its letters and buckles up on scroll. Not checked in Safari, on a real phone or in AR on an iPhone. New charm tiles in the real colours are in PR 26, open, not live. Known mismatch: the cart shows the old Shopify charm photos. Before that:
+
+Leash pictures and leash facts (2026-12-25): each leash colour has its own picture in Shopify and on the live site. Leash facts: BioThane, 1.5 m, 20 mm, no padded handle (dropped 2026-12-26). Leash and collar pictures are live since 2026-12-26; the charm card keeps its old photo by his choice. The charm scroll section is live (PR 22). Before that:
+
+Product pages (PR 18 to PR 21, merged 2026-12-25): landing polish, charm page fixes, redesigned sections below the builder. See [[changelog]].
 
 ## Done recently
 
+- 2026-12-26: animated header logo live (PR 23), not checked in Safari or on a real phone
+- 2026-12-25: charm scroll section live on the collar page (PR 22), not checked in Safari or on a real phone
 - 2026-12-25: charm, collar and leash heroes render on the server; live mobile LCP about 2 s (PR 4 and PR 5, both live)
 - 2026-12-25: shop facts aligned everywhere, 4.9 badge removed, videos compressed and lazy, leash facts table (live)
 
 ## In progress
 
-- The pull request above: waits for the Shopify discount fix, then Rysard decides on the merge
+- Leash pictures are live (2026-12-25): five colour pictures and a hook close-up added to the Shopify leash product, one per colour variant. The two old dog photos were removed on 2026-12-26. The old blue studio photo (`pawscharmleash.jpg`) was taken off the product at his request; the file is still in Shopify Files. The main photo is now `pawscharmleashanddog.jpg`
+- Product introduction film, 20 s, LT and EN, wide and vertical (Instagram): `collar-customiser/film/intro/out/` (gitignored). Headings are now animated letters in Luckiest Guy; the earlier calm titles are in `out/calm-titles/`. Headings approved 2026-12-25; the ending now shows one collar growing S, M, L in place of "Rankų darbas Vilniuje" (earlier version in `out/vilnius-ending/`) and waits for his opinion. Not published.
+- Leash facts settled 2026-12-25: the website is right. Padded-handle leash pictures, five collar colour pictures and the all-colours main photo are in Shopify (2026-12-26). Later that day he asked to remove the padded handle: done in the model and all Shopify pictures and in the site texts (live, PR 28)
+- **Open: product facts differ.** A supplier sheet Rysard shared 2026-12-25 says PVC, zinc alloy buckle, M 452×19 mm, L 539×25 mm. The site says BioThane, stainless steel, M 44 cm, L 52 cm, 20 mm wide in every size. Rysard has to confirm which is right; nothing on the site was changed
+- How to make new product pictures: [[product-images]]
+- Collar page pictures: 11 WebP files ready in `collar-customiser/blender/reference-model/renders/website/` (gitignored), made in Growly from the 3D drafts. The five colour pictures and `all-colours` are in Shopify since 2026-12-26; recoloured 2026-12-25 to the supplier strap photos (navy `#1A3A55`, blue `#8DDBE3`, lilac `#B6A7D7`, pink `#EFCDC6`, yellow `#F4C93D`). Charm colours are assumed to match the straps. Two AI lifestyle tests added (`test-on-dog`, `test-in-hands`), waiting for Rysard's opinion. Charm mounting loop video ready (`charm-mounting.mp4` square, `charm-mounting-wide.mp4` 2:1, with posters), redone with a straight, shorter strap after feedback, not on the site yet
+- `fix/m-collar-charm-size` (PR 17): ready, waiting for the merge
 
 ## Next up
 
@@ -32,8 +58,6 @@ Branch `fix/m-collar-charm-size`, open as a pull request: M collars get large ch
 - `/guide/silicone-vs-nylon-dog-collars`: Rysard requested indexing in Search Console on 2026-12-25; Google knows the page but had not crawled it yet. Check again in one to two weeks
 - The charm page HTML is about 590 KB because it carries every charm variant's full data; sending only the fields the picker uses would shrink it
 - Product pages are 62px too wide at exactly 768px (two-column grid with a fixed 440px panel)
-- Shopify: all five leash colours use the same blue photo (the "PawCharms" title is corrected, seen in the cart 2026-12-25)
-- **Shopify discount "5 nemokami pakabukai su antkakliu" (large charms) is incomplete:** tested 2026-12-25, it covers blue letters A–Z and A–E in the other colours, but not F–Z in the other colours or the shapes. Those carts fall to "4 nemokami pakabukai su antkakliu", so the fifth charm costs €3.99 although the button promises it free. L collars are affected on the live site now. The small charm discounts gave all five free in every mix tested. Rysard has to add the missing variants in Shopify; then test names like LUCKY in yellow again
 - Shopify: the collar and both charm products are still titled "PawCharms ..."; the site corrects it on screen, checkout shows the raw title
 - English charm page: the shape buttons' labels are still Lithuanian ("Letena – Mėlyna")
 - Whole-storefront polish pass (PDP, cart, checkout) not started

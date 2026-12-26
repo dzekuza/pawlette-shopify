@@ -26,7 +26,6 @@ const LEASH_FACTS = [
   { label: 'Ilgis', value: '1,5 m' },
   { label: 'Plotis', value: '20 mm' },
   { label: 'Tvirtinimas', value: 'Du karabinai' },
-  { label: 'Rankena', value: 'Paminkštinta' },
   { label: 'Medžiaga', value: 'Biotanas (BioThane)' },
   { label: 'Pagaminta', value: 'Rankomis Vilniuje' },
 ] as const
@@ -71,7 +70,7 @@ export function PavadeliaiPageContent ({ leashes }: Props) {
           stacked
           eyebrow='Pavadėlis šuniui'
           title='BioThane pavadėlis šuniui — rankų darbo Vilniuje'
-          description={`Biotano (BioThane) pavadėlis šuniui ${price ? `kainuoja ${price}, ` : ''}yra 1,5 m ilgio ir 20 mm pločio, su dviem karabinais ir paminkštinta rankena. Jis nesugeria vandens ir nuvalomas drėgna šluoste. Pavadėlį siuvame rankomis Vilniuje ir Lietuvoje pristatome per 1–3 darbo dienas.`}
+          description={`Biotano (BioThane) pavadėlis šuniui ${price ? `kainuoja ${price}, ` : ''}yra 1,5 m ilgio ir 20 mm pločio, su dviem karabinais. Jis nesugeria vandens ir nuvalomas drėgna šluoste. Pavadėlį siuvame rankomis Vilniuje ir Lietuvoje pristatome per 1–3 darbo dienas.`}
         />
 
         <div id={GRID_ID} className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -101,7 +100,7 @@ export function PavadeliaiPageContent ({ leashes }: Props) {
             <Eyebrow className="mb-3">Medžiaga</Eyebrow>
             <DisplayHeading size="compact" className="mb-4">Biotano pavadėlis: patvarus kasdieniams pasivaikščiojimams</DisplayHeading>
             <BodyCopy>
-              Pavadėlis siuvamas iš biotano (BioThane) juostos: poliesterio audinio, padengto TPU arba PVC. Tvirtumą suteikia poliesteris, o danga nepraleidžia vandens ir purvo, todėl po lietaus ar purvino pasivaikščiojimo pakanka drėgnos šluostės. Paminkštintą rankeną patogu laikyti ir ilgesniuose pasivaikščiojimuose. Kuo ši medžiaga skiriasi nuo nailono, skaitykite{' '}
+              Pavadėlis siuvamas iš biotano (BioThane) juostos: poliesterio audinio, padengto TPU arba PVC. Tvirtumą suteikia poliesteris, o danga nepraleidžia vandens ir purvo, todėl po lietaus ar purvino pasivaikščiojimo pakanka drėgnos šluostės. Kuo ši medžiaga skiriasi nuo nailono, skaitykite{' '}
               <Link href="/guide/silicone-vs-nylon-dog-collars" className="text-bark underline underline-offset-4">BioThane ir nailono palyginime</Link>.
             </BodyCopy>
           </div>

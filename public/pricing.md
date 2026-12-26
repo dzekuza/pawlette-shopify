@@ -20,7 +20,7 @@ BioThane dog leash, matches the collar colors.
 |---------|-------|--------|------|
 | PawsCharm leash | €32.99 | Dark blue, blue, yellow, pink, purple | One size: 1.5 m long, 20 mm wide |
 
-Two carabiner clips, one at each end, and a padded handle.
+Two carabiner clips, one at each end.
 
 ## Charms — €3.99 each
 

@@ -86,7 +86,7 @@ function AddToCartButton({ variantId, label }: { variantId: string; label: strin
       disabled={adding || added}
       aria-label={label}
       className={cn(
-        'flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-bark transition-[background-color,transform,opacity] duration-200 ease-out active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bark/40',
+        'flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-bark transition-[background-color,transform,translate,scale,rotate,opacity] duration-200 ease-out active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bark/40',
         added ? 'bg-interactive-text text-cream' : 'bg-sage hover:bg-sage-dark',
         adding && 'opacity-60',
       )}

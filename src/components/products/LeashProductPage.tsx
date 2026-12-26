@@ -33,7 +33,7 @@ function colorToHex (name: string) {
 
 const LEASH_FEATURES = [
   { icon: Droplets, label: 'Vandeniui atsparus', desc: '100% atsparus vandeniui BioThane' },
-  { icon: Ruler, label: '1,5 m ilgio, 20 mm pločio', desc: 'Du karabinai ir paminkštinta rankena' },
+  { icon: Ruler, label: '1,5 m ilgio, 20 mm pločio', desc: 'Po karabiną kiekviename gale' },
   { icon: Shield, label: 'Patvarus', desc: 'Atsparumas UV spinduliams ir kvapams' },
   { icon: Sparkles, label: 'Lengva valyti', desc: 'Paprasčiausiai nušluostykite arba nuplaukite' },
 ]
@@ -283,7 +283,7 @@ function InfoPanel () {
             {product.badge}
           </div>
         )}
-        <h1 className="font-display" style={{ fontSize: 'clamp(2rem, 1.6rem + 1.2vw, 2.75rem)', color: 'var(--color-bark)', lineHeight: 1.05, margin: 0 }}>
+        <h1 className="font-display" style={{ fontSize: 'clamp(2rem, 1.6rem + 1.2vw, 2.75rem)', color: 'var(--color-bark)', lineHeight: 1.2, margin: 0 }}>
           {product.name}
         </h1>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, marginTop: 12 }}>

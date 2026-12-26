@@ -6,32 +6,21 @@ import type { Mesh } from 'three'
 import { Collar3DCharm } from '@/components/products/Collar3DCharm'
 import { Collar3DProng } from '@/components/products/Collar3DProng'
 import { CharmSlot, purgeSlot, reconcileSlots } from '@/lib/charmSlots'
-import { DEFAULT_CHARM_COLOUR, layoutCharms, MATERIAL_DEFAULTS, toMaterialColour, type CharmSpec } from '@/lib/collar3d'
+import { CHARMS_URL, COLLAR_URL, DEFAULT_CHARM_COLOUR, DRACO_PATH, layoutCharms, MATERIAL_DEFAULTS, toMaterialColour, type CharmSpec } from '@/lib/collar3d'
 import { createLock } from '@/lib/lockState'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
-
-const COLLAR_URL = '/models/collar.glb'
-const CHARMS_URL = '/models/charms.glb'
-const DRACO = '/draco/'
 
 /** Gap between consecutive arrivals, in seconds. One letter at a time reads as deliberate; a pasted name cascades. */
 const STAGGER = 0.07
 
 /**
- * Parts of collar.glb that use the metal `Hardware` material and never move.
+ * Parts of the collar model that use the metal `Hardware` material and never move.
  * Buckle_Prong is the exception — it swings, so it is rendered by <Collar3DProng/>.
  */
-const HARDWARE_PARTS = [
-  'Buckle_Frame',
-  'Buckle_Bar',
-  'D_Ring',
-  'Rivet_1',
-  'Rivet_2',
-  'Rivet_3',
-]
+const HARDWARE_PARTS = ['Buckle_Frame']
 
-/** Parts that share the leather `Strap` material. */
-const STRAP_PARTS = ['Collar_Strap', 'Keeper_Loop', 'D_Ring_Wrap']
+/** Parts in the strap's colour: the real D-ring and snaps are coated to match it. */
+const STRAP_PARTS = ['Collar_Strap', 'D_Ring', 'Snaps']
 
 export type Collar3DMeshProps = {
   /** Full ordered sequence of letters and icon charms, in the customer's actual pick order. */
@@ -44,8 +33,8 @@ export type Collar3DMeshProps = {
 }
 
 export function Collar3DMesh({ items, strapColour, hardwareColour, onSelectCharm, selectedCharm }: Collar3DMeshProps) {
-  const collar = useGLTF(COLLAR_URL, DRACO)
-  const charms = useGLTF(CHARMS_URL, DRACO)
+  const collar = useGLTF(COLLAR_URL, DRACO_PATH)
+  const charms = useGLTF(CHARMS_URL, DRACO_PATH)
   const reducedMotion = useReducedMotion()
 
   const placed = useMemo(() => layoutCharms(items), [items])
@@ -133,5 +122,5 @@ export function Collar3DMesh({ items, strapColour, hardwareColour, onSelectCharm
   )
 }
 
-useGLTF.preload(COLLAR_URL, DRACO)
-useGLTF.preload(CHARMS_URL, DRACO)
+useGLTF.preload(COLLAR_URL, DRACO_PATH)
+useGLTF.preload(CHARMS_URL, DRACO_PATH)

@@ -1,6 +1,6 @@
 ---
 tags: [meta, changelog]
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 # Changelog
@@ -9,15 +9,127 @@ Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`. Record *why*, not just
 *what*; the diff already covers *what*.
 
-## 2026-12-25 — M collars get large charms
+## 2026-12-26 — M collars get large charms, charm discount corrected
 
+- Shopify discount "5 nemokami pakabukai su antkakliu" covers the whole large charm product. It listed 50 of its 150 variants, so the fifth charm cost €3.99 for shapes and for coloured F–Z letters. Live, changed in Shopify; the 50 small charm variants it lists were left in.
 - `charmSizeGroupForCollarSize`: S collars take small (S) charms, M and L take large (M/L). M got small ones since July, against the site's own text.
-- With no size chosen yet, the picker starts with large charms. Changing the size now swaps the picked charms to the other size (`charmInSize`) instead of clearing them.
-- Checked in Shopify carts: charms bought without a collar are not free. The five-charm discount for large charms misses some variants, see [[status]].
+- With no size chosen yet, the picker starts with large charms. Changing the size swaps the picked charms to the other size (`charmInSize`) instead of clearing them.
+
+## 2026-12-26 — Bottom bar button opens the collar page
+
+- "Kurk savo antkaklį" in `StickyCTA` opens the collar page instead of the all-products page, like the hero button. Live (PR 29).
+
+## 2026-12-26 — Calmer product cards
+
+- `ProductCard` (landing, `/products`, `/pavadeliai`): name and price sit right under the picture, facts are a plain check list instead of stacked green pills, "Išparduota" is on the picture, cards in a row share one height. On phones the landing row runs to the screen edge and loads sharper pictures (`CatalogCardMedia` takes `sizes`). The charm card's name no longer ends in "— Dideli (M/L)". Live (PR 27).
+
+## 2026-12-26 — New charm product pictures (live)
+
+- Four pictures made from the exact Blender shapes in the stock colours, to replace the old AI pile with wrong letters and colours. The last ten shapes (C, D, F, G, J, P, Q, V, Y, star) are modelled. Made by `charm_scenes.py`, see [[product-images]].
+- A fifth, styled picture, `charms-flatlay`: the exact charms on pink card and grid paper with small dog props (Blender layout, Growly set).
+- All five are on both Shopify charm products (large and small) as `pawscharm-charms-*.webp` with Lithuanian alt texts, `flatlay` first. The old pile and stacked collars photos were taken off these two products; their files stay in Shopify Files.
+- The two old dog photos on both charm products (BAZUU and BELLA, with wrong letters and colours) are replaced by Rex and Hana from the landing gallery (`pawscharm-dog-rex.webp`, `pawscharm-dog-hana.webp`). The same two old photos are off the leash product too, which starts with the navy leash.
+- The leash product has a dog photo with the exact leash (`pawscharm-dog-leash-blue.webp`, a golden retriever lying behind the blue leash). The handle close-up is off the product.
+- Rysard asked to remove the padded handle: it is gone from the Blender leash (`HANDLE = False` in `leash.py`) the dog photo, the five colour pictures, the hook close-up and their alt texts (live). The site texts (LT, EN, `llms.txt`, `pricing.md`, AI chat prompt) name the two carabiners, 1.5 m and 20 mm instead. Live (PR 28).
+
+## 2026-12-26 — Sharper charm scroll section
+
+- The 72 pictures in `CharmMountingSequence` were blocky and soft (WebP quality 80, 1920 px). They are rendered again at 2880 px (phone 1280 px) as AVIF: 2.5 MB desktop, 1.0 MB phone, still loaded only near the section. Only the 11 frames around the scroll position stay decoded, because all 72 would need over 1 GB of memory. Phones get the phone still. Live (PR 27).
+
+## 2026-12-26 — Hero buttons lead to the product pages
+
+- "Pirkti dabar" in the landing hero opens the collar page instead of scrolling to the builder, and "Žiūrėti pakabukus" is replaced by "Rinktis pavadėlį", which opens the leash page. On branch `feat/product-page-mobile`, not live.
+
+## 2026-12-26 — Working mute button on the floating video
+
+- The speaker icon in `StickyVideoWidget` was only a picture. It is now a button that turns the sound off and on. On branch `feat/product-page-mobile`, not live.
+
+## 2026-12-26 — Exact collar in all landing dog photos, owner photos
+
+- `HowItWorks` ("Kas nutiks, kai įsigysi PawsCharm antkaklį?") shows four new photos of dogs with their owners outdoors (lake, beach, forest, meadow), with new LT and EN descriptions.
+- In these four and the six `GalleryMosaic` photos the collar drawn by the generator was replaced by the real Blender collar: 20 mm strap, 29.6 mm charms, strap through the slot. Files are now `public/gallery/<name>.jpg`. Live (PR 25).
+
+## 2026-12-26 — New dog photos in the landing gallery
+
+- `GalleryMosaic` shows six new AI-made dog photos (`public/gallery/`) with the real chunky letter shapes, a true-size collar and the five stock colours, with new LT and EN descriptions. The old photos stay in `public/hero-figma/`, because other sections use them. Local only, not committed.
+
+## 2026-12-26 — Phone layout for product pages, colour cards
+
+- Product pages on phones follow the Caseon reference: centred title and price first, a gallery where the next picture peeks in, then pickers, short facts, payment and delivery, a returns banner and a fixed buy bar. The desktop buy panel is unchanged.
+- Desktop gallery: rows of one wide and one narrow tile that swap sides, as in the same reference, in place of a large first picture with a square grid. Charm photos open full size on click, like collar photos.
+- All colour pickers (collar, leash, charms, landing buy card) show the colour name above a product photo, in place of the 3D swatches, so buyers can read the colour and see the real product. The cards share the beige background of the size row. The landing buy box is cream instead of white, like the product pages. On branch `feat/product-page-mobile`, not live.
+
+## 2026-12-26 — Charm tiles in the real colours
+
+- The letter and shape pictures in every charm picker are drawn from the 3D models in the five stock colours (`public/charms/tiles/`, `src/lib/charmTiles.ts`), in place of the greyish Shopify variant photos. Those stay as a fallback and still show in the cart and checkout. On branch `feat/product-page-mobile`, not live.
+
+## 2026-12-26 — New collar in the 3D viewer and on scroll
+
+- The 3D viewer, the five colour buttons, AR and the landing collar show the real collar (metal pin buckle, snaps, coated ring) in the five stock colours. The old model had a different buckle, and the default tone mapping bleached the pastels. `public/models/collar.glb` is removed. Charms are now their real 29.6 mm next to the 20 mm strap.
+- "Kiekviena detalė sukurta jūsų šuniui": the old collar picture is now a 3D collar that starts open, gets its letters from the tip and buckles up as you scroll (`ScrollCollar`). Live since 2026-12-26 (PR 24).
+
+## 2026-12-25 — Animated logo in the header
+
+- New `AnimatedLogo` replaces the still picture in `LandingNav`: letters jump in on every page change and hop on hover, like the introduction film. CSS only, no new packages. The footer keeps the still logo. Not live.
+
+## 2026-12-25 — 3D leash and five leash pictures
+
+- Real-size Blender leash from the supplier sheet, with one picture per colour and a hook close-up (the hook has a separate press-in gate, modelled from the photo `refs/leash-hook.png`), in the gitignored `collar-customiser/blender/reference-model/`. Made because all five leash colours in the shop used the same blue photo. Uploaded to the Shopify leash product the same day, one per colour variant. The two dog photos were kept; the old blue studio photo was taken off the product (file still in Shopify). Then modelled again at 1.5 m x 20 mm with a padded handle, as on the website; that version is live since 2026-12-26, together with one picture per collar colour and a new all-colours main photo on the collar (landing card).
+- `CharmMountingSequence` is live: PR 22 merged 2026-12-25.
+
+## 2026-12-25 — Product introduction film
+
+- 20 s film (Lithuanian and English, wide and vertical for Instagram) from the real 3D models, the shop's own dog clips and original music. Headings are animated letters: they jump, fill the screen and carry one scene into the next. It ends with one collar growing through sizes S, M and L. Source and rebuild steps in the gitignored `collar-customiser/film/intro/`. Not published.
+
+## 2026-12-25 — Scroll section and product image guide
+
+- Collar page: new `CharmMountingSequence` below the builder. The charms slide onto the strap as you scroll (new `useScrollSequence` hook, 72 WebP pictures: 1.5 MB desktop, 0.7 MB phone, loaded only near the section). On branch `feat/charm-scroll-sequence`, not live.
+- New [[product-images]] guide so any session can make matching pictures: exact product, real colours, Blender files, tested prompts. `docs/photography.md` now says its first prompt is outdated.
+
+## 2026-12-25 — 3D collar and charms modelled from photos
+
+- Real-size Blender models of the collar and nine charms (A, H, K, M, N, W, paw, flower, heart), plus 11 product-page pictures in the five collar colours, most of them AI-finished in Growly from the 3D drafts, and recoloured to match the supplier strap photos. Also a 7 s charm mounting loop video (square and 2:1). They live in the gitignored `collar-customiser/blender/reference-model/`.
+- The site's own `public/models/*.glb` and Shopify photos are unchanged.
+
+## 2026-12-25 — Product page sections redesigned
+
+- Below the builder: "About us" and the story are one section; the six reasons light up beside a turning product; the comparison is one table; the FAQ ends with a button back to the builder.
+- New `useScrollReveal` hook (GSAP, off for reduced motion). `ProductAbout` replaces `ProductStorySection`; the product pages no longer use the landing `About` bento.
+
+## 2026-12-25 — Charm page title without a size
+
+- The page sells both sizes, so its heading, breadcrumb and product schema no longer say "Dideli (M/L)". Shopify is unchanged.
+
+## 2026-12-25 — Charm colours are picked by charm
+
+- The charm page shows a charm in each colour (a different shape per colour) instead of round swatches; photos follow the chosen size.
+
+## 2026-12-25 — Product titles get more line height
+
+- Collar, charm and leash titles that wrap were touching; all use a 1.2 line height now.
+
+## 2026-12-25 — Skill telemetry off in both copies
+
+- The Shopify skills exist in `.agents/skills` and `.claude/skills`; reporting is now off in both.
+
+## 2026-12-25 — Agent hooks and skills hardened
+
+- Security review: the vault hooks ran a temp file value as Python, and the Shopify skills sent usage data. Both fixed; reinstalling the skills brings the reporting back.
+
+## 2026-12-25 — Header buttons get a background
+
+- Language, gift and cart buttons in `LandingNav` sit on a light `bg-bark/[0.05]` circle or pill, so they read as buttons.
+- `LandingFooter`: from 1024px the logo block and three link columns sit in one row of four. Link spacing is tighter and the logo is bigger (60px high).
+- `LandingFooter`: white instead of cream around the dark card, on every page that uses it.
+- `PrimaryButton` hover text slides again: it animated `transform`, but Tailwind v4 `translate-x-*` sets `translate`.
+- Same fix for press and hover effects, the sticky bar and the mobile menu: `transition-[...]` lists now name `translate`, `scale` and `rotate`.
+- Home gallery: the three leash photos (beach, snow, cafe) are replaced by two studio photos (Edis, Meta); six tiles, alt texts updated in LT and EN.
+- `HowItWorks`: the sticky photos slid over the button below; the two columns now have their own grid.
+- `GalleryMosaic` has the same space below as above; its button touched the next section.
 
 ## 2026-12-25 — English cart
 
-- The cart page moved to `src/app/[locale]/cart`, so `/en/cart` exists; texts are in `shared.cartPage` and `shared.cartDrawer`. `/cart` keeps its address and stays noindex.
+- The cart page moved to `src/app/[locale]/cart`, so `/en/cart` exists; texts are in `shared.cartPage`. `/cart` keeps its address and stays noindex.
 - `src/lib/cart-line-text.ts` turns Shopify's Lithuanian cart titles and options into English and corrects the "PawCharms" spelling in both languages. A new product needs an entry there, or English shoppers see its Lithuanian title.
 - Analytics and the upsell still use the raw Shopify titles.
 

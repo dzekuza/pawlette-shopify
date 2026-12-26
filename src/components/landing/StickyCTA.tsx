@@ -19,7 +19,7 @@ export function StickyCTA({ visible }: { visible: boolean }) {
   return (
     <div
       className={cn(
-        'fixed inset-x-0 bottom-[var(--cookie-banner-height,0px)] z-[150] transition-[transform,bottom] duration-300 ease-out',
+        'fixed inset-x-0 bottom-[var(--cookie-banner-height,0px)] z-[150] transition-[transform,translate,scale,rotate,bottom] duration-300 ease-out',
         visible ? 'translate-y-0' : 'translate-y-full',
         isMobile ? 'pointer-events-none' : 'border-t border-border bg-cream',
       )}
@@ -51,7 +51,7 @@ export function StickyCTA({ visible }: { visible: boolean }) {
         )}
         <div className={cn('flex items-center gap-2.5', isMobile ? 'w-full justify-center gap-2' : 'ml-auto justify-between')}>
           {!isMobile && <div className="flex items-center gap-1.5 text-xs font-medium text-interactive-text">{t('returnsBadge')}</div>}
-          <PrimaryButton href={localizeHref('/products', locale as 'lt' | 'en')} variant="sage" size="md" fullWidth={isMobile}>
+          <PrimaryButton href={localizeHref('/products/pawcharms-antkaklis', locale as 'lt' | 'en')} variant="sage" size="md" fullWidth={isMobile}>
             {t('cta')}
           </PrimaryButton>
         </div>

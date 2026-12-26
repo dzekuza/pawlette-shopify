@@ -1,14 +1,14 @@
 'use client'
 
+import { useRef } from 'react'
 import { useTranslations } from 'next-intl'
 import { FREE_SHIPPING_COPY } from '@/lib/site-config'
-import { DisplayHeading } from '@/components/storefront/Typography'
-import { ProductPrice } from '@/components/storefront/ProductPrice'
-import { REVIEWS, getReviewSummary } from '@/lib/reviews'
-import { ReviewStars, TestimonialQuoteCard } from '@/components/storefront/TestimonialCard'
+import { REVIEWS } from '@/lib/reviews'
+import { TestimonialQuoteCard } from '@/components/storefront/TestimonialCard'
 import { CharmDecoratorPanel } from '@/components/products/CharmDecoratorPanel'
 import {
   BORDER_COLOR,
+  MAX_CHARMS,
   TEXT_PRIMARY,
   TEXT_SECONDARY,
   getPdpTrustPoints,
@@ -19,7 +19,12 @@ import { CharmCTA } from '@/components/products/CharmCTA'
 import { CharmAccordion } from '@/components/products/CharmAccordion'
 import { CharmDecoratorProvider } from '@/components/products/CharmDecoratorContext'
 import { useCharmProduct } from '@/components/products/CharmProductContext'
+import { MobileBuyBar } from '@/components/products/MobileBuyBar'
+import { ProductHighlights } from '@/components/products/ProductHighlights'
+import { ProductIntro } from '@/components/products/ProductIntro'
 import { useProductPage } from '@/components/products/ProductPageContext'
+import { PurchaseAssurance } from '@/components/products/PurchaseAssurance'
+import { PANEL_REST_CLASS, PRODUCT_OPTIONS_ID } from '@/components/products/productPageLayout'
 
 /** Shared charm-selection builder used on both the mobile and desktop charm PDP layouts. */
 export function CharmBuilderPanel() {
@@ -33,28 +38,15 @@ export function CharmBuilderPanel() {
   const t = useTranslations('products.pdp')
   const pdpTrustPoints = getPdpTrustPoints(t)
   const pdpReviews = REVIEWS
-  const reviewSummary = getReviewSummary()
+  const ctaRef = useRef<HTMLDivElement>(null)
   return (
     <>
-      <div>
-        {reviewSummary ? (
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '6px 10px', borderRadius: 999, background: 'rgba(61,53,48,0.05)', color: TEXT_PRIMARY, marginBottom: 18 }}>
-            <ReviewStars rating={reviewSummary.rating} className='gap-[2px]' />
-            <span style={{ fontSize: 13, fontWeight: 600 }}>{t('reviewCountLabel', { rating: reviewSummary.rating.toFixed(1), count: reviewSummary.count })}</span>
-          </div>
-        ) : null}
-        <DisplayHeading as="h1" size="compact" className="m-0 mb-[10px]" style={{ lineHeight: 1.1, color: TEXT_PRIMARY }}>{displayName}</DisplayHeading>
-        <ProductPrice
-          currentPrice={displayPrice}
-          originalPrice={originalPrice}
-          note={FREE_SHIPPING_COPY}
-          size='detail'
-        />
-      </div>
+      <ProductIntro productType={product.productType} name={displayName} price={displayPrice} originalPrice={originalPrice} note={FREE_SHIPPING_COPY} />
+      <div id={PRODUCT_OPTIONS_ID} className={PANEL_REST_CLASS}>
       {hasCharmVariants && (
         <>
           <CharmSizePicker value={sizeGroup} options={sizeGroups} onChange={setSizeGroup} />
-          <CharmColorPicker color={charmColor} onColorChange={setCharmColor} options={colorOptions} />
+          <CharmColorPicker color={charmColor} onColorChange={setCharmColor} options={colorOptions} charms={charms} />
           <CharmDecoratorProvider
             value={{
               state: { selectedCharms, selectedCharmCount, charmName, allCharms: charms, mounted, freeCharmsIncluded: false },
@@ -92,14 +84,28 @@ export function CharmBuilderPanel() {
         </div>
       </div>
       </>)}
-      <CharmCTA added={added} count={selectedCharmCount} onClick={addToCart} />
+      <ProductHighlights productType={product.productType} />
+      <div ref={ctaRef}>
+        <CharmCTA added={added} count={selectedCharmCount} onClick={addToCart} />
+      </div>
+      <PurchaseAssurance />
       {/* Trust strip */}
-      <div style={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: 8 }}>
+      <div className="hidden flex-wrap justify-center gap-2 md:flex">
         {pdpTrustPoints.map((point) => (
           <div key={point} className="bg-cream" style={{ padding: '7px 12px', borderRadius: 999, border: `1px solid ${BORDER_COLOR}`, fontSize: 12, fontWeight: 500, color: TEXT_SECONDARY }}>{point}</div>
         ))}
       </div>
       {product.charmVariants && <CharmAccordion product={product} />}
+      </div>
+      <MobileBuyBar
+        ctaRef={ctaRef}
+        price={displayPrice}
+        originalPrice={originalPrice}
+        canBuy={selectedCharmCount > 0}
+        added={added}
+        blockedLabel={t('chooseUpToCharms', { max: MAX_CHARMS })}
+        onBuy={addToCart}
+      />
     </>
   )
 }

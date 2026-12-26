@@ -24,9 +24,13 @@ function readDismissed() {
 }
 const VIDEO = getVideoSource('https://cdn.shopify.com/videos/c/o/v/a32c10206bf546289fe5d8bcb6cef346.mp4');
 
+const CONTROL_CLASS =
+  'absolute top-2 flex size-7 cursor-pointer items-center justify-center rounded-full border-0 bg-bark/55 text-cream backdrop-blur-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream';
+
 export function StickyVideoWidget({ bottomOffset = 0 }: { bottomOffset?: number }) {
   const t = useTranslations('landing.stickyVideo');
   const [expanded, setExpanded] = useState(false);
+  const [muted, setMuted] = useState(true);
   const [dismissedThisView, setDismissedThisView] = useState(false);
   const dismissedEarlier = useSyncExternalStore(subscribeToDismissal, readDismissed, () => false);
   const dismissed = dismissedThisView || dismissedEarlier;
@@ -46,22 +50,23 @@ export function StickyVideoWidget({ bottomOffset = 0 }: { bottomOffset?: number 
 
   if (dismissed || !isVisible) return null;
 
-  const toggle = () => {
+  // Set on the element inside the click, so the browser allows the sound.
+  const changeMuted = (next: boolean) => {
+    setMuted(next);
     const video = videoRef.current;
-    const next = !expanded;
-    setExpanded(next);
     if (!video) return;
-    video.muted = !next;
+    video.muted = next;
     video.play().catch(() => {});
   };
 
+  const expand = () => {
+    setExpanded(true);
+    changeMuted(false);
+  };
+
   const collapse = () => {
-    const video = videoRef.current;
     setExpanded(false);
-    if (video) {
-      video.muted = true;
-      video.play().catch(() => {});
-    }
+    changeMuted(true);
   };
 
   return (
@@ -127,7 +132,7 @@ export function StickyVideoWidget({ bottomOffset = 0 }: { bottomOffset?: number 
           transition: 'border-radius 320ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 280ms ease-out',
           background: 'var(--color-bark)',
         }}
-        onClick={!expanded ? toggle : undefined}
+        onClick={!expanded ? expand : undefined}
       >
         <video
           ref={videoRef}
@@ -135,7 +140,7 @@ export function StickyVideoWidget({ bottomOffset = 0 }: { bottomOffset?: number 
           poster={VIDEO.poster}
           autoPlay
           loop
-          muted
+          muted={muted}
           playsInline
           style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
         />
@@ -166,41 +171,20 @@ export function StickyVideoWidget({ bottomOffset = 0 }: { bottomOffset?: number 
               type="button"
               onClick={(e) => { e.stopPropagation(); collapse(); }}
               aria-label={t('closeAriaLabel')}
-              style={{
-                position: 'absolute',
-                top: 8,
-                right: 8,
-                width: 28,
-                height: 28,
-                borderRadius: '50%',
-                border: 'none',
-                cursor: 'pointer',
-                background: 'rgba(61,53,48,0.55)',
-                backdropFilter: 'blur(4px)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
+              className={`${CONTROL_CLASS} right-2`}
             >
-              <X aria-hidden size={15} color="var(--color-cream)" strokeWidth={2.2} />
+              <X aria-hidden size={15} strokeWidth={2.2} />
             </button>
-            <div
-              style={{
-                position: 'absolute',
-                top: 8,
-                left: 8,
-                width: 28,
-                height: 28,
-                borderRadius: '50%',
-                background: 'rgba(61,53,48,0.55)',
-                backdropFilter: 'blur(4px)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
+            <button
+              type="button"
+              onClick={() => changeMuted(!muted)}
+              aria-label={t(muted ? 'unmuteAriaLabel' : 'muteAriaLabel')}
+              className={`${CONTROL_CLASS} left-2`}
             >
-              <Volume2 aria-hidden size={15} color="var(--color-cream)" strokeWidth={2.2} />
-            </div>
+              {muted
+                ? <VolumeX aria-hidden size={15} strokeWidth={2.2} />
+                : <Volume2 aria-hidden size={15} strokeWidth={2.2} />}
+            </button>
           </>
         )}
       </div>

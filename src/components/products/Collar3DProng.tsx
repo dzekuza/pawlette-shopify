@@ -14,7 +14,7 @@ import { settle, spring, stepSpring } from '@/lib/spring'
  * settled, which is what turns a name change into unbuckle -> fit -> buckle up.
  *
  * The prong's geometry is baked in world coordinates (like every part of
- * collar.glb), so to swing it about the bar rather than about the scene origin
+ * the collar model), so to swing it about the bar rather than about the scene origin
  * it is pushed back by the hinge offset inside a group placed at the hinge:
  * at rest the two cancel out and the prong sits exactly where it was exported.
  */

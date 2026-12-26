@@ -8,14 +8,15 @@ import { TestimonialQuoteCard } from '@/components/storefront/TestimonialCard'
 import { useCollarConfiguratorContext } from '@/components/products/configurator/CollarConfiguratorContext'
 import { DIVIDER } from '@/components/products/configurator/configuratorConstants'
 import { REVIEWS } from '@/lib/reviews'
+import { cn } from '@/lib/utils'
 import { BORDER_COLOR, TEXT_PRIMARY, TEXT_SECONDARY, getPdpTrustPoints } from '@/components/products/pdpConstants'
 
 /** Purchase reassurance pills shown below the add-to-cart button. */
-export function TrustStrip() {
+export function TrustStrip({ className }: { className?: string }) {
   const tPdp = useTranslations('products.pdp')
   const pdpTrustPoints = getPdpTrustPoints(tPdp)
   return (
-    <div className='flex flex-wrap justify-center gap-2'>
+    <div className={cn('flex flex-wrap justify-center gap-2', className)}>
       {pdpTrustPoints.map((point, i) => (
         <div key={point} className='rounded-full bg-surface-2 px-3 py-1.5 text-xs font-medium leading-none text-bark-light'>
           {point}
@@ -174,7 +175,8 @@ export function InfoAccordion() {
 export function Trust() {
   return (
     <>
-      <TrustStrip />
+      {/* Phones get <PurchaseAssurance /> under the button instead. */}
+      <TrustStrip className='hidden md:flex' />
       <ReviewCarousel />
       <div style={{ height: 1, background: DIVIDER }} />
       <InfoAccordion />

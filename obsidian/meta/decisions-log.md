@@ -1,12 +1,64 @@
 ---
 tags: [meta, decision]
-updated: 2026-10-20
+updated: 2026-12-26
 ---
 
 # Decisions Log (ADRs)
 
 Architecture Decision Records. Each entry captures a choice, its context, and its
 consequences. Use [[templates/adr-note]] for new entries. Newest first.
+
+---
+
+## ADR-0011 — Scroll sequence pictures are AVIF made with avifenc
+
+- **Status:** Accepted
+- **Date:** 2026-12-26
+
+**Context.** The charm scroll section looked blocky and soft: WebP at quality 80, 1920 px wide, stretched on Retina screens. WebP kept blocks in the soft shadows even at quality 92.
+
+**Decision.** 2880 px (phone 1280 px) AVIF, 4:4:4, quality 80, made with `avifenc`, which keeps the page's cream exactly. The stills skip the Next.js image optimizer.
+
+**Consequences.** Larger download than before, still loaded only near the section. Browsers without AVIF (Safari before 16.4) do not show the pictures. `avifenc` must be installed to export again.
+
+---
+
+## ADR-0010 — The collar in photos comes from Blender, not from the image generator
+
+- **Status:** Accepted
+- **Date:** 2026-12-26
+
+**Context.** Rysard rejected generated dog photos because the charm size and mounting did not match the Blender model. No prompt or reference made them exact.
+
+**Decision.** The image generator makes only the dog, the people and the place. The collar is rendered in Blender at the dog's angle and placed on top.
+
+**Consequences.** Each photo needs a copy without a collar and an entry in `worn_setup.json`. Steps in [[product-images]].
+
+---
+
+## ADR-0009 — Colour pickers use named photo cards
+
+- **Status:** Accepted, replaces ADR-0006
+- **Date:** 2026-12-26
+
+**Context.** Shopify now has one photo per collar and leash colour, which was missing when ADR-0006 chose live 3D swatches. Rysard asked for cards with the name above a photo.
+
+**Decision.** `ColorOptionCard` draws every colour option; collars and leashes use the variant photo, charms a shape tile.
+
+**Consequences.** No WebGL canvas in the pickers. A new colour needs its own variant photo, otherwise a plain dot shows. `CollarSwatchPreviews` is unused.
+
+---
+
+## ADR-0008 — The opening collar is bent in the browser from curves made in Blender
+
+- **Status:** Accepted
+- **Date:** 2026-12-26
+
+**Context.** The scroll section shows a collar that opens, takes letters and buckles up. It has to follow the scroll both ways and sit on a transparent background.
+
+**Decision.** Blender exports one flat strap and 26 centre-line curves (`src/lib/collar-opening.json`). `src/lib/collarOpening.ts` bends the strap along them and places the letters by their distance along it.
+
+**Consequences.** About 60 KB instead of another picture sequence (1.5 MB), and name or colours can change in code. The curves, the flat strap and the constants in `collar3d.ts` come from the same script (`web_collar.py`), so rebuild them together.
 
 ---
 
@@ -20,7 +72,7 @@ consequences. Use [[templates/adr-note]] for new entries. Newest first.
 
 ## ADR-0006 — Colour swatch previews share one WebGL canvas
 
-- **Status:** Accepted
+- **Status:** Superseded by ADR-0009
 - **Date:** 2026-11-01
 
 **Context.** The PDP colour swatches showed the Shopify variant image, which is the same stacked-collars photo for every colour. The user wanted live 3D collars in the swatches, not pre-rendered images.

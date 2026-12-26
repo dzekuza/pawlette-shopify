@@ -10,7 +10,7 @@
       "buyNow": "Pirkti dabar",
       "imageAlt": "Besijuokianti moteris su dviem šunimis, dėvinčiais PawsCharm antkaklius su vardų raidėmis EDIS ir BAZ",
       "subheading": "Pritaikyk per kelias sekundes: vandeniui atsparus BioThane antkaklis su šuns vardu iš keičiamų raidžių pakabukų.",
-      "secondaryCta": "Žiūrėti pakabukus",
+      "secondaryCta": "Rinktis pavadėlį",
       "chipHandmade": "Rankų darbas Vilniuje",
       "chipShipping": "Nemokamas pristatymas nuo {threshold}",
       "priceFrom": "Nuo {price} · 5 pakabukai įskaičiuoti"
@@ -63,21 +63,20 @@
       "heading": "Kiekvienam šuniui – savas stilius",
       "imageAlt": "Šuo su PawsCharm antkakliu ir savo vardu",
       "alts": [
-        "Juodas kokerspanielis pievoje, su mėlynu PawsCharm antkakliu su vardu BAZ ir geltonu pavadėliu",
-        "Kreminis kavapu studijoje, su tamsiai mėlynu PawsCharm antkakliu ir geltonomis raidėmis",
-        "Šokoladinis labradoras bėga per jūros bangas su šviesiai mėlynu PawsCharm antkakliu su vardu BAZU ir tamsiai mėlynu pavadėliu",
-        "Šokoladinis labradoras sėdi sningančiame parke su šviesiai mėlynu PawsCharm antkakliu su vardu BAZU ir derančiu pavadėliu",
-        "Borderkolis iš nugaros su PawsCharm antkakliu su vardu META",
-        "Juodas kokerspanielis studijoje su PawsCharm antkakliu su vardu",
-        "Auksaspalvis retriveris sėdi lauko kavinėje su PawsCharm antkakliu su vardu BAZU ir šviesiai mėlynu pavadėliu"
+        "Rudas vižlas dobilų pievoje su žydru PawsCharm antkakliu ir geltonu vardu HANA",
+        "Dalmatinas studijoje su tamsiai mėlynu PawsCharm antkakliu, rožiniu vardu MIA ir gėlyte",
+        "Šokoladinis labradoras senamiesčio gatvėje su geltonu PawsCharm antkakliu ir žydru vardu OTIS",
+        "Australų aviganis ant sofos su violetiniu PawsCharm antkakliu ir tamsiai mėlynu vardu BELA",
+        "Abrikosinis pudelis studijoje su rožiniu PawsCharm antkakliu ir geltonu vardu ROZI",
+        "Baltai rudas šuo paplūdimyje su tamsiai mėlynu PawsCharm antkakliu, žydru vardu REX ir letenėle"
       ]
     },
     "howItWorks": {
       "heading": "Kas nutiks, kai įsigysi PawsCharm antkaklį?",
-      "dog1Alt": "Šuo su PawsCharm antkakliu",
-      "dog2Alt": "Šuo su akiniais ir PawsCharm antkakliu",
-      "dog3Alt": "Šlapias auksaspalvis retriveris su PawsCharm antkakliu purškia vandenį",
-      "dog4Alt": "Borderkolis su PawsCharm antkakliu, kuriam užmaunama pakabuko raidė",
+      "dog1Alt": "Šlapias labradoras su šeimininku ežere, su tamsiai mėlynu PawsCharm antkakliu ir geltonu vardu MILO",
+      "dog2Alt": "Mergina pievoje apkabinusi šunį su žydru PawsCharm antkakliu, rožiniu vardu NALA ir gėlyte",
+      "dog3Alt": "Moteris paplūdimyje apkabinusi veimaranerį su rožiniu PawsCharm antkakliu, tamsiai mėlynu vardu LUNA ir širdele",
+      "dog4Alt": "Šeimininko rankos glosto juodą labradorą miške, šuo su geltonu PawsCharm antkakliu ir tamsiai mėlynu vardu BRUNO",
       "timeline": [
         {
           "week": "1 savaitė",
@@ -176,7 +175,7 @@
           "title": "Pagalba",
           "links": {
             "sizeGuide": "Dydžių gidas",
-          "allGuides": "Visi gidai",
+            "allGuides": "Visi gidai",
             "breedSizes": "Dydžiai pagal veislę",
             "siliconeVsNylon": "BioThane ar nailonas",
             "chooseCollar": "Kaip išsirinkti antkaklį su vardu",
@@ -228,6 +227,8 @@
       "cta": "Kurk savo antkaklį →"
     },
     "stickyVideo": {
+      "muteAriaLabel": "Išjungti garsą",
+      "unmuteAriaLabel": "Įjungti garsą",
       "dismissAriaLabel": "Paslėpti vaizdo įrašą",
       "tooltip": "Kaip tai veikia",
       "closeAriaLabel": "Uždaryti vaizdo įrašą"
@@ -322,7 +323,7 @@
         ],
         "leash": [
           "Atsparus vandeniui",
-          "1,5 m su paminkštinta rankena"
+          "1,5 m ilgio, du karabinai"
         ],
         "charm": [
           "Užmaunamas per kelias sekundes",
@@ -394,7 +395,7 @@
             },
             "pairing": {
               "eyebrow": "Patogumas",
-              "heading": "Paminkštinta rankena ir du karabinai",
+              "heading": "Du karabinai, po vieną kiekviename gale",
               "description": "Vienas karabinas segamas prie antkaklio, kitu galima padaryti kilpą"
             }
           },
@@ -409,7 +410,7 @@
             "values": [
               "Nepraleidžia vandens",
               "1,5 m ilgio",
-              "Paminkštinta rankena",
+              "20 mm pločio",
               "Du karabinai",
               "Rankų darbo Lietuvoje",
               "30 dienų grąžinimas"
@@ -419,7 +420,7 @@
             "heading": "Dažniausi klausimai apie pavadėlį",
             "included": {
               "question": "Ką gausiu užsisakęs pavadėlį?",
-              "answer": "Vieną pasirinktos spalvos BioThane pavadėlį su paminkštinta rankena ir dviem karabinais. Antkaklis ir pakabukai parduodami atskirai."
+              "answer": "Vieną pasirinktos spalvos BioThane pavadėlį su dviem karabinais. Antkaklis ir pakabukai parduodami atskirai."
             },
             "measurements": {
               "question": "Kokie pavadėlio matmenys?",
@@ -522,17 +523,45 @@
         "brandLabel": "Pawcharms",
         "competitorLabel": "Kiti",
         "rows": [
-          { "pawcharms": "Keičiami pakabukai per kelias sekundes", "competitor": "Pakabukų nepakeisite" },
-          { "pawcharms": "Personalizuojamas dizainas", "competitor": "Vienodas dizainas visiems" },
-          { "pawcharms": "Nuvalomas drėgna šluoste", "competitor": "Reikia skalbti ir džiovinti" },
-          { "pawcharms": "Vandeniui atsparus BioThane", "competitor": "Neatsparus vandeniui" }
+          {
+            "pawcharms": "Keičiami pakabukai per kelias sekundes",
+            "competitor": "Pakabukų nepakeisite"
+          },
+          {
+            "pawcharms": "Personalizuojamas dizainas",
+            "competitor": "Vienodas dizainas visiems"
+          },
+          {
+            "pawcharms": "Nuvalomas drėgna šluoste",
+            "competitor": "Reikia skalbti ir džiovinti"
+          },
+          {
+            "pawcharms": "Vandeniui atsparus BioThane",
+            "competitor": "Neatsparus vandeniui"
+          }
         ]
       },
       "addedToCart": "✓ Pridėta į krepšelį!",
       "buyWithCharms": "{count, plural, one {Pirkti su # pakabuku →} few {Pirkti su # pakabukais →} other {Pirkti su # pakabukais →}}",
       "chooseUpToCharms": "Pasirinkite iki {max} pakabukų",
       "madeInLithuania": "Pagaminta Lietuvoje",
-      "trustPoints": ["Pristatymas LT per 1–3 d. d.", "30 d. grąžinimas", "Pagaminta Lietuvoje"],
+      "addToCart": "Į krepšelį",
+      "charmsIncluded": "5 pakabukai įskaičiuoti",
+      "highlightsTitle": "Apie prekę",
+      "lead": {
+        "collar": "BioThane antkaklis, ant kurio šuns vardą sudėliosite iš keičiamų pakabukų.",
+        "leash": "1,5 m BioThane pavadėlis su dviem karabinais.",
+        "charm": "Silikoninės raidės ir figūrėlės, kurias užmausite be įrankių."
+      },
+      "returns": {
+        "title": "30 dienų grąžinimas",
+        "body": "Nenaudotą prekę grąžinsite nemokamai"
+      },
+      "trustPoints": [
+        "Pristatymas LT per 1–3 d. d.",
+        "30 d. grąžinimas",
+        "Pagaminta Lietuvoje"
+      ],
       "allCharms": {
         "eyebrow": "Visi pakabukai",
         "title": "Naršykite kiekvieną pakabuką"
@@ -589,6 +618,21 @@
       "seo": {
         "breadcrumbHome": "Pradžia",
         "breadcrumbProducts": "Produktai"
+      },
+      "charmMounting": {
+        "title": "Užmaukite vardą ant antkaklio",
+        "body": "Atsekite sagtį ir užmaukite pakabukus ant juostos nuo laisvojo galo. Įrankių nereikia.",
+        "alt": "Geltoni pakabukai HANK ir letenėlė užmaunami ant tamsiai mėlynos antkaklio juostos"
+      },
+      "about": {
+        "photoAlt": "Rankų darbo PawsCharm antkaklis",
+        "secondPhotoAlt": "Juodai baltas šuo su rožiniu PawsCharm antkakliu ir violetiniais raidžių pakabukais „META“",
+        "leashLink": "Žiūrėti pavadėlius",
+        "backToTop": {
+          "collar": "Susikurkite antkaklį",
+          "leash": "Išsirinkite pavadėlį",
+          "charm": "Išsirinkite pakabukus"
+        }
       }
     },
     "charmDecorator": {

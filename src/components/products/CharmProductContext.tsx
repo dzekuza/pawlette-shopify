@@ -30,8 +30,8 @@ interface CharmProductGallery {
   images: string[]
   index: number
   heroImage: string
-  /** Up to 4 photos other than the hero, for the standard layout's thumbnail grid. */
-  thumbnails: { src: string; index: number }[]
+  /** Photos of the desktop gallery; the first one is the picked charm, if any. */
+  mosaicImages: string[]
   /** Selected charms that have a Blender-authored mesh, in pick order. */
   charms3D: ReturnType<typeof collar3DCharms>
   showHero3D: boolean
@@ -240,10 +240,10 @@ export function CharmProductProvider({ children }: { children: ReactNode }) {
   // the static photo gallery when nothing selected is renderable.
   const previewCharms3D = useMemo(() => collar3DCharms(selectedCharms), [selectedCharms])
   const showHero3D = safeCharmGalleryIndex === 0 && previewCharms3D.length > 0
-  const thumbnails = visibleCharmGallery
-    .map((src, index) => ({ src, index }))
-    .filter(({ index }) => index !== safeCharmGalleryIndex)
-    .slice(0, 4)
+  // Desktop shows every photo at once, so a picked charm takes the first tile and the others keep their places.
+  const mosaicImages = previewCharmImage
+    ? [previewCharmImage, ...baseCharmGallery.slice(1, 8)]
+    : baseCharmGallery.slice(0, 8)
 
   return (
     <CharmProductContext
@@ -263,7 +263,7 @@ export function CharmProductProvider({ children }: { children: ReactNode }) {
           originalPrice: pickedCharms.length > 0
             ? (pickedCharms.every((c) => c.originalPrice) ? `€${pickedCharms.reduce((sum, c) => sum + parsePrice(c.originalPrice ?? ''), 0).toFixed(2)}` : undefined)
             : product.originalPrice,
-          gallery: { images: visibleCharmGallery, index: safeCharmGalleryIndex, heroImage: charmHeroImage, thumbnails, charms3D: previewCharms3D, showHero3D },
+          gallery: { images: visibleCharmGallery, index: safeCharmGalleryIndex, heroImage: charmHeroImage, mosaicImages, charms3D: previewCharms3D, showHero3D },
         },
         actions: { toggleCharm, reorder, setCharmName, recolourAt, setCharmColor, setSizeGroup, setGalleryIndex: setCharmGalleryIndex, setActiveReview, addToCart },
         meta: { charms, mounted, dndSensors, requestMoreCharms: () => configurator.setExtraCharmsOpen(true) },

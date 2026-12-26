@@ -39,14 +39,15 @@ type Collar3DGalleryTileProps = {
   selectedCharms?: (ShopifyCharm | null)[]
   /** Omit to render a static (non-clickable) preview, e.g. when a configurator is already visible alongside it. */
   onEdit?: () => void
-  /** 'grid' (default) sizes itself for the desktop 2x2 image grid. 'slide' fills a mobile gallery slide instead. */
-  variant?: 'grid' | 'slide'
   background?: string
+  /** Space around the collar (see Collar3DScene). Wide tiles need less than square ones. */
+  fitMargin?: number
   /** Photo shown until the 3D scene is ready. With it, the scene loads only once the page is idle and the tile is on screen. */
   poster?: { src: string; alt: string }
 }
 
-export function Collar3DGalleryTile({ collar, selectedCharms, onEdit, variant = 'grid', background, poster }: Collar3DGalleryTileProps) {
+/** Live 3D collar that fills its parent, which sets the size. */
+export function Collar3DGalleryTile({ collar, selectedCharms, onEdit, background, fitMargin, poster }: Collar3DGalleryTileProps) {
   const t = useTranslations('products.pdp')
   const items = useMemo(() => collar3DCharms(selectedCharms), [selectedCharms])
   // AR Quick Look exists only on iOS; everywhere else the button (and the USDZ export) is skipped.
@@ -70,33 +71,15 @@ export function Collar3DGalleryTile({ collar, selectedCharms, onEdit, variant = 
       role={onEdit ? 'button' : undefined}
       tabIndex={onEdit ? 0 : undefined}
       onKeyDown={onEdit ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onEdit() } } : undefined}
-      style={variant === 'grid'
-        ? {
-          gridColumn: 'span 2',
-          gridRow: 'span 2',
-          aspectRatio: '1 / 1',
-          borderRadius: 20,
-          overflow: 'hidden',
-          position: 'relative',
-          background: background || 'var(--color-surface-2)',
-          cursor: onEdit ? 'pointer' : 'default',
-        }
-        : {
-          flexShrink: 0,
-          width: '100%',
-          height: '100%',
-          borderRadius: 20,
-          overflow: 'hidden',
-          position: 'relative',
-          background: background || 'transparent',
-          cursor: onEdit ? 'pointer' : 'default',
-        }}
+      className={cn('relative size-full shrink-0 overflow-hidden rounded-[20px]', onEdit && 'cursor-pointer')}
+      style={{ background }}
     >
       {sceneStarted && (
         <Collar3DScene
           items={items}
           strapColour={strapColour}
           hardwareColour={HARDWARE_COLOUR}
+          fitMargin={fitMargin}
           onArModelReady={arSupported ? setArUrl : undefined}
           onReady={handleSceneReady}
         />

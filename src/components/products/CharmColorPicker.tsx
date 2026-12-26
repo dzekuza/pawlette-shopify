@@ -1,32 +1,38 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { TEXT_MUTED, TEXT_SECONDARY } from '@/components/products/pdpConstants'
+import type { ShopifyCharm } from '@/lib/shopify'
+import { ColorOptionCard } from '@/components/products/ColorOptionCard'
 
-export function CharmColorPicker ({ color, onColorChange, options }: { color: string; onColorChange: (c: string) => void; options: { value: string; label: string; dot: string }[] }) {
+interface CharmColorPickerProps {
+  color: string
+  onColorChange: (c: string) => void
+  options: { value: string; label: string; dot: string }[]
+  /** Charms of the chosen size; each swatch shows one of them in its colour. */
+  charms: ShopifyCharm[]
+}
+
+export function CharmColorPicker ({ color, onColorChange, options, charms }: CharmColorPickerProps) {
   const t = useTranslations('products.pdp')
-  const selectedLabel = options.find((option) => option.value === color)?.label
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-      <span style={{ fontSize: 11, fontWeight: 500, letterSpacing: '0.08em', textTransform: 'uppercase', color: TEXT_MUTED, flexShrink: 0 }}>{t('colorLabel')}</span>
-      {selectedLabel && <span style={{ fontSize: 13, color: TEXT_SECONDARY, flexShrink: 0 }}>{selectedLabel}</span>}
-      <div style={{ display: 'flex', gap: 6 }}>
-        {options.map(({ value, label, dot }) => (
-          <button
-            key={value}
-            onClick={() => onColorChange(value)}
-            title={label}
-            style={{
-              width: 28, height: 28, borderRadius: '50%', border: color === value ? '2px solid var(--color-bark)' : '2px solid transparent',
-              background: dot, cursor: 'pointer', outline: 'none',
-              boxShadow: color === value ? '0 0 0 1px var(--color-bark-border)' : 'none',
-              transition: 'border-color 120ms',
-              padding: 0,
-            }}
-            aria-label={label}
-            aria-pressed={color === value}
-          />
-        ))}
+    <div>
+      <p id="charm-colour-label" className="m-0 mb-3 text-sm font-semibold text-bark">{t('colorLabel')}</p>
+      <div role="group" aria-labelledby="charm-colour-label" className="flex gap-1.5">
+        {options.map(({ value, label, dot }, index) => {
+          // A different shape for each colour; the same on server and client, so nothing flickers.
+          const shapes = charms.filter((c) => c.category === 'icon' && c.bg === value && c.image)
+          return (
+            <ColorOptionCard
+              key={value}
+              name={label}
+              image={shapes[index % shapes.length]?.image}
+              fallbackColour={dot}
+              selected={color === value}
+              onSelect={() => onColorChange(value)}
+              imageClassName="object-contain p-1"
+            />
+          )
+        })}
       </div>
     </div>
   )
