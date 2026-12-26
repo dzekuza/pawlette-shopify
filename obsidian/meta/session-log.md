@@ -19,6 +19,11 @@ Entry format:
 - **Next:** the first thing to do next session
 ```
 
+## 2026-12-26 — bottom bar button opens the collar page
+- **Changed:** link in `StickyCTA.tsx`, `/products` to the collar page.
+- **Status:** checked locally in LT and EN. Not live yet.
+- **Next:** merge the pull request.
+
 ## 2026-12-26 — calmer product cards
 - **Changed:** `ProductCard.tsx`, `sizes` prop in `CatalogCard.tsx`, full-width phone row in `ProductGrid.tsx`.
 - **Status:** checked in Chromium from 360 to 1280px, not in Safari. Live (PR 27).
@@ -35,7 +40,7 @@ Entry format:
 - **Added later:** `charms-flatlay`, a styled flat lay after Rysard's reference, meant as the first picture on the card.
 - **Also:** old dog photos on both charm products swapped for Rex and Hana.
 - **Also:** the same two photos taken off the leash product; it has no dog photo now.
-- **Next:** the leash has its dog photo now (no padded handle). The padded handle is out of all Shopify pictures (live) and out of the site texts (not committed or live yet): put the texts live. 3D viewer, AR and picker tiles still use the older, slimmer letters.
+- **Next:** the leash has its dog photo now (no padded handle). The padded handle is out of all Shopify pictures (live) and out of the site texts (live, PR 28). 3D viewer, AR and picker tiles still use the older, slimmer letters.
 
 ## 2026-12-26 — exact Blender collar in ten landing dog photos
 - **Changed:** `HowItWorks.tsx` and `GalleryMosaic.tsx`, `howItWorks` alts in `lt.json`/`en.json`, ten pictures in `public/gallery/`. In the gitignored model folder: `worn_collar.py`, `worn_blend.py`, `worn_setup.json`, `export_dogs.cjs`, smoother S and T in `sheet_letters.py`, strap width fixed in `dog_refs.py`.
